@@ -1,126 +1,559 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio Details</title>
+  <title>{{ data.Designer_Name|default:"Portfolio" }} — Interior Home Decor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    .section {
-      padding: 2rem;
-      margin: 0rem 0;
+    /* ============================================================
+       DESIGN TOKENS
+       ============================================================ */
+    :root {
+      --ink:        #1a1d24;
+      --ink-2:      #333843;
+      --ink-soft:   #5a616e;
+      --muted:      #8b9099;
+      --line:       rgba(26, 29, 36, 0.08);
+      --line-strong:rgba(26, 29, 36, 0.14);
+
+      --cream:      #faf7f2;
+      --sand:       #f2ede4;
+      --surface:    #ffffff;
+
+      --terracotta: #b8593a;
+      --terracotta-soft: #d17a5e;
+      --terracotta-tint: rgba(184, 89, 58, 0.1);
+      --gold:       #c19a4f;
+      --olive:      #6b7355;
+
+      --shadow-sm:  0 4px 14px rgba(26, 29, 36, 0.06);
+      --shadow-md:  0 16px 40px -16px rgba(26, 29, 36, 0.18);
+      --shadow-lg:  0 32px 64px -24px rgba(26, 29, 36, 0.25);
+      --shadow-accent: 0 20px 45px -18px rgba(184, 89, 58, 0.5);
+
+      --r-sm: 10px;
+      --r:    18px;
+      --r-lg: 28px;
+      --r-pill: 999px;
+
+      --ease:     cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --header-h: 96px;
     }
 
-    .single-portfolio {
-      align-items: center;
-      margin-left: 100px;
-       margin-top:100px;
+    /* ============================================================
+       BASE
+       ============================================================ */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding-top: var(--header-h);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0;
+    }
+    p { margin: 0; }
+
+    /* ============================================================
+       PAGE WRAP
+       ============================================================ */
+    .page-wrap {
+      max-width: 1220px;
+      margin-inline: auto;
+      padding: 3rem 24px 5rem;
     }
 
-    .container1 {
-      max-width: 1200px;
-      margin: 50px auto;
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-      background-color: #bca88e;
-    }
-
-    .heading, h3 {
-      height: 60px;
-      background-color: black;
-      text-align: center;
-      color: white;
-      border-radius: 5px;
-      margin-top: 10px;
-      padding-top: 10px;
-    }
-
-    .content {
+    /* ---------- Breadcrumb ---------- */
+    .breadcrumb {
       display: flex;
       align-items: center;
-      gap: 20px; /* Space between image and text */
-    }
-
-    .content img {
-      height: 300px;
-      width: 300px;
-      border-radius: 10px;
-      margin-top: 30px;
-      flex-shrink: 0; /* Prevent image from shrinking */
-      border: 3px solid black;
-    }
-
-    .desc {
-      flex-grow: 1; /* Let text take remaining space */
-      text-align: left;
-      border-radius: 10px;
-      padding: 15px;
-      color: white; /* Make text readable */
-    }
-
-    .desc p {
-      font-size: 1rem;
-      color: white;
-      margin: 5px 0;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
       font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .breadcrumb a {
+      color: var(--ink-soft);
+      transition: color 0.2s ease;
+    }
+    .breadcrumb a:hover { color: var(--terracotta); }
+    .breadcrumb__sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--muted);
+      opacity: 0.5;
+      flex-shrink: 0;
     }
 
-    .button-container {
-        display: flex;
-        justify-content: center; /* Center horizontally */
-        margin-top: 20px; /* Add some spacing from the content */
+    /* ============================================================
+       HERO CARD
+       ============================================================ */
+    .portfolio-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 3.5rem;
+      align-items: center;
+
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 3rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .portfolio-hero::before {
+      content: "";
+      position: absolute;
+      top: -140px;
+      right: -140px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184, 89, 58, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .portfolio-hero::after {
+      content: "";
+      position: absolute;
+      bottom: -120px;
+      left: -100px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(193, 154, 79, 0.08), transparent 70%);
+      pointer-events: none;
     }
 
-    .back-btn {
-        display: inline-block; /* Makes them appear side by side */
-        background-color: black; /* Button color */
-        color: white; /* Text color */
-        text-decoration: none; /* Remove underline */
-        padding: 10px 20px;
-        border-radius: 5px;
-        margin-right: 10px; /* Space between buttons */
-        font-size: 16px;
-        text-align: center;
-        font-weight:bold;
-         border: 2px solid white;
+    /* ---------- Image side ---------- */
+    .portfolio-media {
+      position: relative;
+      z-index: 1;
+    }
+    .portfolio-media__frame {
+      position: relative;
+      display: block;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      box-shadow: var(--shadow-lg);
+      background: var(--sand);
+    }
+    .portfolio-media__frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--ease-out);
+    }
+    .portfolio-media__frame:hover img {
+      transform: scale(1.06);
+    }
+    .portfolio-media::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: -14px;
+      width: 90px;
+      height: 90px;
+      border-top: 1.5px solid var(--terracotta);
+      border-left: 1.5px solid var(--terracotta);
+      border-radius: 14px 0 0 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .portfolio-media::after {
+      content: "";
+      position: absolute;
+      bottom: -14px;
+      right: -14px;
+      width: 90px;
+      height: 90px;
+      border-bottom: 1.5px solid var(--olive);
+      border-right: 1.5px solid var(--olive);
+      border-radius: 0 0 14px 0;
+      pointer-events: none;
+      z-index: 2;
     }
 
-    .back-btn:hover {
-        color: #bca88e; /* Slightly darker shade on hover */
+    /* ---------- Body side ---------- */
+    .portfolio-body {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
     }
 
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: var(--terracotta);
+    }
+
+    .portfolio-title {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .portfolio-title em {
+      font-style: italic;
+      background: linear-gradient(100deg, var(--terracotta) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .portfolio-subtitle {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      margin-bottom: 2rem;
+      max-width: 44ch;
+      line-height: 1.6;
+    }
+
+    /* ---------- Detail grid ---------- */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 0.85rem 1rem;
+      background: linear-gradient(135deg, rgba(184, 89, 58, 0.04), rgba(193, 154, 79, 0.03));
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+    .detail-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: rgba(184, 89, 58, 0.25);
+    }
+    .detail-item__label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .detail-item__value {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.35;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+    .detail-item--wide {
+      grid-column: 1 / -1;
+    }
+    .detail-item--wide .detail-item__value {
+      font-family: "Inter", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    /* ---------- Buttons ---------- */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.55rem;
+      font-family: "Inter", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border-radius: var(--r-pill);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.4s var(--ease),
+                  box-shadow 0.4s var(--ease),
+                  background 0.35s var(--ease),
+                  color 0.35s var(--ease),
+                  border-color 0.35s var(--ease);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.35s var(--ease);
+    }
+    .btn:hover svg { transform: translateX(3px); }
+
+    .btn--primary {
+      background: linear-gradient(135deg, var(--ink) 0%, #23262e 100%);
+      color: #fff;
+      box-shadow: 0 12px 28px -14px rgba(26, 29, 36, 0.7);
+    }
+    .btn--primary:hover {
+      background: linear-gradient(135deg, var(--terracotta) 0%, #8b3e26 100%);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-accent);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+    .btn--ghost:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      background: rgba(184, 89, 58, 0.06);
+      transform: translateY(-3px);
+    }
+    .btn--back svg { transition: transform 0.35s var(--ease); }
+    .btn--back:hover svg { transform: translateX(-3px); }
+
+    /* ============================================================
+       FOOTER STRIP
+       ============================================================ */
+    .page-footer-strip {
+      margin-top: 3rem;
+      padding: 2.2rem 1.5rem;
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--r-lg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-footer-strip::before {
+      content: "";
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184, 89, 58, 0.25), transparent 70%);
+    }
+    .page-footer-strip p {
+      position: relative;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+      letter-spacing: 0.005em;
+    }
+    .page-footer-strip p em {
+      font-style: italic;
+      color: var(--terracotta-soft);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .portfolio-hero {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 2rem;
+      }
+      .portfolio-media__frame {
+        aspect-ratio: 4 / 3;
+        max-width: 520px;
+        margin-inline: auto;
+      }
+      .portfolio-media::before,
+      .portfolio-media::after { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --header-h: 76px; }
+      .page-wrap { padding: 2rem 18px 4rem; }
+      .portfolio-hero { padding: 1.5rem; gap: 2rem; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; width: 100%; }
+      .page-footer-strip { padding: 1.6rem 1.2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .portfolio-title { font-size: 1.9rem; }
+      .breadcrumb { font-size: 0.72rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
-{% include 'header.html' %}
-<section class="single-portfolio">
-  <div class="container1">
-    <h3 class="heading">Portfolio Details</h3>
-    <div class="content">
-      <a href="/showpackage"><img src="/media/{{ data.sampleimage }}" class="image" alt="Portfolio Image"></a>
-      <div class="desc">
-        <p><strong>Designer Name:</strong>{{ data.Designer_Name }}</p>
-        <p><strong>About Yourself:</strong>{{ data.aboutyourself }}</p>
-        <p><strong>Preferred Design Style:</strong>{{ data.designstyle }}</p>
-<!--        <p><strong>Category:</strong>{{ data.Portfoliocategory }}</p>-->
-        <p><strong>Designer Skills:</strong>{{ data.designerskill }}</p>
-        <p><strong>Experience and Specialties:</strong>{{ data.experience }}</p>
+
+  {% include 'header.html' %}
+
+  <main class="page-wrap">
+
+    <!-- ---------- Breadcrumb ---------- -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep" aria-hidden="true"></span>
+      <a href="/showportfolio">Portfolio</a>
+      <span class="breadcrumb__sep" aria-hidden="true"></span>
+      <span>{{ data.Designer_Name|default:"Details" }}</span>
+    </nav>
+
+    <!-- ---------- Hero Card ---------- -->
+    <section class="portfolio-hero">
+
+      <!-- Image -->
+      <div class="portfolio-media">
+        <a href="/showpackage" class="portfolio-media__frame" aria-label="View packages">
+          {% if data.sampleimage %}
+            <img
+              src="/media/{{ data.sampleimage }}"
+              alt="{{ data.Designer_Name|default:'Portfolio sample' }}"
+              loading="eager"
+              decoding="async"
+            >
+          {% else %}
+            <img
+              src="{% static 'images/dream house1.jpg' %}"
+              alt="Portfolio sample"
+              loading="eager"
+              decoding="async"
+            >
+          {% endif %}
+        </a>
       </div>
-    </div>
 
-     <!-- Back button -->
-     <div class="button-container">
-        <a href="/showportfolio" class="back-btn">Back to Portfolio</a>
-        {% if request.session.log_name %}
-        <a href="/showpackage" class="back-btn">Go to Packages</a>
-        {% else %}
-        <a href="/showpackage" class="back-btn">Go to Packages</a>
+      <!-- Body -->
+      <div class="portfolio-body">
+        <span class="eyebrow">Portfolio Details</span>
+
+        <h1 class="portfolio-title">
+          {{ data.Designer_Name|default:"Designer" }}
+          {% if data.designstyle %}
+            <em>· {{ data.designstyle }}</em>
+          {% endif %}
+        </h1>
+
+        {% if data.aboutyourself %}
+          <p class="portfolio-subtitle">{{ data.aboutyourself }}</p>
         {% endif %}
+
+        <!-- Detail grid -->
+        <div class="detail-grid">
+
+          {% if data.Designer_Name %}
+            <div class="detail-item">
+              <span class="detail-item__label">Designer</span>
+              <span class="detail-item__value">{{ data.Designer_Name }}</span>
+            </div>
+          {% endif %}
+
+          {% if data.designstyle %}
+            <div class="detail-item">
+              <span class="detail-item__label">Design Style</span>
+              <span class="detail-item__value">{{ data.designstyle }}</span>
+            </div>
+          {% endif %}
+
+          {% if data.experience %}
+            <div class="detail-item">
+              <span class="detail-item__label">Experience</span>
+              <span class="detail-item__value">{{ data.experience }}</span>
+            </div>
+          {% endif %}
+
+          {% if data.designerskill %}
+            <div class="detail-item">
+              <span class="detail-item__label">Skills</span>
+              <span class="detail-item__value">{{ data.designerskill }}</span>
+            </div>
+          {% endif %}
+
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+          <a href="/showpackage" class="btn btn--primary">
+            Go to Packages
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <a href="/showportfolio" class="btn btn--ghost btn--back">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M19 12H5M11 18l-6-6 6-6"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Back to Portfolio
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ---------- Footer strip ---------- -->
+    <div class="page-footer-strip">
+      <p>Every detail considered. <em>Every finish perfected.</em></p>
     </div>
 
-  </div>
-</section>
-{% include 'footer.html' %}
+  </main>
+
+  {% include 'footer.html' %}
+
 </body>
 </html>

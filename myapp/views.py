@@ -1,5 +1,13 @@
 from django.contrib import messages
 import razorpay
+from decimal import Decimal, ROUND_HALF_UP
+from uuid import uuid4
+
+from django import forms
+from django.db import transaction
+from django.urls import reverse
+from django.views.decorators.http import require_POST
+from requests.exceptions import RequestException
 from django.conf import settings
 from calendar import month
 from os import remove
@@ -26,7 +34,6 @@ from django.contrib.auth.models import User
 from functools import wraps
 from django.contrib.auth import login, logout as django_logout
 from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
 
 
 def login_required_custom(view_func):
@@ -58,7 +65,7 @@ def role_required(*allowed_roles):
                     request,
                     "You do not have permission to access this page."
                 )
-                return redirect("showportfolio")
+                return redirect("index")
 
             return view_func(request, *args, **kwargs)
 
@@ -79,7 +86,7 @@ def base():
 # Create your views here.
 def registerpage(request):
     if request.session.get("log_id"):
-        return redirect("showportfolio")
+        return redirect("index")
 
     context = base()
     return render(request, "Register.html", context)
@@ -87,7 +94,7 @@ def registerpage(request):
 
 def loginpage(request):
     if request.session.get("log_id"):
-        return redirect("showportfolio")
+        return redirect("index")
 
     context = base()
     return render(request, "login.html", context)
@@ -198,7 +205,7 @@ def checklogindata(request):
 
         print("AUTHENTICATED:", request.user.is_authenticated)
 
-        return redirect("showportfolio")
+        return redirect("index")
 
     else:
 
@@ -438,7 +445,6 @@ def addpackagepage(request):
     context = base()
     return render(request, "addpackage.html", context)
 
-
 @role_required("designer", "admin")
 def fetchpackagedata(request):  # insert data into  packagemodel
     # fetch package data
@@ -506,7 +512,6 @@ def myportfolios(request):
     })
 
     return render(request, "showportfolio.html", context)
-
 
 def showpackage(request):
     # fetch package data
@@ -663,106 +668,246 @@ def edit_package(request, package_id):
         }
     )
 
+SERVICE_PRICES = dict(zip(
+    (value for value, label in booking.SERVICE_CHOICES),
+    (500, 700, 1000, 1500, 800, 1200),
+    strict=True,
+))
+GATEWAY_ERRORS = (
+    razorpay.errors.BadRequestError, razorpay.errors.GatewayError,
+    razorpay.errors.ServerError, RequestException,
+)
+
+
+class BookingForm(forms.Form):
+    date = forms.DateTimeField(label="Preferred date and time", widget=forms.DateTimeInput(
+        format="%Y-%m-%dT%H:%M", attrs={"type": "datetime-local"},
+    ))
+    location = forms.CharField()
+    bhkType = forms.ChoiceField(label="BHK type", choices=[
+        ("", "Select BHK type"), ("1 BHK", "1 BHK"), ("2 BHK", "2 BHK"),
+        ("3 BHK", "3 BHK"), ("4 BHK or more", "4 BHK or more"),
+    ])
+    propertySize = forms.DecimalField(
+        label="Property size (sq. ft.)", min_value=1, max_digits=12, decimal_places=2,
+    )
+    requirement = forms.CharField(
+        label="Additional requirements", required=False, widget=forms.Textarea(attrs={"rows": 3}),
+    )
+    services = forms.MultipleChoiceField(choices=booking.SERVICE_CHOICES, required=False)
+    terms = forms.BooleanField(label="I agree to the terms and conditions")
+
+
+def razorpay_client():
+    return razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
+
+
+def rupees_to_paise(amount):
+    return int((Decimal(str(amount)) * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
+def render_booking(request, package, form):
+    selected = form["services"].value() or []
+    return render(request, "booking.html", {
+        **base(),
+        "data": package,
+        "form": form,
+        "services": [
+            (value, label, SERVICE_PRICES[value], value in selected)
+            for value, label in booking.SERVICE_CHOICES
+        ],
+    })
+
+
 @role_required("client")
 def bookingpage(request, pack_id):
-    context = base()
-    packagesdetails = packages.objects.get(id=pack_id)
-    context.update({
-        "data": packagesdetails
-    })
-    print(context)
-    return render(request, "booking.html", context)
+    package = get_object_or_404(packages, pk=pack_id)
+    return render_booking(request, package, BookingForm())
 
 
+@role_required("client")
+def package_cart(request):
+    items = packages.objects.filter(pk__in=request.session.get("package_cart", [])).order_by("pk")
+    return render(request, "package_cart.html", {**base(), "cart_items": items})
 
-# Initialize Razorpay client
-razorpay_client = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
+
+@role_required("client")
+@require_POST
+def add_package_to_cart(request, pack_id):
+    package = get_object_or_404(packages, pk=pack_id)
+    cart = request.session.get("package_cart", [])
+    if package.pk not in cart:
+        request.session["package_cart"] = [*cart, package.pk]
+        messages.success(request, "Package added to your cart.")
+    return redirect("package_cart")
+
+
+@role_required("client")
+@require_POST
+def remove_package_from_cart(request, pack_id):
+    request.session["package_cart"] = [
+        package_id for package_id in request.session.get("package_cart", [])
+        if package_id != pack_id
+    ]
+    return redirect("package_cart")
+
 
 
 @role_required("client")
 def featchbooking(request):
+    if request.method != "POST":
+        return redirect("managebooking")
 
-    context = base()
-
-    if request.method == "POST":
-
-        package_id = request.POST.get("package_id")
-
-        package = get_object_or_404(
-            packages,
-            id=package_id
-        )
-
-        client = get_object_or_404(
-            registermodel,
-            id=request.session["log_id"]
-        )
-
-        Client_Name = request.POST.get("Client_Name")
-        packagetype = request.POST.get("Package-type")
-        designstyle = request.POST.get("Design_style")
-        packagecategory = request.POST.get("category")
-        datetime = request.POST.get("date")
-        location = request.POST.get("location")
-        BHKType = request.POST.get("bhkType")
-        propertySize = request.POST.get("propertySize")
-        Time_duration = request.POST.get("Time_duration")
-        requirment = request.POST.get("requirement")
-        services = request.POST.getlist("services")
-        total_package = request.POST.get("total_price")
-
-        half_payment = float(total_package) / 2
-
-        insertquery = booking(
-            client_id=client,
-            Client_Name=Client_Name,
-            package_type=packagetype,
-            design_style=designstyle,
-            totalamount=total_package,
-            package_category=packagecategory,
-            date_time=datetime,
-            location=location,
-            BHKType=BHKType,
-            propertySize=propertySize,
-            Time_duration=Time_duration,
-            status="Pending",
-            requirement=requirment,
-            services=",".join(services),
-            package_id=package
-        )
-
-        insertquery.save()
-
-        order_data = {
-            "amount": int(half_payment * 100),
-            "currency": "INR",
-            "receipt": str(insertquery.id),
-            "payment_capture": 1
-        }
-
-        razorpay_order = razorpay_client.order.create(
-            order_data
-        )
-
-        payment = Payment(
-            booking=insertquery,
-            razorpay_order_id=razorpay_order["id"],
-            amount=half_payment,
-            status="Pending"
-        )
-
-        payment.save()
-
-        return redirect(
-            "payment_page",
-            order_id=razorpay_order["id"]
-        )
-
-    return render(
-        request,
-        "booking.html",
-        context
+    # Validate package ID
+    package_id_field = forms.IntegerField(
+        min_value=1,
+        max_value=2**63 - 1
     )
+
+    try:
+        package_id = package_id_field.clean(
+            request.POST.get("package_id")
+        )
+    except forms.ValidationError:
+        messages.error(request, "Invalid package selected.")
+        return redirect("managebooking")
+
+    # Get selected package
+    package = get_object_or_404(packages, pk=package_id)
+
+    # Validate booking form
+    form = BookingForm(request.POST)
+
+    if not form.is_valid():
+        return render_booking(request, package, form)
+
+    details = form.cleaned_data
+
+    # Get logged-in client
+    client = get_object_or_404(
+        registermodel,
+        pk=request.session["log_id"]
+    )
+
+    # Remove duplicate services
+    services = list(dict.fromkeys(details["services"]))
+
+    # Validate selected services
+    valid_services = dict(booking.SERVICE_CHOICES)
+
+    if any(service not in valid_services for service in services):
+        form.add_error(None, "Invalid service selected.")
+        return render_booking(request, package, form)
+
+    # Calculate package price
+    try:
+        base_price = Decimal(str(package.package_price))
+
+        if not base_price.is_finite() or base_price <= 0:
+            raise ValueError("Invalid package price.")
+
+        total_paise = rupees_to_paise(
+            base_price + sum(
+                SERVICE_PRICES[service] for service in services
+            )
+        )
+
+        # Calculate 50% booking deposit
+        amount_paise = (total_paise + 1) // 2
+
+    except (ValueError, TypeError, ArithmeticError):
+        form.add_error(None, "Invalid package price.")
+        return render_booking(request, package, form)
+
+    if amount_paise < 100:
+        form.add_error(
+            None,
+            "The booking deposit must be at least INR 1."
+        )
+        return render_booking(request, package, form)
+
+    # Check Razorpay Test API credentials
+    if not (
+        settings.RAZORPAY_KEY_ID
+        and settings.RAZORPAY_KEY_SECRET
+    ):
+        form.add_error(
+            None,
+            "Razorpay Test Mode credentials are not configured."
+        )
+        return render_booking(request, package, form)
+
+    # Create Razorpay order
+    try:
+        order = razorpay_client().order.create(
+            {
+                "amount": amount_paise,
+                "currency": "INR",
+                "receipt": uuid4().hex,
+            },
+            timeout=10
+        )
+
+    except GATEWAY_ERRORS:
+        form.add_error(
+            None,
+            "Unable to start Razorpay checkout. Please try again."
+        )
+        return render_booking(request, package, form)
+
+    # Save booking and payment in database
+    try:
+        with transaction.atomic():
+
+            reservation = booking.objects.create(
+                client_id=client,
+                Designerid=package.Designerid,
+                Client_Name=client.fullname,
+                package_type=str(package.package_type or ""),
+                design_style=package.package_design_style,
+                totalamount=total_paise / 100,
+                package_category=package.package_category,
+                date_time=details["date"],
+                location=details["location"],
+                BHKType=details["bhkType"],
+                propertySize=details["propertySize"],
+                Time_duration=package.time_duration,
+                status="Pending",
+                requirement=details["requirement"],
+                services=services,
+                package_id=package,
+            )
+
+            Payment.objects.create(
+                booking=reservation,
+                razorpay_order_id=order["id"],
+                amount=amount_paise / 100,
+                status="Pending",
+            )
+
+    except Exception:
+        # Do not expose internal database errors to the customer
+        messages.error(
+            request,
+            "Unable to save your booking. Please try again."
+        )
+        return redirect("managebooking")
+
+    # Remove booked package from cart
+    cart = request.session.get("package_cart", [])
+
+    if package.pk in cart:
+        request.session["package_cart"] = [
+            item for item in cart
+            if item != package.pk
+        ]
+
+    # Redirect to Razorpay checkout
+    return redirect(
+        "payment_page",
+        order_id=order["id"]
+    )
+
 
 @role_required("client", "admin")
 def payment_history(request):
@@ -780,7 +925,7 @@ def payment_history(request):
         )
 
     context.update({
-        "payments": payments
+        "payments": payments.select_related("booking").order_by("-created_at")
     })
 
     return render(
@@ -794,9 +939,9 @@ def managebookingpage(request):
 
     context = base()
 
-    fetchdata = booking.objects.filter(
-        client_id=request.session["log_id"]
-    )
+    fetchdata = booking.objects.filter(client_id=request.session["log_id"]).select_related(
+        "package_id__Designerid",
+    ).prefetch_related("payment_set").order_by("-pk")
 
     context.update({
         "data": fetchdata,
@@ -810,41 +955,11 @@ def managebookingpage(request):
 
 @role_required("designer", "admin")
 def desmanagebookingpage(request):
-    context = base()
-    client_id_loggedin = request.session["log_id"]
-    fetchdata = booking.objects.filter(package_id__Designerid__id=client_id_loggedin)
-    print(fetchdata)
-    context = {
-        "data": fetchdata,
-    }
+    reservations = booking.objects.select_related("package_id__Designerid").order_by("-pk")
+    if request.session["log_role"] == "designer":
+        reservations = reservations.filter(package_id__Designerid=request.session["log_id"])
+    return render(request, "managebooking.html", {**base(), "data": reservations})
 
-    return render(request, "managebooking.html", context)
-
-@role_required("client")
-def insertintobooking(request):
-    context = base()
-    print(context)
-    package_id = request.POST.get("package_id")
-    price = request.POST.get("price")
-    quantity = request.POST.get("quantity")
-
-    client_id = request.session["log_id"]
-    totalamount = int(quantity) * float(price)
-
-    try:
-        fetchdata = booking.objects.get(client_id=client_id, package_id=package_id, bookingid=1)
-    except:
-        fetchdata = None
-
-        if fetchdata is not None:
-            fetchdata.quantity += int(quantity)
-            fetchdata.total += int(totalamount)
-            fetchdata.save()
-        else:
-            insertquery = booking(client_id=registermodel(id=client_id), package_id=packages(id=package_id),
-                                  quantity=quantity, totalamount=totalamount, bookingstatus=1, bookingid=0)
-            insertquery.save()
-    return redirect("Booking.html",context)
 
 @role_required("designer", "admin")
 def showbooking(request):
@@ -858,6 +973,7 @@ def showbooking(request):
 
 
 @role_required("client", "admin")
+@require_POST
 def cancelbooking(request, id):
 
     if request.session.get("log_role") == "admin":
@@ -883,7 +999,7 @@ def cancelbooking(request, id):
         "Booking canceled successfully."
     )
 
-    return redirect("managebooking")
+    return redirect("managebooking" if request.session["log_role"] == "client" else "desmanagebooking")
 
 def contactpage(request):
     context = base()
@@ -923,7 +1039,6 @@ def reviewpage(request):
     context = base()
     print(context)
     return render(request, "Review.html",context)
-
 
 @role_required("client")
 def fetchreviewdata(request):
@@ -971,58 +1086,87 @@ def managereviewpage(request):
 
     return render(request, "managereview.html", context)
 
-
 def thankyoupage(request):
     context = base()
     print(context)
     return render(request, "thankyoupage.html")
 
-
-@csrf_exempt
 @role_required("client")
+@require_POST
 def payment_success(request):
-    if request.method == "POST":
-        order_id = request.POST.get("razorpay_order_id")
+    order_id = request.POST.get("razorpay_order_id")
+    action = request.POST.get("action")
 
-        try:
-            payment = Payment.objects.get(razorpay_order_id=order_id)
-            params = {
-                'razorpay_order_id': order_id,
-            }
+    if not order_id or action not in ["success", "failure"]:
+        messages.error(request, "Invalid payment request.")
+        return redirect("managebooking")
 
-            # Verify payment signature
+    with transaction.atomic():
+        payment = get_object_or_404(
+            Payment.objects.select_for_update().select_related("booking"),
+            razorpay_order_id=order_id,
+            booking__client_id=request.session["log_id"],
+        )
+
+        if payment.status == "Completed":
+            messages.info(request, "This payment is already completed.")
+            return redirect("managebooking")
+
+        if payment.booking.status == "canceled":
+            messages.error(request, "This booking has been canceled.")
+            return redirect("managebooking")
+
+        if action == "success":
             payment.status = "Completed"
-            payment.save()
+            payment.razorpay_payment_id = (
+                f"DEMO-PAY-{uuid4().hex[:12].upper()}"
+            )
+            payment.razorpay_signature = None
+            payment.save(update_fields=[
+                "status",
+                "razorpay_payment_id",
+                "razorpay_signature",
+            ])
 
-            # Update booking status
             payment.booking.status = "Confirmed"
-            payment.booking.save()
+            payment.booking.save(update_fields=["status"])
 
-            messages.success(request, "Payment successful! Booking confirmed.")
-            return redirect("featchbooking")  # Redirect to booking page or confirmation page
+            messages.success(
+                request,
+                "Demo payment successful! Your booking is confirmed."
+            )
 
-        except Payment.DoesNotExist:
-            messages.error(request, "Payment record not found.")
-            return redirect("featchbooking")
+        else:
+            payment.status = "Failed"
+            payment.save(update_fields=["status"])
 
-    return JsonResponse({"error": "Invalid request"}, status=400)
+            messages.error(
+                request,
+                "Demo payment failed. You can try again."
+            )
+
+    return redirect("managebooking")
+
 
 @role_required("client")
 def payment_page(request, order_id):
-    try:
-        payment = Payment.objects.get(razorpay_order_id=order_id)
-    except Payment.DoesNotExist:
-        messages.error(request, "Invalid payment request.")
-        return redirect("featchbooking")
+    payment = get_object_or_404(
+        Payment.objects.select_related("booking"),
+        razorpay_order_id=order_id,
+        booking__client_id=request.session["log_id"],
+    )
 
-    context = {
-        "order_id": payment.razorpay_order_id,
-        "amount": int(payment.amount * 100),
-        "finalamount": int(payment.amount),  # Convert to paisa
-        "key": settings.RAZORPAY_KEY_ID,  # Your Razorpay Key
-    }
-    return render(request, "payment_page.html", context)
+    if payment.status == "Completed":
+        return redirect("payment_history")
 
+    return render(request, "payment_page.html", {
+        **base(),
+        "payment": payment,
+        "can_pay": (
+            payment.booking.status == "Pending"
+            and payment.status in ["Pending", "Failed"]
+        ),
+    })
 
 def forgot_password(request):
 
@@ -1058,7 +1202,6 @@ def forgot_password(request):
         return redirect("verify_otp")
 
     return render(request, "forgotpassword.html")
-
 
 def verify_otp(request):
 

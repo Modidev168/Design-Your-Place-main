@@ -1,158 +1,641 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <title>Email Verification</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Verification — Interior Home Decor</title>
 
-    <style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-        .otp-container{
-            width:420px;
-            margin:80px auto;
-            background:#fff;
-            padding:35px;
-            border-radius:12px;
-            box-shadow:0 0 15px rgba(0,0,0,.1);
-            text-align:center;
-        }
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+       ============================================================ */
+    :root {
+      --ink:        #1a1d24;
+      --ink-2:      #333843;
+      --ink-soft:   #5a616e;
+      --muted:      #8b9099;
+      --line:       rgba(26, 29, 36, 0.08);
+      --line-strong:rgba(26, 29, 36, 0.14);
 
-        .otp-container h2{
-            margin-bottom:10px;
-        }
+      --cream:      #faf7f2;
+      --sand:       #f2ede4;
+      --surface:    #ffffff;
 
-        .otp-container p{
-            color:#777;
-            margin-bottom:25px;
-        }
+      --terracotta: #b8593a;
+      --terracotta-soft: #d17a5e;
+      --terracotta-tint: rgba(184, 89, 58, 0.1);
+      --gold:       #c19a4f;
+      --olive:      #6b7355;
+      --success:    #4ade80;
+      --danger:     #d9534f;
 
-        .otp-inputs{
-            display:flex;
-            justify-content:space-between;
-            margin-bottom:25px;
-        }
+      --shadow-sm:  0 4px 14px rgba(26, 29, 36, 0.06);
+      --shadow-md:  0 16px 40px -16px rgba(26, 29, 36, 0.18);
+      --shadow-lg:  0 32px 64px -24px rgba(26, 29, 36, 0.25);
+      --shadow-accent: 0 20px 45px -18px rgba(184, 89, 58, 0.5);
 
-        .otp-inputs input{
-            width:55px;
-            height:55px;
-            text-align:center;
-            font-size:22px;
-            border:1px solid #ddd;
-            border-radius:10px;
-            outline:none;
-        }
+      --r-sm: 10px;
+      --r:    18px;
+      --r-lg: 28px;
+      --r-pill: 999px;
 
-        .otp-inputs input:focus{
-            border:2px solid #7b61ff;
-        }
+      --ease:     cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-        .verify-btn{
-            width:100%;
-            border:none;
-            padding:14px;
-            border-radius:8px;
-            color:white;
-            font-size:16px;
-            cursor:pointer;
-            background:linear-gradient(90deg,#7b61ff,#ffb347);
-        }
+      --header-h: 96px;
+    }
 
-        .resend{
-            margin-top:18px;
-        }
+    /* ============================================================
+       BASE
+       ============================================================ */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding-top: var(--header-h);
+      min-height: 100vh;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
 
-        .resend a{
-            text-decoration:none;
-            color:#7b61ff;
-            font-weight:bold;
-        }
+    /* ============================================================
+       LAYOUT
+       ============================================================ */
+    .verify-wrap {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 3rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* soft decorative orbs */
+    .verify-wrap::before {
+      content: "";
+      position: absolute;
+      top: -180px;
+      right: -140px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184, 89, 58, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+    .verify-wrap::after {
+      content: "";
+      position: absolute;
+      bottom: -180px;
+      left: -140px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(193, 154, 79, 0.12), transparent 70%);
+      pointer-events: none;
+    }
 
-    </style>
+    /* ============================================================
+       CARD
+       ============================================================ */
+    .otp-container {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 3rem 2.5rem 2.5rem;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      z-index: 1;
+      animation: cardIn 0.6s var(--ease-out) both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to   { opacity: 1; transform: none; }
+    }
+    /* top accent bar */
+    .otp-container::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold));
+    }
 
+    /* ============================================================
+       ICON BADGE
+       ============================================================ */
+    .verify-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 1.4rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--terracotta) 0%, #8b3e26 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow:
+        0 12px 28px -12px rgba(184, 89, 58, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      position: relative;
+      animation: iconPop 0.7s var(--ease-out) 0.1s both;
+    }
+    @keyframes iconPop {
+      from { opacity: 0; transform: scale(0.7); }
+      to   { opacity: 1; transform: none; }
+    }
+    .verify-icon svg { width: 34px; height: 34px; }
+
+    /* ============================================================
+       HEADING
+       ============================================================ */
+    .otp-container h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.7rem, 3.6vw, 2.1rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0 0 0.6rem;
+    }
+    .otp-container h2 em {
+      font-style: italic;
+      background: linear-gradient(100deg, var(--terracotta), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .otp-subtitle {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      max-width: 34ch;
+      margin: 0 auto 2rem;
+    }
+    .otp-subtitle strong {
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       OTP INPUTS
+       ============================================================ */
+    .otp-form { margin: 0; }
+
+    .otp-inputs {
+      display: flex;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-bottom: 1.8rem;
+      direction: ltr;
+    }
+
+    .otp-box {
+      width: 52px;
+      height: 60px;
+      padding: 0;
+      text-align: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--cream);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 14px;
+      outline: none;
+      transition:
+        border-color 0.25s var(--ease),
+        background 0.25s var(--ease),
+        box-shadow 0.25s var(--ease),
+        transform 0.2s var(--ease);
+      caret-color: var(--terracotta);
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    .otp-box::-webkit-outer-spin-button,
+    .otp-box::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .otp-box:hover {
+      border-color: rgba(184, 89, 58, 0.4);
+    }
+    .otp-box:focus {
+      border-color: var(--terracotta);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(184, 89, 58, 0.14);
+      transform: translateY(-2px);
+    }
+    .otp-box.is-filled {
+      border-color: var(--terracotta);
+      background: linear-gradient(180deg, rgba(184, 89, 58, 0.04), rgba(193, 154, 79, 0.03));
+    }
+
+    /* shake animation for wrong OTP */
+    @keyframes otpShake {
+      0%, 100% { transform: translateX(0); }
+      20%      { transform: translateX(-6px); }
+      40%      { transform: translateX(6px); }
+      60%      { transform: translateX(-4px); }
+      80%      { transform: translateX(4px); }
+    }
+    .otp-inputs.is-error { animation: otpShake 0.45s var(--ease); }
+    .otp-inputs.is-error .otp-box {
+      border-color: var(--danger);
+      background: rgba(217, 83, 79, 0.06);
+    }
+
+    /* ============================================================
+       VERIFY BUTTON
+       ============================================================ */
+    .verify-btn {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      border: none;
+      border-radius: var(--r-pill);
+      background: linear-gradient(135deg, #23262e 0%, var(--ink) 100%);
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 14px 30px -14px rgba(26, 29, 36, 0.75);
+      transition:
+        transform 0.35s var(--ease),
+        box-shadow 0.35s var(--ease),
+        background 0.35s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+    .verify-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, var(--terracotta), var(--gold));
+      opacity: 0;
+      transition: opacity 0.35s var(--ease);
+    }
+    .verify-btn > * { position: relative; z-index: 1; }
+    .verify-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-accent);
+    }
+    .verify-btn:hover::before { opacity: 1; }
+    .verify-btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+    .verify-btn:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 3px;
+    }
+    .verify-btn svg {
+      width: 17px;
+      height: 17px;
+      transition: transform 0.35s var(--ease);
+    }
+    .verify-btn:hover svg { transform: translateX(3px); }
+
+    /* ============================================================
+       RESEND
+       ============================================================ */
+    .resend {
+      margin-top: 1.6rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .resend a {
+      color: var(--terracotta);
+      font-weight: 600;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .resend a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease);
+    }
+    .resend a:hover { color: #8b3e26; }
+    .resend a:hover::after { transform: scaleX(1); }
+
+    /* Timer chip */
+    .resend-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--r-pill);
+      background: var(--cream);
+      border: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+    }
+    .resend-timer[hidden] { display: none; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 768px) {
+      :root { --header-h: 76px; }
+      .verify-wrap { padding: 2rem 1rem 3rem; }
+      .otp-container { padding: 2.2rem 1.6rem 1.9rem; }
+      .otp-inputs { gap: 0.4rem; }
+      .otp-box {
+        width: 46px;
+        height: 54px;
+        font-size: 1.5rem;
+        border-radius: 12px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .otp-inputs { gap: 0.3rem; }
+      .otp-box {
+        width: 42px;
+        height: 50px;
+        font-size: 1.35rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-{% include 'header.html' %}
+  {% include 'header.html' %}
 
-{% if messages %}
-{% for i in messages %}
-<script>
-alert("{{ i }}");
-</script>
-{% endfor %}
-{% endif %}
+  <!-- Flash messages as elegant toasts (no alert popups) -->
+  {% if messages %}
+    <div class="verify-toasts" aria-live="polite">
+      {% for i in messages %}
+        <div class="verify-toast" data-toast>{{ i }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
 
-<section class="login-sec">
+  <main class="verify-wrap">
 
-<div class="otp-container">
+    <div class="otp-container">
 
-<h2>Email Verification</h2>
+      <!-- Icon -->
+      <div class="verify-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11z"
+                stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M4 7l8 6 8-6"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
 
-<p>
-We've sent a 6-digit verification code to your email.
-</p>
+      <h2>Verify your <em>email</em></h2>
 
-<form method="POST">
+      <p class="otp-subtitle">
+        We've sent a 6-digit code to your inbox.
+        Enter it below to confirm your account.
+      </p>
 
-{% csrf_token %}
+      <form method="POST" class="otp-form" id="otpForm" novalidate>
+        {% csrf_token %}
 
-<div class="otp-inputs">
+        <div class="otp-inputs" id="otpInputs">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code"
+                 maxlength="1" class="otp-box" aria-label="Digit 1" autofocus>
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                 class="otp-box" aria-label="Digit 2">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                 class="otp-box" aria-label="Digit 3">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                 class="otp-box" aria-label="Digit 4">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                 class="otp-box" aria-label="Digit 5">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                 class="otp-box" aria-label="Digit 6">
+        </div>
 
-<input type="text" maxlength="1" class="otp-box">
-<input type="text" maxlength="1" class="otp-box">
-<input type="text" maxlength="1" class="otp-box">
-<input type="text" maxlength="1" class="otp-box">
-<input type="text" maxlength="1" class="otp-box">
-<input type="text" maxlength="1" class="otp-box">
+        <input type="hidden" name="otp" id="otp">
 
-</div>
+        <button type="submit" class="verify-btn" id="verifyBtn">
+          <span>Verify &amp; continue</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
 
-<input type="hidden" name="otp" id="otp">
+      </form>
 
-<button class="verify-btn">
-Verify
-</button>
+      <div class="resend">
+        <span>Didn't get it?</span>
+        <a href="{% url 'forgot_password' %}" id="resendLink">Resend OTP</a>
+        <span class="resend-timer" id="resendTimer" hidden>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span id="resendCount">30</span>s
+        </span>
+      </div>
 
-</form>
+    </div>
 
-<div class="resend">
-<a href="{% url 'forgot_password' %}">
-Resend OTP
-</a>
-</div>
+  </main>
 
-</div>
+  {% include 'footer.html' %}
 
-</section>
+  <!-- Toast styles + behaviour -->
+  <style>
+    .verify-toasts {
+      position: fixed;
+      top: calc(var(--header-h) + 16px);
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .verify-toast {
+      pointer-events: auto;
+      background: #1a1d24;
+      color: #fff;
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.88rem;
+      box-shadow: 0 32px 64px -24px rgba(26, 29, 36, 0.4);
+      border-left: 3px solid #b8593a;
+      max-width: 340px;
+      animation: toastIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @media (max-width: 500px) {
+      .verify-toasts { left: 16px; right: 16px; }
+      .verify-toast { max-width: none; }
+    }
+  </style>
 
-{% include 'footer.html' %}
+  <script>
+  (function () {
+    "use strict";
 
-<script>
+    var boxes  = Array.prototype.slice.call(document.querySelectorAll(".otp-box"));
+    var hidden = document.getElementById("otp");
+    var wrap   = document.getElementById("otpInputs");
+    var form   = document.getElementById("otpForm");
 
-const boxes=document.querySelectorAll(".otp-box");
-const hidden=document.getElementById("otp");
+    if (!boxes.length) return;
 
-boxes.forEach((box,index)=>{
+    /* ---------------- Sync hidden field + filled state ---------------- */
+    function sync() {
+      var value = boxes.map(function (b) { return b.value; }).join("");
+      hidden.value = value;
+      boxes.forEach(function (b) {
+        b.classList.toggle("is-filled", !!b.value);
+      });
+    }
 
-box.addEventListener("keyup",(e)=>{
+    /* ---------------- Digit-only input ---------------- */
+    boxes.forEach(function (box, i) {
 
-if(box.value.length==1 && index<boxes.length-1)
-boxes[index+1].focus();
+      // Only digits
+      box.addEventListener("input", function () {
+        var v = box.value.replace(/\D/g, "");
+        box.value = v.slice(0, 1);
+        sync();
+        if (box.value && i < boxes.length - 1) {
+          boxes[i + 1].focus();
+          boxes[i + 1].select();
+        }
+        // Auto-submit when all 6 are filled
+        if (hidden.value.length === 6) {
+          // small delay so user sees the last digit render
+          setTimeout(function () { form.requestSubmit ? form.requestSubmit() : form.submit(); }, 220);
+        }
+      });
 
-let otp="";
+      // Backspace moves to previous
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "Backspace" && !box.value && i > 0) {
+          boxes[i - 1].focus();
+          boxes[i - 1].value = "";
+          sync();
+          e.preventDefault();
+        }
+        if (e.key === "ArrowLeft"  && i > 0)             { boxes[i - 1].focus(); e.preventDefault(); }
+        if (e.key === "ArrowRight" && i < boxes.length-1){ boxes[i + 1].focus(); e.preventDefault(); }
+      });
 
-boxes.forEach(b=>{
-otp+=b.value;
-});
+      // Select on focus
+      box.addEventListener("focus", function () { box.select(); });
 
-hidden.value=otp;
+      // Paste handling
+      box.addEventListener("paste", function (e) {
+        e.preventDefault();
+        var text = (e.clipboardData || window.clipboardData).getData("text") || "";
+        var digits = text.replace(/\D/g, "").slice(0, boxes.length);
+        if (!digits) return;
+        digits.split("").forEach(function (d, idx) {
+          if (boxes[idx]) boxes[idx].value = d;
+        });
+        sync();
+        var next = Math.min(digits.length, boxes.length - 1);
+        boxes[next].focus();
+        if (hidden.value.length === 6) {
+          setTimeout(function () { form.requestSubmit ? form.requestSubmit() : form.submit(); }, 220);
+        }
+      });
+    });
 
-});
+    sync();
 
-});
+    /* ---------------- Resend cooldown ---------------- */
+    var resendLink  = document.getElementById("resendLink");
+    var resendTimer = document.getElementById("resendTimer");
+    var resendCount = document.getElementById("resendCount");
 
-</script>
+    if (resendLink && resendTimer) {
+      resendLink.addEventListener("click", function () {
+        // Start 30s cooldown
+        var left = 30;
+        resendCount.textContent = left;
+        resendTimer.hidden = false;
+        resendLink.style.pointerEvents = "none";
+        resendLink.style.opacity = "0.5";
+
+        var t = setInterval(function () {
+          left -= 1;
+          resendCount.textContent = left;
+          if (left <= 0) {
+            clearInterval(t);
+            resendTimer.hidden = true;
+            resendLink.style.pointerEvents = "";
+            resendLink.style.opacity = "";
+          }
+        }, 1000);
+      });
+    }
+
+    /* ---------------- Error shake if server sent an error message ---------------- */
+    var toasts = document.querySelectorAll(".verify-toast");
+    if (toasts.length) {
+      toasts.forEach(function (t) {
+        var txt = (t.textContent || "").toLowerCase();
+        if (txt.indexOf("invalid") !== -1 || txt.indexOf("incorrect") !== -1 || txt.indexOf("wrong") !== -1) {
+          wrap.classList.add("is-error");
+          setTimeout(function () { wrap.classList.remove("is-error"); }, 700);
+        }
+        // Auto-dismiss
+        setTimeout(function () {
+          t.style.transition = "opacity .35s, transform .35s";
+          t.style.opacity = "0";
+          t.style.transform = "translateX(20px)";
+          setTimeout(function () { t.remove(); }, 380);
+        }, 4500);
+      });
+    }
+  })();
+  </script>
 
 </body>
-
 </html>

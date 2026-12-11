@@ -1,521 +1,888 @@
-<!doctype html>
-<html lang="en">
+{% load static %}
+<!-- ================= HEADER ================= -->
+<header id="site-header">
+  <div class="container">
+    <nav class="navbar">
 
-<!-- Mirrored from p.w3layouts.com/demos_new/template_demo/19-01-2021/furnishings-liberty-demo_Free/359584297/web/contact.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 22 Nov 2024 08:48:01 GMT -->
-<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
-<head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Furnishings - Interior & Furniture Category Responsive Web Template - Contact : W3Layouts</title>
-    <!-- google-fonts -->
-    <link href="http://fonts.googleapis.com/css2?family=Crimson+Pro:wght@200;300;400;500;600;700;800;900&amp;display=swap"
-        rel="stylesheet">
-    <link href="http://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&amp;display=swap"
-        rel="stylesheet">
-    <!-- //google-fonts -->
-    <!-- Template CSS Style link -->
-    <link rel="stylesheet" href="../../static/css/style-liberty.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
-    <!-- FontAwesome CDN -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+      <!-- Brand -->
+      <a class="navbar-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-mark-inner"></span>
+        </span>
+        <span class="brand-text">Interior Home <em>Decor</em></span>
+      </a>
 
-</head>
+      <!-- Mobile toggler -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        aria-controls="navbarMain"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
 
-<body>
-<script src="../../../../../../../m.servedby-buysellads.com/monetization.js" type="text/javascript"></script>
-<script>
-(function(){
-	if(typeof _bsa !== 'undefined' && _bsa) {
-  		// format, zoneKey, segment:value, options
-  		_bsa.init('flexbar', 'CKYI627U', 'placement:w3layoutscom');
-  	}
-})();
-</script>
-<script>
-(function(){
-if(typeof _bsa !== 'undefined' && _bsa) {
-	// format, zoneKey, segment:value, options
-	_bsa.init('fancybar', 'CKYDL2JN', 'placement:demo');
-}
-})();
-</script>
-<script>
-(function(){
-	if(typeof _bsa !== 'undefined' && _bsa) {
-  		// format, zoneKey, segment:value, options
-  		_bsa.init('stickybox', 'CKYI653J', 'placement:w3layoutscom');
-  	}
-})();
-</script>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src='https://www.googletagmanager.com/gtag/js?id=G-98H8KRKT85'></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+      <!-- Nav -->
+      <div class="navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav">
 
-  gtag('config', 'G-98H8KRKT85');
-</script>
+          {% if request.session.log_id %}
 
-<meta name="robots" content="noindex">
-<body><link rel="stylesheet" href="../../../../../../../../static/css/font-awesome.min.css">
-<!-- New toolbar-->
+            <!-- ============ LOGGED IN: Portfolio ============ -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" aria-haspopup="true" aria-expanded="false">
+                Portfolio <i class="caret" aria-hidden="true"></i>
+              </a>
+              <div class="dropdown-menu">
+                {% for i in portfolio %}
+                  <a class="dropdown-item" href="/categorywiseportfolio/{{ i.id }}">{{ i.Portcatname }}</a>
+                {% endfor %}
+                <a class="dropdown-item" href="/showportfolio">All Portfolio</a>
+                {% if request.session.log_role == "designer" %}
+                  <a class="dropdown-item" href="/myportfolios">My Portfolio</a>
+                {% endif %}
+              </div>
+            </li>
+
+            <!-- ============ LOGGED IN: Packages ============ -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" aria-haspopup="true" aria-expanded="false">
+                Packages <i class="caret" aria-hidden="true"></i>
+              </a>
+              <div class="dropdown-menu">
+                {% for i in package %}
+                  <a class="dropdown-item" href="/categorywisepackage/{{ i.id }}">{{ i.Packcatname }}</a>
+                {% endfor %}
+                <a class="dropdown-item" href="/showpackage">All Packages</a>
+                {% if request.session.log_role == "designer" %}
+                  <a class="dropdown-item" href="/mypackages">My Packages</a>
+                {% endif %}
+              </div>
+            </li>
+
+            <!-- ============ LOGGED IN: Designer Pages ============ -->
+            {% if request.session.log_role == "designer" %}
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" aria-haspopup="true" aria-expanded="false">
+                Pages <i class="caret" aria-hidden="true"></i>
+              </a>
+              <div class="dropdown-menu">
+                <a class="dropdown-item" href="/addportfolio">Add Portfolio</a>
+                <a class="dropdown-item" href="/addpackage">Add Package</a>
+                <a class="dropdown-item" href="/manageportfolio">Manage Portfolio</a>
+                <a class="dropdown-item" href="/managepackage">Manage Package</a>
+                <a class="dropdown-item" href="/managebookings">Show Bookings</a>
+              </div>
+            </li>
+            {% endif %}
+
+            <!-- ============ LOGGED IN: Client Pages ============ -->
+            {% if request.session.log_role == "client" %}
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" aria-haspopup="true" aria-expanded="false">
+                Pages <i class="caret" aria-hidden="true"></i>
+              </a>
+              <div class="dropdown-menu">
+                <a class="dropdown-item" href="{% url 'package_cart' %}">My Cart</a>
+                <a class="dropdown-item" href="{% url 'managebooking' %}">My Bookings</a>
+                <a class="dropdown-item" href="{% url 'payment_history' %}">Payment History</a>
+                <a class="dropdown-item" href="/Review">Review</a>
+              </div>
+            </li>
+            {% endif %}
+
+            <!-- ============ LOGGED IN: Contact ============ -->
+            <li class="nav-item">
+              <a class="nav-link" href="/contact">Contact Us</a>
+            </li>
+
+            <!-- ============ LOGGED IN: AI Tools (client / admin) ============ -->
+            {% if request.session.log_role == "client" or request.session.log_role == "admin" %}
+              <li class="nav-item nav-ai">
+                <a class="nav-link" href="{% url 'ai_room_designer' %}">
+                  <span class="ai-dot" aria-hidden="true"></span> AI Room Designer
+                </a>
+              </li>
+              <li class="nav-item nav-ai">
+                <a class="nav-link" href="{% url 'ai_room_history' %}">
+                  <span class="ai-dot" aria-hidden="true"></span> Design History
+                </a>
+              </li>
+            {% endif %}
+
+            <!-- ============ LOGGED IN: Logout ============ -->
+            <li class="nav-item">
+              <a class="nav-link nav-logout" href="/logout">Log Out</a>
+            </li>
+
+            <!-- ============ LOGGED IN: User badge ============ -->
+            <li class="nav-item nav-user-item">
+              <span class="nav-user" title="{{ request.session.log_name }}">
+                <img
+                  src="{% static 'images/User.png' %}"
+                  alt=""
+                  onerror="this.style.display='none'"
+                >
+                <span class="nav-user__name">{{ request.session.log_name }}</span>
+              </span>
+            </li>
+
+          {% else %}
+
+            <!-- ============ GUEST: Portfolio ============ -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" aria-haspopup="true" aria-expanded="false">
+                Portfolio <i class="caret" aria-hidden="true"></i>
+              </a>
+              <div class="dropdown-menu">
+                <a class="dropdown-item" href="/showportfolio">All Portfolio</a>
+                {% for i in portfolio %}
+                  <a class="dropdown-item" href="/categorywiseportfolio/{{ i.id }}">{{ i.Portcatname }}</a>
+                {% endfor %}
+              </div>
+            </li>
+
+            <!-- ============ GUEST: Packages ============ -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" aria-haspopup="true" aria-expanded="false">
+                Packages <i class="caret" aria-hidden="true"></i>
+              </a>
+              <div class="dropdown-menu">
+                <a class="dropdown-item" href="/showpackage">All Packages</a>
+                {% for i in package %}
+                  <a class="dropdown-item" href="/categorywisepackage/{{ i.id }}">{{ i.Packcatname }}</a>
+                {% endfor %}
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/ShowReview">Review</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/contact">Contact</a>
+            </li>
+
+            <li class="nav-item ml-lg-2">
+              <a class="nav-link nav-signup" href="/Register">Sign Up</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link nav-login" href="/login">Login</a>
+            </li>
+
+          {% endif %}
+
+        </ul>
+      </div>
+
+    </nav>
+  </div>
+</header>
+
 <style>
-* {
-  box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-}
+  /* ============================================================
+     HEADER — Premium Warm Editorial Theme
+     ============================================================ */
+  #site-header {
+    --ink:        #1a1d24;
+    --ink-soft:   #5a616e;
+    --accent:     #b8593a;
+    --accent-2:   #d17a5e;
+    --gold:       #c19a4f;
+    --cream:      #faf7f2;
+    --line:       rgba(26, 29, 36, 0.08);
 
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1050;
+    background: rgba(250, 247, 242, 0.82);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--line);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    isolation: isolate;
+  }
 
-#w3lDemoBar.w3l-demo-bar {
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 9999;
-  padding: 40px 5px;
-  padding-top:70px;
-  margin-bottom: 70px;
-  background: #0D1326;
-  border-top-left-radius: 9px;
-  border-bottom-left-radius: 9px;
-}
+  /* Top accent hairline */
+  #site-header::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(184, 89, 58, 0.55) 18%,
+      rgba(193, 154, 79, 0.65) 50%,
+      rgba(184, 89, 58, 0.55) 82%,
+      transparent 100%
+    );
+    opacity: 0.9;
+    pointer-events: none;
+  }
 
-#w3lDemoBar.w3l-demo-bar a {
-  display: block;
-  color: #e6ebff;
-  text-decoration: none;
-  line-height: 24px;
-  opacity: .6;
-  margin-bottom: 20px;
-  text-align: center;
-}
+  #site-header.nav-fixed {
+    background: rgba(250, 247, 242, 0.97);
+    box-shadow:
+      0 1px 0 rgba(26, 29, 36, 0.04),
+      0 16px 40px -26px rgba(26, 29, 36, 0.32);
+    border-bottom-color: rgba(26, 29, 36, 0.06);
+  }
 
-#w3lDemoBar.w3l-demo-bar span.w3l-icon {
-  display: block;
-}
+  #site-header *,
+  #site-header *::before,
+  #site-header *::after { box-sizing: border-box; }
 
-#w3lDemoBar.w3l-demo-bar a:hover {
-  opacity: 1;
-}
+  #site-header .container {
+    max-width: 1240px;
+    padding-inline: 28px;
+    margin-inline: auto;
+  }
 
-#w3lDemoBar.w3l-demo-bar .w3l-icon svg {
-  color: #e6ebff;
-}
-#w3lDemoBar.w3l-demo-bar .responsive-icons {
-  margin-top: 30px;
-  border-top: 1px solid #41414d;
-  padding-top: 40px;
-}
-#w3lDemoBar.w3l-demo-bar .demo-btns {
-  border-top: 1px solid #41414d;
-  padding-top: 30px;
-}
-#w3lDemoBar.w3l-demo-bar .responsive-icons a span.fa {
-  font-size: 26px;
-}
-#w3lDemoBar.w3l-demo-bar .no-margin-bottom{
-  margin-bottom:0;
-}
-.toggle-right-sidebar span {
-  background: #0D1326;
-  width: 50px;
-  height: 50px;
-  line-height: 50px;
-  text-align: center;
-  color: #e6ebff;
-  border-radius: 50px;
-  font-size: 26px;
-  cursor: pointer;
-  opacity: .5;
-}
-.pull-right {
-  float: right;
-  position: fixed;
-  right: 0px;
-  top: 70px;
-  width: 90px;
-  z-index: 99999;
-  text-align: center;
-}
-/* ============================================================
-RIGHT SIDEBAR SECTION
-============================================================ */
+  /* Force flex row on desktop */
+  #site-header .navbar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    padding: 1rem 0;
+    gap: 1.25rem;
+    width: 100%;
+    transition: padding 0.35s ease;
+  }
+  #site-header.nav-fixed .navbar { padding: 0.75rem 0; }
 
-#right-sidebar {
-  width: 90px;
-  position: fixed;
-  height: 100%;
-  z-index: 1000;
-  right: 0px;
-  top: 0;
-  margin-top: 60px;
-  -webkit-transition: all .5s ease-in-out;
-  -moz-transition: all .5s ease-in-out;
-  -o-transition: all .5s ease-in-out;
-  transition: all .5s ease-in-out;
-  overflow-y: auto;
-}
+  /* ---------- Brand ---------- */
+  #site-header .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #site-header .navbar-brand:hover { transform: translateY(-1px); }
 
+  #site-header .brand-mark {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(140deg, rgba(184, 89, 58, 0.95), rgba(139, 62, 38, 0.98));
+    box-shadow:
+      0 8px 18px -10px rgba(184, 89, 58, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  }
+  #site-header .navbar-brand:hover .brand-mark {
+    transform: rotate(-6deg) scale(1.05);
+    box-shadow:
+      0 12px 24px -10px rgba(184, 89, 58, 0.95),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  #site-header .brand-mark-inner {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 14px;
+    border: 1.6px solid rgba(255, 255, 255, 0.92);
+    border-radius: 3px 3px 3px 0;
+    transform: rotate(45deg);
+  }
+  #site-header .brand-mark-inner::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 1px;
+    background: rgba(255, 255, 255, 0.85);
+  }
 
-/* ============================================================
-RIGHT SIDEBAR TOGGLE SECTION
-============================================================ */
+  #site-header .brand-text {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.42rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  #site-header .brand-text em {
+    font-style: italic;
+    font-weight: 500;
+    background: linear-gradient(100deg, var(--accent) 0%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 
-.hide-right-bar-notifications {
-  margin-right: -300px !important;
-  -webkit-transition: all .3s ease-in-out;
-  -moz-transition: all .3s ease-in-out;
-  -o-transition: all .3s ease-in-out;
-  transition: all .3s ease-in-out;
-}
+  /* ---------- Toggler ---------- */
+  #site-header .navbar-toggler {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(26, 29, 36, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  #site-header .navbar-toggler .bar {
+    display: block;
+    width: 19px;
+    height: 1.8px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: center;
+  }
+  #site-header .navbar-toggler:hover {
+    background: rgba(184, 89, 58, 0.08);
+    border-color: rgba(184, 89, 58, 0.32);
+  }
+  #site-header .navbar-toggler:hover .bar { background: var(--accent); }
+  #site-header .navbar-toggler[aria-expanded="true"] {
+    background: rgba(184, 89, 58, 0.1);
+    border-color: rgba(184, 89, 58, 0.32);
+  }
+  #site-header .navbar-toggler[aria-expanded="true"] .bar { background: var(--accent); }
+  #site-header .navbar-toggler[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  #site-header .navbar-toggler[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  #site-header .navbar-toggler[aria-expanded="true"] .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+  /* ---------- Nav ---------- */
+  #site-header .navbar-collapse {
+    display: flex !important;
+    flex-direction: row !important;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  #site-header .navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  #site-header .nav-item {
+    position: relative;
+    list-style: none;
+    display: inline-block;
+  }
 
+  /* ---------- Nav links ---------- */
+  #site-header .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.6rem 0.95rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    color: var(--ink-soft);
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  }
+  #site-header .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform: translateX(-50%);
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 0.9;
+  }
+  #site-header .nav-link:hover,
+  #site-header .nav-link:focus {
+    color: var(--ink);
+    background: rgba(184, 89, 58, 0.06);
+    outline: none;
+  }
+  #site-header .nav-link:hover::after,
+  #site-header .nav-link:focus::after { width: 22px; }
 
-@media (max-width: 992px) {
-  #w3lDemoBar.w3l-demo-bar a.desktop-mode{
+  /* Hide underline for special buttons */
+  #site-header .nav-login::after,
+  #site-header .nav-signup::after { display: none; }
+
+  /* Caret */
+  #site-header .caret {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-1px);
+    margin-left: 2px;
+    transition: transform 0.3s ease;
+    opacity: 0.75;
+  }
+  #site-header .nav-item.open > .nav-link .caret,
+  #site-header .nav-item:hover > .nav-link .caret {
+    transform: rotate(225deg) translateY(-1px);
+    opacity: 1;
+  }
+
+  /* ============================================================
+     DROPDOWN — HOVER on desktop, CLICK on mobile
+     ============================================================ */
+  #site-header .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    margin: 0;
+    min-width: 240px;
+    padding: 0.55rem;
+    background: #ffffff;
+    border: 1px solid rgba(26, 29, 36, 0.06);
+    border-radius: 16px;
+    box-shadow:
+      0 28px 56px -24px rgba(26, 29, 36, 0.28),
+      0 8px 18px -10px rgba(26, 29, 36, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+    gap: 0.1rem;
+    overflow: hidden;
+  }
+  #site-header .dropdown-menu::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    opacity: 0.85;
+  }
+
+  @media (min-width: 992px) {
+    #site-header .nav-item.dropdown:hover > .dropdown-menu,
+    #site-header .nav-item.dropdown.open > .dropdown-menu {
+      display: flex;
+      animation: ddIn 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #site-header .nav-item.dropdown::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      height: 14px;
+      pointer-events: auto;
+    }
+  }
+  @keyframes ddIn {
+    from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  #site-header .dropdown-item {
+    position: relative;
+    display: block;
+    padding: 0.65rem 0.9rem 0.65rem 1.9rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.22s ease, color 0.22s ease, padding-left 0.28s ease;
+  }
+  #site-header .dropdown-item::before {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(184, 89, 58, 0.35);
+    transform: translateY(-50%) scale(0.6);
+    transition: all 0.25s ease;
+  }
+  #site-header .dropdown-item:hover,
+  #site-header .dropdown-item:focus {
+    background: linear-gradient(90deg, rgba(184, 89, 58, 0.09), rgba(193, 154, 79, 0.05));
+    color: var(--accent);
+    padding-left: 2.1rem;
+    outline: none;
+  }
+  #site-header .dropdown-item:hover::before,
+  #site-header .dropdown-item:focus::before {
+    background: var(--accent);
+    transform: translateY(-50%) scale(1);
+    box-shadow: 0 0 0 3px rgba(184, 89, 58, 0.14);
+  }
+
+  /* ---------- AI links ---------- */
+  #site-header .nav-ai .nav-link {
+    color: var(--accent);
+    background: linear-gradient(120deg, rgba(184, 89, 58, 0.08), rgba(193, 154, 79, 0.06));
+    border: 1px solid rgba(184, 89, 58, 0.14);
+  }
+  #site-header .nav-ai .nav-link::after { display: none; }
+  #site-header .nav-ai .nav-link:hover {
+    background: linear-gradient(120deg, rgba(184, 89, 58, 0.15), rgba(193, 154, 79, 0.1));
+    border-color: rgba(184, 89, 58, 0.28);
+    color: #a04c2f;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px -14px rgba(184, 89, 58, 0.7);
+  }
+  #site-header .ai-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(184, 89, 58, 0.16);
+    animation: aiPulse 2.2s ease-in-out infinite;
+    margin-right: 5px;
+    flex-shrink: 0;
+  }
+  @keyframes aiPulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(184, 89, 58, 0.16); }
+    50%      { box-shadow: 0 0 0 7px rgba(184, 89, 58, 0.02); }
+  }
+
+  /* ---------- Logout ---------- */
+  #site-header .nav-logout {
+    color: var(--accent);
+  }
+  #site-header .nav-logout:hover {
+    background: rgba(184, 89, 58, 0.1);
+    color: #a04c2f;
+  }
+  #site-header .nav-logout:hover::after {
+    background: linear-gradient(90deg, var(--accent), var(--accent));
+  }
+
+  /* ---------- Auth buttons ---------- */
+  #site-header .nav-signup {
+    color: var(--ink);
+    border: 1px solid rgba(26, 29, 36, 0.14);
+    padding-inline: 1.15rem;
+    background: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+  }
+  #site-header .nav-signup:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(184, 89, 58, 0.06);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px -14px rgba(184, 89, 58, 0.6);
+  }
+  #site-header .nav-login {
+    background: linear-gradient(135deg, #23262e 0%, #1a1d24 100%);
+    color: #fff !important;
+    padding-inline: 1.35rem;
+    font-weight: 600;
+    box-shadow:
+      0 12px 24px -14px rgba(26, 29, 36, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+    position: relative;
+  }
+  #site-header .nav-login::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, var(--accent), var(--gold));
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    border-radius: inherit;
+    z-index: -1;
+  }
+  #site-header .nav-login:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 18px 32px -14px rgba(184, 89, 58, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  #site-header .nav-login:hover::before { opacity: 1; }
+
+  /* ---------- User badge ---------- */
+  #site-header .nav-user-item { margin-left: 0.35rem; }
+  #site-header .nav-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.3rem 1rem 0.3rem 0.3rem;
+    background: linear-gradient(120deg, rgba(184, 89, 58, 0.1), rgba(193, 154, 79, 0.07));
+    border: 1px solid rgba(184, 89, 58, 0.18);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: default;
+  }
+  #site-header .nav-user:hover {
+    background: linear-gradient(120deg, rgba(184, 89, 58, 0.16), rgba(193, 154, 79, 0.11));
+    border-color: rgba(184, 89, 58, 0.32);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -14px rgba(184, 89, 58, 0.7);
+  }
+  #site-header .nav-user img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #e9ecef;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 1.5px rgba(184, 89, 58, 0.35);
+    flex-shrink: 0;
+  }
+  #site-header .nav-user__name {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ============================================================
+     MOBILE (≤991px)
+     ============================================================ */
+  @media (max-width: 991px) {
+    #site-header .navbar-toggler { display: inline-flex; }
+
+    #site-header .navbar-collapse {
+      position: fixed;
+      top: 76px;
+      left: 0; right: 0; bottom: 0;
+      display: block !important;
+      padding: 1.6rem 1.5rem 3.5rem;
+      background: linear-gradient(180deg, #faf7f2 0%, #f6f1e9 100%);
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      border-top: 1px solid rgba(26, 29, 36, 0.07);
+      flex-basis: auto;
+      flex-grow: 0;
+      z-index: 1000;
+    }
+    #site-header .navbar-collapse.open {
+      transform: translateX(0);
+      box-shadow: 0 30px 50px -24px rgba(26, 29, 36, 0.32);
+    }
+
+    #site-header .navbar-nav {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 0.15rem;
+      width: 100%;
+      margin: 0;
+    }
+    #site-header .nav-item { width: 100%; margin: 0 !important; }
+    #site-header .nav-link {
+      width: 100%;
+      justify-content: space-between;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.95rem;
+      border-radius: 12px;
+    }
+    #site-header .nav-link::after { display: none; }
+
+    #site-header .dropdown-menu {
+      position: static !important;
+      transform: none !important;
+      box-shadow: none !important;
+      border: none;
+      background: rgba(184, 89, 58, 0.06);
+      margin: 0.3rem 0 0.5rem;
+      padding: 0.4rem;
+      border-radius: 12px;
+      min-width: 0;
+      width: 100%;
       display: none;
+    }
+    #site-header .dropdown-menu::before { display: none; }
+    #site-header .nav-item.dropdown.open > .dropdown-menu {
+      display: flex;
+    }
+    #site-header .nav-item.dropdown::after { display: none; }
+    #site-header .dropdown-item {
+      padding: 0.75rem 0.9rem 0.75rem 1.8rem;
+      border-radius: 10px;
+    }
+    #site-header .nav-user-item { margin-left: 0 !important; margin-top: 0.5rem; }
+    #site-header .nav-user {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+    }
+    #site-header .nav-user__name { max-width: none; }
+    #site-header .nav-ai .nav-link { justify-content: flex-start; }
+  }
 
+  @media (max-width: 480px) {
+    #site-header .container { padding-inline: 16px; }
+    #site-header .brand-text { font-size: 1.2rem; }
+    #site-header .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+    #site-header .navbar { padding: 0.85rem 0; }
   }
-}
-@media (max-width: 767px) {
-  #w3lDemoBar.w3l-demo-bar a.tablet-mode{
-      display: none;
 
+  @media (prefers-reduced-motion: reduce) {
+    #site-header *,
+    #site-header *::before,
+    #site-header *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
-}
-@media (max-width: 568px) {
-  #w3lDemoBar.w3l-demo-bar a.mobile-mode{
-      display: none;
-  }
-  #w3lDemoBar.w3l-demo-bar .responsive-icons {
-      margin-top: 0px;
-      border-top: none;
-      padding-top: 0px;
-  }
-  #right-sidebar,.pull-right {
-      width: 90px;
-  }
-  #w3lDemoBar.w3l-demo-bar .no-margin-bottom-mobile{
-      margin-bottom: 0;
-  }
-}
 </style>
 
-    <!--header-->
-    <header id="site-header" class="fixed-top">
-        <div class="container">
-            <nav class="navbar navbar-expand-lg stroke">
-                <h1>
-                    <a class="navbar-brand" href="/"><span>D</span>esign Your Place</a>
-                </h1>
-                <!-- if logo is image enable this
-    <a class="navbar-brand" href="#index.html">
-        <img src="image-path" alt="Your logo" title="Your logo" style="height:35px;" />
-    </a> -->
-                <button class="navbar-toggler  collapsed bg-gradient" type="button" data-toggle="collapse"
-                    data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon fa icon-expand fa-bars"></span>
-                    <span class="navbar-toggler-icon fa icon-close fa-times"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
-                    <ul class="navbar-nav ml-lg-auto">
-                    {% if request.session.log_id %}
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Portfolio <span class="fa fa-angle-down"></span>
-                            </a>
-                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                {% for i in portfolio %}
-                                <a class="dropdown-item" href="/categorywiseportfolio/{{i.id}}">{{i.Portcatname}}</a>
-                                {% endfor %}
-                                <a class="dropdown-item" href="/showportfolio">All Portfolio</a>
-                               {%if request.session.log_role == "designer" %}
-                                    <a class="dropdown-item" href="/myportfolios">My Portfolio</a>
-                                {%endif%}
-                            </div>
-                        </li>
-
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Packages <span class="fa fa-angle-down"></span>
-                            </a>
-
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-
-                                {% for i in package %}
-                                    <a class="dropdown-item" href="/categorywisepackage/{{i.id}}">{{i.Packcatname}}</a>
-                                 {% endfor %}
-                                    <a class="dropdown-item" href="/showpackage">All Packages</a>
-                                {%if request.session.log_role == "designer" %}
-                                    <a class="dropdown-item" href="/mypackages">My Packages</a>
-                                {%endif%}
-                        </div>
-                        </li>
-                    {% endif %}
-                        {% if request.session.log_id %}
-                        {% if request.session.log_role == "designer" %}
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Pages <span class="fa fa-angle-down"></span>
-                            </a>
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <a class="dropdown-item" href="/addportfolio">AddPortfolio</a>
-                            <a class="dropdown-item" href="/addpackage">AddPackage</a>
-                            <a class="dropdown-item" href="/manageportfolio">ManagePortfolio</a>
-                            <a class="dropdown-item" href="/managepackage">ManagePackage</a>
-                            <a class="dropdown-item" href="/managebookings">Show Bookings</a>
-                        </div>
-                        </li>
-
-                        {% endif %}
-                        {% if request.session.log_role == "client" %}
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Pages <span class="fa fa-angle-down"></span>
-                            </a>
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <a class="dropdown-item" href="/managebooking">ManageBooking</a>
-                            <a class="dropdown-item" href="/payment-history">Payment History</a>
-                            <a class="dropdown-item" href="/Review">Review</a>
-                        </div>
-                    </li>
-                    
-                    
-                    <li class="nav-item">
-                        <a class="nav-link" href="/contact">Contact Us</a>
-                    </li>
-                    {% endif %}
-                    {% if request.session.log_role == "client" or request.session.log_role == "admin" %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'ai_room_designer' %}">✨ AI Room Designer</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'ai_room_history' %}">
-                                🖼️ Design History
-                            </a>
-                    </li>
-                    {% endif %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="/logout">LogOut</a>
-                    </li>
-                        <li class="nav-item">
-                            <img src="../../static/images/User.png"  height="30px" width="50px" alt="User">
-                            <span class="nav-link">{{ request.session.log_name }}</span>
-                        </li>
-                        {% else %}
-
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Portfolio <span class="fa fa-angle-down"></span>
-                            </a>
-
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                             <a class="dropdown-item" href="/showportfolio">All Portfolio</a>
-                                {% for i in portfolio %}
-                                    <a class="dropdown-item" href="/categorywiseportfolio/{{i.id}}">{{i.Portcatname}}</a>
-                                 {% endfor %}
-                        </div>
-
-                          <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Packages <span class="fa fa-angle-down"></span>
-                            </a>
-
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                             <a class="dropdown-item" href="/showpackage">All Packages</a>
-                                {% for i in package %}
-                                    <a class="dropdown-item" href="/categorywisepackage/{{i.id}}">{{i.Packcatname}}</a>
-                                 {% endfor %}
-                        </div>
-
-                        </li>
-
-                         <li class="nav-item">
-                            <a class="nav-link" href="/ShowReview">Review</a>
-                        </li>
-
-                         <li class="nav-item">
-                            <a class="nav-link" href="/about">About</a>
-                        </li>
-
-                             <li class="nav-item">
-                            <a class="nav-link" href="/Register">Sign Up</a>
-                             </li>
-
-                            <li class="nav-item">
-                            <a class="nav-link" href="/login">Login</a>
-                            </li>
-
-                        {% endif %}
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- toggle switch for light and dark theme -->
-                <div class="cont-ser-position">
-                    <nav class="navigation">
-                        <div class="theme-switch-wrapper">
-                            <label class="theme-switch" for="checkbox">
-                                <input type="checkbox" id="checkbox">
-                                <div class="mode-container">
-                                    <i class="gg-sun"></i>
-                                    <i class="gg-moon"></i>
-                                </div>
-                            </label>
-                        </div>
-                    </nav>
-                </div>
-                <!-- //toggle switch for light and dark theme -->
-            </nav>
-        </div>
-    </header>
-    <!-- footer -->
-
-    <!-- //footer -->
-
-    <!-- Js scripts -->
-    <!-- move top -->
-    <button onclick="topFunction()" id="movetop" title="Go to top">
-        <span class="fa fa-level-up" aria-hidden="true"></span>
-    </button>
-    <script data-cfasync="false" src="../../../../../../cdn-cgi/scripts/5c5dd728/cloudflare-../../static/email-decode.min.js"></script><script>
-        // When the user scrolls down 20px from the top of the document, show the button
-        window.onscroll = function () {
-            scrollFunction()
-        };
-
-        function scrollFunction() {
-            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-                document.getElementById("movetop").style.display = "block";
-            } else {
-                document.getElementById("movetop").style.display = "none";
-            }
-        }
-
-        // When the user clicks on the button, scroll to the top of the document
-        function topFunction() {
-            document.body.scrollTop = 0;
-            document.documentElement.scrollTop = 0;
-        }
-    </script>
-    <!-- //move top -->
-
-    <!-- common jquery plugin -->
-    <script src="../../static/js/jquery-3.3.1.min.js"></script>
-    <!-- //common jquery plugin -->
-
-    <!-- theme switch js (light and dark)-->
-    <script src="../../static/js/theme-change.js"></script>
-    <script>
-        function autoType(elementClass, typingSpeed) {
-            var thhis = $(elementClass);
-            thhis.css({
-                "position": "relative",
-                "display": "inline-block"
-            });
-            thhis.prepend('<div class="cursor" style="right: initial; left:0;"></div>');
-            thhis = thhis.find(".text-js");
-            var text = thhis.text().trim().split('');
-            var amntOfChars = text.length;
-            var newString = "";
-            thhis.text("|");
-            setTimeout(function () {
-                thhis.css("opacity", 1);
-                thhis.prev().removeAttr("style");
-                thhis.text("");
-                for (var i = 0; i < amntOfChars; i++) {
-                    (function (i, char) {
-                        setTimeout(function () {
-                            newString += char;
-                            thhis.text(newString);
-                        }, i * typingSpeed);
-                    })(i + 1, text[i]);
-                }
-            }, 1500);
-        }
-
-        $(document).ready(function () {
-            // Now to start autoTyping just call the autoType function with the
-            // class of outer div
-            // The second paramter is the speed between each letter is typed.
-            autoType(".type-js", 200);
-        });
-    </script>
-    <!-- //theme switch js (light and dark)-->
-
-    <!-- MENU-JS -->
-    <script>
-        $(window).on("scroll", function () {
-            var scroll = $(window).scrollTop();
-
-            if (scroll >= 80) {
-                $("#site-header").addClass("nav-fixed");
-            } else {
-                $("#site-header").removeClass("nav-fixed");
-            }
-        });
-
-        //Main navigation Active Class Add Remove
-        $(".navbar-toggler").on("click", function () {
-            $("header").toggleClass("active");
-        });
-        $(document).on("ready", function () {
-            if ($(window).width() > 991) {
-                $("header").removeClass("active");
-            }
-            $(window).on("resize", function () {
-                if ($(window).width() > 991) {
-                    $("header").removeClass("active");
-                }
-            });
-        });
-    </script>
-    <!-- //MENU-JS -->
-
-    <!-- disable body scroll which navbar is in active -->
-    <script>
-        $(function () {
-            $('.navbar-toggler').click(function () {
-                $('body').toggleClass('noscroll');
-            })
-        });
-    </script>
-    <!-- //disable body scroll which navbar is in active -->
-
-    <!--bootstrap-->
-    <script src="../../static/js/bootstrap.min.js"></script>
-    <!-- //bootstrap-->
-    <!-- //Js scripts -->
-
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'8e67a7f3fa1f651f',t:'MTczMjI2NTI2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../../../../../../cdn-cgi/challenge-platform/h/g/scripts/jsd/e4025c85ea63/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
-
 <script>
-$(document).ready(function () {
-    $('.dropdown-toggle').dropdown();
-});
+  /* =========================================================
+     HEADER BEHAVIOR
+     Dropdowns work with HOVER on desktop and CLICK on mobile.
+     ========================================================= */
+  (function () {
+    function init() {
+      var header = document.getElementById("site-header");
+      if (!header || header.dataset.headerReady === "1") return;
+      header.dataset.headerReady = "1";
+
+      /* ---------- Sticky on scroll ---------- */
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+          header.classList.toggle("nav-fixed", y >= 80);
+          ticking = false;
+        });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      var toggler = header.querySelector(".navbar-toggler");
+      var collapse = header.querySelector(".navbar-collapse");
+
+      /* ---------- Mobile menu toggle ---------- */
+      if (toggler && collapse) {
+        toggler.addEventListener("click", function (e) {
+          e.preventDefault();
+          var isOpen = collapse.classList.toggle("open");
+          toggler.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          document.body.classList.toggle("noscroll", isOpen);
+        });
+      }
+
+      /* ---------- Dropdown toggle (click) ---------- */
+      header.querySelectorAll(".nav-item.dropdown > .dropdown-toggle").forEach(function (toggle) {
+        toggle.addEventListener("click", function (e) {
+          var li = toggle.closest(".nav-item");
+
+          if (window.innerWidth <= 991) {
+            e.preventDefault();
+            var wasOpen = li.classList.contains("open");
+            header.querySelectorAll(".nav-item.dropdown.open").forEach(function (o) {
+              if (o !== li) o.classList.remove("open");
+            });
+            li.classList.toggle("open", !wasOpen);
+            toggle.setAttribute("aria-expanded", !wasOpen ? "true" : "false");
+          } else {
+            e.preventDefault();
+          }
+        });
+      });
+
+      /* ---------- Close mobile menu when a real link is clicked ---------- */
+      header.querySelectorAll("a.dropdown-item, a.nav-link:not(.dropdown-toggle)").forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (window.innerWidth <= 991) {
+            if (collapse) collapse.classList.remove("open");
+            if (toggler) toggler.setAttribute("aria-expanded", "false");
+            document.body.classList.remove("noscroll");
+            header.querySelectorAll(".nav-item.dropdown.open").forEach(function (li) {
+              li.classList.remove("open");
+            });
+          }
+        });
+      });
+
+      /* ---------- Reset on resize above breakpoint ---------- */
+      var t;
+      window.addEventListener("resize", function () {
+        clearTimeout(t);
+        t = setTimeout(function () {
+          if (window.innerWidth > 991) {
+            if (collapse) collapse.classList.remove("open");
+            if (toggler) toggler.setAttribute("aria-expanded", "false");
+            document.body.classList.remove("noscroll");
+            header.querySelectorAll(".nav-item.dropdown.open").forEach(function (li) {
+              li.classList.remove("open");
+            });
+          }
+        }, 150);
+      });
+
+      /* ---------- Esc closes everything ---------- */
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (collapse) collapse.classList.remove("open");
+          if (toggler) toggler.setAttribute("aria-expanded", "false");
+          document.body.classList.remove("noscroll");
+          header.querySelectorAll(".nav-item.dropdown.open").forEach(function (li) {
+            li.classList.remove("open");
+          });
+        }
+      });
+
+      /* ---------- Close dropdowns when clicking outside ---------- */
+      document.addEventListener("click", function (e) {
+        if (window.innerWidth > 991) {
+          if (!e.target.closest(".nav-item.dropdown")) {
+            header.querySelectorAll(".nav-item.dropdown.open").forEach(function (li) {
+              li.classList.remove("open");
+            });
+          }
+        }
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
 </script>
-
-
-<!-- jQuery (required for Bootstrap) -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<!-- Popper.js (required for Bootstrap dropdowns) -->
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-<!-- Mirrored from p.w3layouts.com/demos_new/template_demo/19-01-2021/furnishings-liberty-demo_Free/359584297/web/contact.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 22 Nov 2024 08:48:01 GMT -->
-</html>
+<!-- =============== //HEADER ================ -->

@@ -1,655 +1,702 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c0e12">
 
-    <title>AI Room Designer | Design Your Place</title>
+    <title>AI Room Designer — Design Your Place</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
 
     <style>
+        /* ============================================================
+           DESIGN TOKENS — Dark Warm Gallery Palette
+           ============================================================ */
+        :root {
+            --bg: #0c0e12;
+            --surface: #171a20;
+            --surface-2: #1e222a;
+            --surface-3: #262b34;
 
-        /* =====================================================
-           AI ROOM DESIGNER - PAGE ONLY
-           Scoped so it doesn't affect header/footer
-        ===================================================== */
+            --line: rgba(255, 255, 255, 0.07);
+            --line-strong: rgba(255, 255, 255, 0.14);
 
-        .ai-designer-page {
-            min-height: 100vh;
-            background:
-                radial-gradient(circle at 10% 10%, rgba(108, 99, 255, 0.08), transparent 30%),
-                radial-gradient(circle at 90% 20%, rgba(168, 85, 247, 0.07), transparent 30%),
-                #f6f7fb;
+            --cream: #f5f2ec;
+            --cream-soft: rgba(245, 242, 236, 0.72);
+            --muted: #7e8591;
 
-            padding: 55px 20px 80px;
-            color: #1f2937;
+            --terracotta: #c96a4a;
+            --terracotta-soft: #e08a6a;
+            --terracotta-tint: rgba(201, 106, 74, 0.14);
+            --gold: #c9a35a;
+            --gold-soft: #e0bf7c;
+
+            --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 18px 44px -18px rgba(0, 0, 0, 0.65);
+            --shadow-lg: 0 44px 90px -30px rgba(0, 0, 0, 0.9);
+            --shadow-accent: 0 22px 50px -20px rgba(201, 106, 74, 0.55);
+
+            --r-sm: 10px;
+            --r: 16px;
+            --r-lg: 24px;
+            --r-xl: 32px;
+            --r-pill: 999px;
+
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            --maxw: 1320px;
         }
 
+        /* ---------- Base body styling so header spacing works ---------- */
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--cream);
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            font-size: 15px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            padding-top: 80px; /* space for fixed header */
+        }
+        @media (max-width: 991px) {
+            body { padding-top: 72px; }
+        }
 
-        /* =====================================================
+        /* ============================================================
+           AI DESIGNER PAGE — scoped so it never affects header/footer
+           ============================================================ */
+        .ai-designer-page {
+            position: relative;
+            min-height: 100vh;
+            padding: 5.5rem 40px 5rem;
+            overflow: hidden;
+            background: var(--bg);
+            color: var(--cream);
+        }
+
+        /* Ambient glows */
+        .ai-designer-page::before {
+            content: "";
+            position: absolute;
+            top: -220px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1100px;
+            height: 620px;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(201, 106, 74, 0.16) 0%,
+                rgba(201, 106, 74, 0) 60%
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+        .ai-designer-page::after {
+            content: "";
+            position: absolute;
+            bottom: -260px;
+            right: -160px;
+            width: 900px;
+            height: 620px;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(201, 163, 90, 0.1) 0%,
+                rgba(201, 163, 90, 0) 60%
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Subtle grid texture */
+        .ai-designer-page > .ai-grain {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, transparent 75%);
+            pointer-events: none;
+            opacity: 0.55;
+            z-index: 0;
+        }
+
+        /* ============================================================
            HERO
-        ===================================================== */
-
+           ============================================================ */
         .ai-designer-page .ai-hero {
-            max-width: 1100px;
-            margin: 0 auto 35px;
+            position: relative;
+            z-index: 1;
+            max-width: 780px;
+            margin: 0 auto 3rem;
             text-align: center;
         }
 
         .ai-designer-page .ai-badge {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 0.6rem;
 
-            padding: 8px 15px;
-            margin-bottom: 15px;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1.3rem;
 
-            border-radius: 50px;
+            border-radius: var(--r-pill);
+            background: linear-gradient(135deg, rgba(201, 106, 74, 0.14) 0%, rgba(201, 163, 90, 0.08) 100%);
+            border: 1px solid rgba(201, 106, 74, 0.28);
 
-            background: rgba(99, 102, 241, 0.09);
-            color: #6366f1;
-
-            font-size: 13px;
+            color: var(--terracotta-soft);
+            font-size: 0.68rem;
             font-weight: 600;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+        }
+        .ai-designer-page .ai-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--terracotta-soft);
+            box-shadow: 0 0 0 4px rgba(201, 106, 74, 0.18);
+            animation: aiPulse 2.4s ease-in-out infinite;
+        }
+        @keyframes aiPulse {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(201, 106, 74, 0.18); }
+            50% { box-shadow: 0 0 0 8px rgba(201, 106, 74, 0.04); }
         }
 
         .ai-designer-page .ai-hero h1 {
-            margin: 0 0 12px;
-
-            font-size: clamp(32px, 5vw, 48px);
-            font-weight: 700;
-            letter-spacing: -1.5px;
-
-            color: #111827;
+            margin: 0 0 1rem;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--cream);
         }
-
         .ai-designer-page .ai-hero h1 span {
-            background: linear-gradient(
-                90deg,
-                #6366f1,
-                #8b5cf6,
-                #ec4899
-            );
-
+            font-style: italic;
+            background: linear-gradient(90deg, var(--terracotta) 0%, var(--gold-soft) 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
 
         .ai-designer-page .ai-hero p {
-            max-width: 650px;
+            max-width: 560px;
             margin: 0 auto;
-
-            color: #6b7280;
-            font-size: 16px;
-            line-height: 1.7;
+            color: var(--cream-soft);
+            font-size: 0.96rem;
+            line-height: 1.65;
         }
 
+        /* ============================================================
+           MESSAGES (Django flash)
+           ============================================================ */
+        .ai-designer-page .message {
+            position: relative;
+            z-index: 1;
+            max-width: var(--maxw);
+            margin: 0 auto 1.5rem;
+            padding: 1rem 1.3rem;
 
-        /* =====================================================
+            border-radius: var(--r);
+            background: linear-gradient(135deg, rgba(201, 106, 74, 0.14) 0%, rgba(201, 163, 90, 0.08) 100%);
+            border: 1px solid rgba(201, 106, 74, 0.32);
+            border-left: 3px solid var(--terracotta);
+
+            color: var(--cream);
+            font-size: 0.92rem;
+        }
+
+        /* ============================================================
            MAIN CARD
-        ===================================================== */
-
+           ============================================================ */
         .ai-designer-page .designer-card {
-            max-width: 1100px;
+            position: relative;
+            z-index: 1;
+            max-width: var(--maxw);
             margin: auto;
 
-            background: #ffffff;
+            background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+            border: 1px solid var(--line);
+            border-radius: var(--r-xl);
 
-            border: 1px solid #e5e7eb;
-            border-radius: 24px;
+            padding: 2.6rem;
 
-            padding: 28px;
-
-            box-shadow:
-                0 20px 60px rgba(15, 23, 42, 0.08);
+            box-shadow: var(--shadow-lg);
+            isolation: isolate;
+            overflow: hidden;
         }
 
+        /* Top accent bar */
+        .ai-designer-page .designer-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--terracotta) 0%, var(--gold) 50%, var(--terracotta) 100%);
+            background-size: 200% 100%;
+            z-index: 5;
+            animation: accentShift 8s ease-in-out infinite;
+        }
+        @keyframes accentShift {
+            0%, 100% { background-position: 0% 0; }
+            50% { background-position: 100% 0; }
+        }
 
-        /* =====================================================
-           TWO COLUMN LAYOUT
-        ===================================================== */
+        /* Corner glow */
+        .ai-designer-page .designer-card::after {
+            content: "";
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 106, 74, 0.16) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
 
+        /* ============================================================
+           TWO-COLUMN LAYOUT
+           ============================================================ */
         .ai-designer-page .designer-grid {
+            position: relative;
+            z-index: 1;
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: 30px;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.4rem;
             align-items: stretch;
         }
 
-
-        /* =====================================================
-           LEFT - IMAGE UPLOAD
-        ===================================================== */
-
+        /* ============================================================
+           SECTION TITLE
+           ============================================================ */
         .ai-designer-page .section-title {
-            margin-bottom: 12px;
+            margin-bottom: 1rem;
         }
-
         .ai-designer-page .section-title h2 {
-            margin: 0 0 5px;
-
-            font-size: 18px;
-            font-weight: 650;
-
-            color: #111827;
+            margin: 0 0 0.3rem;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--cream);
+            letter-spacing: -0.015em;
         }
-
         .ai-designer-page .section-title p {
             margin: 0;
-
-            color: #9ca3af;
-            font-size: 13px;
+            color: var(--muted);
+            font-size: 0.82rem;
         }
 
-
+        /* ============================================================
+           UPLOAD BOX
+           ============================================================ */
         .ai-designer-page .upload-box {
             position: relative;
-
-            min-height: 470px;
-
-            border: 2px dashed #d1d5db;
-            border-radius: 20px;
-
-            background:
-                linear-gradient(
-                    180deg,
-                    #fafafa,
-                    #f8f9fc
-                );
-
             display: flex;
             align-items: center;
             justify-content: center;
+            min-height: 490px;
+
+            border: 2px dashed var(--line-strong);
+            border-radius: var(--r-lg);
+
+            background:
+                radial-gradient(circle at 30% 30%, rgba(201, 106, 74, 0.06), transparent 60%),
+                linear-gradient(180deg, var(--surface-3) 0%, #20242c 100%);
 
             text-align: center;
-
             cursor: pointer;
+            overflow: hidden;
 
             transition:
-                border-color 0.25s ease,
-                background 0.25s ease,
-                transform 0.25s ease;
+                border-color 0.3s var(--ease),
+                background 0.3s var(--ease),
+                transform 0.3s var(--ease);
         }
-
         .ai-designer-page .upload-box:hover {
-            border-color: #6366f1;
-
-            background: #f7f7ff;
-
-            transform: translateY(-2px);
+            border-color: var(--terracotta);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-accent);
         }
-
         .ai-designer-page .upload-box.has-image {
-            padding: 12px;
+            padding: 0;
             border-style: solid;
-            border-color: #e5e7eb;
-            background: #111827;
+            border-color: var(--line-strong);
+            background: #05060a;
         }
 
         .ai-designer-page .upload-content {
-            padding: 30px;
+            padding: 2rem;
         }
 
         .ai-designer-page .upload-icon {
+            display: grid;
+            place-items: center;
             width: 72px;
             height: 72px;
-
-            margin: 0 auto 20px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            margin: 0 auto 1.2rem;
 
             border-radius: 20px;
+            background: linear-gradient(135deg, rgba(201, 106, 74, 0.2) 0%, rgba(201, 163, 90, 0.1) 100%);
+            border: 1px solid rgba(201, 106, 74, 0.3);
+            color: var(--terracotta-soft);
+            font-size: 1.9rem;
 
-            background: #eef2ff;
-            color: #6366f1;
-
-            font-size: 32px;
+            transition: transform 0.5s var(--ease-spring), background 0.4s var(--ease);
+        }
+        .ai-designer-page .upload-box:hover .upload-icon {
+            transform: rotate(-5deg) scale(1.06);
+            background: linear-gradient(135deg, rgba(201, 106, 74, 0.3) 0%, rgba(201, 163, 90, 0.18) 100%);
         }
 
         .ai-designer-page .upload-box h3 {
-            margin-bottom: 8px;
-
-            color: #1f2937;
-
-            font-size: 17px;
-            font-weight: 600;
+            margin: 0 0 0.5rem;
+            color: var(--cream);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 1.35rem;
+            font-weight: 500;
         }
-
         .ai-designer-page .upload-box p {
-            margin-bottom: 8px;
-
-            color: #6b7280;
-            font-size: 14px;
+            margin: 0 0 0.55rem;
+            color: var(--cream-soft);
+            font-size: 0.85rem;
         }
-
         .ai-designer-page .upload-box small {
-            color: #9ca3af;
-            font-size: 12px;
+            color: var(--muted);
+            font-size: 0.72rem;
+            letter-spacing: 0.02em;
         }
-
         .ai-designer-page .upload-box input {
             display: none;
         }
 
-
-        /* =====================================================
-           IMAGE PREVIEW
-        ===================================================== */
-
+        /* Image preview */
         .ai-designer-page #preview {
             display: none;
-
+            position: absolute;
+            inset: 0;
             width: 100%;
-            height: 445px;
-
+            height: 100%;
             object-fit: cover;
-
-            border-radius: 14px;
+            border-radius: calc(var(--r-lg) - 2px);
         }
 
-
-        /* =====================================================
-           RIGHT SIDE
-        ===================================================== */
-
+        /* ============================================================
+           RIGHT PANEL
+           ============================================================ */
         .ai-designer-page .form-panel {
-            padding: 5px 5px 5px 10px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
         }
 
         .ai-designer-page .form-group {
-            margin-bottom: 22px;
+            margin-bottom: 1.1rem;
         }
 
         .ai-designer-page .form-label {
             display: block;
-
-            margin-bottom: 8px;
-
-            color: #374151;
-
-            font-size: 14px;
+            margin-bottom: 0.5rem;
+            color: var(--cream);
+            font-size: 0.72rem;
             font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: color 0.3s var(--ease);
         }
-
         .ai-designer-page .form-label span {
-            color: #9ca3af;
+            display: inline;
+            color: var(--muted);
             font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 0.78rem;
+            margin-left: 0.35rem;
         }
 
-
-        /* =====================================================
-           SELECTS
-        ===================================================== */
-
-        .ai-designer-page .form-select {
+        /* ============================================================
+           SELECTS + INPUTS
+           ============================================================ */
+        .ai-designer-page .form-select,
+        .ai-designer-page .prompt-input {
             width: 100%;
-
-            height: 50px;
-
-            padding: 0 15px;
-
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-
-            background: #ffffff;
-
-            color: #374151;
-
-            font-size: 14px;
-
+            padding: 0.85rem 2.6rem 0.85rem 1.05rem;
+            background: var(--surface-3);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            color: var(--cream);
+            font-family: "Inter", sans-serif;
+            font-size: 0.92rem;
+            line-height: 1.4;
             outline: none;
-
             cursor: pointer;
-
-            transition: 0.2s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            transition: border-color 0.35s var(--ease), background 0.35s var(--ease),
+                box-shadow 0.35s var(--ease);
+        }
+        .ai-designer-page .form-select {
+            height: 48px;
+            /* custom chevron */
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e08a6a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 12px;
+        }
+        .ai-designer-page .form-select option {
+            background: #1a1d24;
+            color: var(--cream);
+        }
+        .ai-designer-page .form-select:hover,
+        .ai-designer-page .prompt-input:hover {
+            border-color: var(--line-strong);
+            background: #2a2f38;
+        }
+        .ai-designer-page .form-select:focus,
+        .ai-designer-page .prompt-input:focus {
+            border-color: var(--terracotta);
+            background: #2a2f38;
+            box-shadow: 0 0 0 4px rgba(201, 106, 74, 0.15);
+            cursor: text;
+        }
+        .ai-designer-page .form-group:focus-within .form-label {
+            color: var(--terracotta-soft);
         }
 
-        .ai-designer-page .form-select:hover {
-            border-color: #c7d2fe;
-        }
-
-        .ai-designer-page .form-select:focus {
-            border-color: #6366f1;
-
-            box-shadow:
-                0 0 0 4px rgba(99, 102, 241, 0.08);
-        }
-
-
-        /* =====================================================
+        /* ============================================================
            PROMPT
-        ===================================================== */
-
+           ============================================================ */
         .ai-designer-page .prompt-wrapper {
             position: relative;
         }
-
         .ai-designer-page .prompt-input {
-            width: 100%;
-            min-height: 145px;
-
-            padding: 15px;
-
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-
-            background: #ffffff;
-
-            color: #374151;
-
-            font-family: inherit;
-            font-size: 14px;
-
+            min-height: 130px;
+            padding: 1rem 1.05rem;
             line-height: 1.6;
-
             resize: vertical;
-
-            outline: none;
-
-            transition: 0.2s ease;
+            cursor: text;
+            font-family: "Inter", sans-serif;
         }
-
         .ai-designer-page .prompt-input::placeholder {
-            color: #9ca3af;
+            color: rgba(245, 242, 236, 0.32);
         }
 
-        .ai-designer-page .prompt-input:focus {
-            border-color: #6366f1;
-
-            box-shadow:
-                0 0 0 4px rgba(99, 102, 241, 0.08);
-        }
-
-
-        /* =====================================================
-           EXAMPLE PROMPTS
-        ===================================================== */
-
+        /* ---------- Example chips ---------- */
         .ai-designer-page .prompt-examples {
             display: flex;
             flex-wrap: wrap;
-            gap: 7px;
-
-            margin-top: 10px;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
         }
-
         .ai-designer-page .prompt-chip {
-            padding: 7px 11px;
-
-            border: 1px solid #e5e7eb;
-            border-radius: 50px;
-
-            background: #f9fafb;
-
-            color: #6b7280;
-
-            font-size: 11px;
-
+            padding: 0.5rem 0.9rem;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--r-pill);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--cream-soft);
+            font-family: "Inter", sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
             cursor: pointer;
-
-            transition: 0.2s ease;
+            transition: all 0.3s var(--ease);
         }
-
         .ai-designer-page .prompt-chip:hover {
-            border-color: #c7d2fe;
-            background: #eef2ff;
-            color: #6366f1;
+            border-color: var(--terracotta);
+            background: rgba(201, 106, 74, 0.12);
+            color: var(--terracotta-soft);
+            transform: translateY(-1px);
         }
 
-
-        /* =====================================================
+        /* ============================================================
            GENERATE BUTTON
-        ===================================================== */
-
+           ============================================================ */
         .ai-designer-page .generate-btn {
+            position: relative;
             width: 100%;
+            padding: 1.05rem 1.6rem;
+            margin-top: auto;
 
-            height: 55px;
-
-            border: none;
-            border-radius: 13px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #6366f1,
-                    #8b5cf6
-                );
-
-            color: #ffffff;
-
-            font-size: 15px;
+            font-family: "Inter", sans-serif;
             font-weight: 600;
+            font-size: 0.92rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
 
+            color: #fff;
+            background: linear-gradient(135deg, var(--terracotta) 0%, #a04c2f 100%);
+            border: none;
+            border-radius: var(--r-pill);
             cursor: pointer;
+            box-shadow: var(--shadow-accent);
 
-            box-shadow:
-                0 10px 25px rgba(99, 102, 241, 0.25);
+            overflow: hidden;
+            isolation: isolate;
 
-            transition:
-                transform 0.2s ease,
-                box-shadow 0.2s ease;
+            transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
         }
-
+        .ai-designer-page .generate-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            transform: translateX(-120%);
+            transition: transform 0.9s var(--ease-out);
+            z-index: -1;
+        }
         .ai-designer-page .generate-btn:hover {
             transform: translateY(-2px);
-
-            box-shadow:
-                0 14px 30px rgba(99, 102, 241, 0.32);
+            box-shadow: 0 28px 60px -22px rgba(201, 106, 74, 0.75);
         }
-
+        .ai-designer-page .generate-btn:hover::before {
+            transform: translateX(120%);
+        }
         .ai-designer-page .generate-btn:active {
             transform: translateY(0);
         }
 
-
-        /* =====================================================
-           INFO
-        ===================================================== */
-
+        /* ============================================================
+           PRIVACY NOTE
+           ============================================================ */
         .ai-designer-page .privacy-note {
-            margin-top: 14px;
-
+            margin-top: 0.9rem;
             text-align: center;
-
-            color: #9ca3af;
-
-            font-size: 11px;
+            color: var(--muted);
+            font-size: 0.72rem;
+            letter-spacing: 0.02em;
         }
 
-
-        /* =====================================================
-           MESSAGES
-        ===================================================== */
-
-        .ai-designer-page .message {
-            max-width: 1100px;
-            margin: 0 auto 20px;
-
-            padding: 13px 16px;
-
-            border-radius: 12px;
-
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-
-            color: #047857;
-
-            font-size: 14px;
-        }
-
-
-        /* =====================================================
+        /* ============================================================
            RESPONSIVE
-        ===================================================== */
+           ============================================================ */
+        @media (max-width: 1100px) {
+            .ai-designer-page {
+                padding: 5rem 32px 4.5rem;
+            }
+            .ai-designer-page .designer-card {
+                padding: 2.2rem;
+            }
+            .ai-designer-page .designer-grid {
+                gap: 2rem;
+            }
+        }
 
         @media (max-width: 850px) {
-
             .ai-designer-page {
-                padding: 35px 15px 60px;
+                padding: 4.5rem 20px 4rem;
             }
-
             .ai-designer-page .designer-card {
-                padding: 20px;
-                border-radius: 18px;
+                padding: 1.8rem;
+                border-radius: var(--r-lg);
             }
-
             .ai-designer-page .designer-grid {
                 grid-template-columns: 1fr;
+                gap: 1.8rem;
             }
-
-            .ai-designer-page .form-panel {
-                padding: 5px 0;
-            }
-
             .ai-designer-page .upload-box {
-                min-height: 350px;
+                min-height: 380px;
             }
-
-            .ai-designer-page #preview {
-                height: 330px;
+            .ai-designer-page .form-panel {
+                padding: 0;
             }
         }
-
 
         @media (max-width: 500px) {
-
-            .ai-designer-page .ai-hero h1 {
-                font-size: 32px;
+            .ai-designer-page {
+                padding: 4rem 16px 3.5rem;
             }
-
             .ai-designer-page .designer-card {
-                padding: 15px;
+                padding: 1.4rem;
             }
-
+            .ai-designer-page .ai-hero h1 {
+                font-size: 1.9rem;
+            }
             .ai-designer-page .upload-box {
-                min-height: 300px;
+                min-height: 320px;
             }
-
-            .ai-designer-page #preview {
-                height: 280px;
+            .ai-designer-page .upload-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.6rem;
             }
-
+            .ai-designer-page .prompt-chip {
+                font-size: 0.68rem;
+                padding: 0.45rem 0.75rem;
+            }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
-
 </head>
 
-
 <body>
-
 {% include 'header.html' %}
 
-
 <main class="ai-designer-page">
+    <span class="ai-grain" aria-hidden="true"></span>
 
-
-    <!-- HERO -->
-
+    <!-- ================= HERO ================= -->
     <div class="ai-hero">
-
-        <div class="ai-badge">
-            ✨ AI POWERED INTERIOR DESIGN
-        </div>
-
-        <h1>
-            Design Your <span>Dream Room</span>
-        </h1>
-
+        <div class="ai-badge">AI Powered Interior Design</div>
+        <h1>Design Your <span>Dream Room</span></h1>
         <p>
             Upload a photo of your room, describe your vision,
             and let AI transform your space into something beautiful.
         </p>
-
     </div>
 
-
-    <!-- MESSAGES -->
-
+    <!-- ================= MESSAGES ================= -->
     {% if messages %}
-
         {% for message in messages %}
-
-            <div class="message">
-                {{ message }}
-            </div>
-
+            <div class="message">{{ message }}</div>
         {% endfor %}
-
     {% endif %}
 
-
-    <!-- MAIN CARD -->
-
+    <!-- ================= MAIN CARD ================= -->
     <div class="designer-card">
-
-        <form method="POST"
-              enctype="multipart/form-data">
-
+        <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
-
 
             <div class="designer-grid">
 
-
                 <!-- =========================================
-                     LEFT SIDE - IMAGE
+                     LEFT — IMAGE UPLOAD
                 ========================================== -->
-
                 <div>
-
                     <div class="section-title">
-
-                        <h2>
-                            Your Room
-                        </h2>
-
-                        <p>
-                            Upload a clear photo of your space
-                        </p>
-
+                        <h2>Your Room</h2>
+                        <p>Upload a clear photo of your space</p>
                     </div>
 
-
-                    <label
-                        class="upload-box"
-                        id="uploadBox"
-                        for="room_image">
-
-
-                        <div
-                            class="upload-content"
-                            id="uploadContent">
-
-                            <div class="upload-icon">
-                                📷
-                            </div>
-
-                            <h3>
-                                Upload your room photo
-                            </h3>
-
-                            <p>
-                                Click to browse or choose an image
-                            </p>
-
-                            <small>
-                                JPG, JPEG or PNG • Recommended high quality image
-                            </small>
-
+                    <label class="upload-box" id="uploadBox" for="room_image">
+                        <div class="upload-content" id="uploadContent">
+                            <div class="upload-icon">📷</div>
+                            <h3>Upload your room photo</h3>
+                            <p>Click to browse or choose an image</p>
+                            <small>JPG, JPEG or PNG • Recommended high quality image</small>
                         </div>
 
-
-                        <img
-                            id="preview"
-                            alt="Room preview"
-                        >
-
+                        <img id="preview" alt="Room preview">
 
                         <input
                             type="file"
@@ -658,380 +705,175 @@
                             accept="image/jpeg,image/png,image/jpg"
                             required
                         >
-
                     </label>
-
                 </div>
 
-
-
                 <!-- =========================================
-                     RIGHT SIDE - OPTIONS
+                     RIGHT — OPTIONS
                 ========================================== -->
-
                 <div class="form-panel">
 
-
                     <!-- ROOM TYPE -->
-
                     <div class="form-group">
-
-                        <label class="form-label">
-                            Room Type
-                            <span>— What are you designing?</span>
+                        <label class="form-label" for="room_type">
+                            Room Type <span>— What are you designing?</span>
                         </label>
-
-                        <select
-                            name="room_type"
-                            class="form-select"
-                            required>
-
-                            <option value="">
-                                Select room type
-                            </option>
-
-                            <option value="Living Room">
-                                🛋️ Living Room
-                            </option>
-
-                            <option value="Bedroom">
-                                🛏️ Bedroom
-                            </option>
-
-                            <option value="Kitchen">
-                                🍳 Kitchen
-                            </option>
-
-                            <option value="Study Room">
-                                📚 Study Room
-                            </option>
-
-                            <option value="Office">
-                                💼 Office
-                            </option>
-
-                            <option value="Dining Room">
-                                🍽️ Dining Room
-                            </option>
-
+                        <select name="room_type" id="room_type" class="form-select" required>
+                            <option value="">Select room type</option>
+                            <option value="Living Room">🛋️ Living Room</option>
+                            <option value="Bedroom">🛏️ Bedroom</option>
+                            <option value="Kitchen">🍳 Kitchen</option>
+                            <option value="Study Room">📚 Study Room</option>
+                            <option value="Office">💼 Office</option>
+                            <option value="Dining Room">🍽️ Dining Room</option>
                         </select>
-
                     </div>
+
+                    <!-- COLOR THEME -->
                     <div class="form-group">
-
-                        <label class="form-label">Color Theme</label>
-
-                        <select class="form-select" name="color_theme" required>
-                            <option value="">
-                                Select color theme
-                            </option>
-                            <option value="Neutral">
-                                Neutral
-                            </option>
-
-                            <option value="Warm">
-                                Warm
-                            </option>
-
-                            <option value="Cool">
-                                Cool
-                            </option>
-
-                            <option value="White">
-                                White
-                            </option>
-
-                            <option value="Earthy">
-                                Earthy
-                            </option>
-
-                            <option value="Dark">
-                                Dark
-                            </option>
-
+                        <label class="form-label" for="color_theme">Color Theme</label>
+                        <select class="form-select" name="color_theme" id="color_theme" required>
+                            <option value="">Select color theme</option>
+                            <option value="Neutral">Neutral</option>
+                            <option value="Warm">Warm</option>
+                            <option value="Cool">Cool</option>
+                            <option value="White">White</option>
+                            <option value="Earthy">Earthy</option>
+                            <option value="Dark">Dark</option>
                         </select>
-
                     </div>
+
+                    <!-- LIGHTING -->
                     <div class="form-group">
-
-                        <label class="form-label">Lighting</label>
-
-                        <select class="form-select" name="lighting" required>
-                            <option value="">
-                                Select lighting
-                            </option>
-                            <option value="Natural">
-                                Natural
-                            </option>
-
-                            <option value="Warm">
-                                Warm
-                            </option>
-
-                            <option value="Bright">
-                                Bright
-                            </option>
-
-                            <option value="Ambient">
-                                Ambient
-                            </option>
-
+                        <label class="form-label" for="lighting">Lighting</label>
+                        <select class="form-select" name="lighting" id="lighting" required>
+                            <option value="">Select lighting</option>
+                            <option value="Natural">Natural</option>
+                            <option value="Warm">Warm</option>
+                            <option value="Bright">Bright</option>
+                            <option value="Ambient">Ambient</option>
                         </select>
-
                     </div>
-
 
                     <!-- DESIGN STYLE -->
-
                     <div class="form-group">
-
-                        <label class="form-label">
-                            Design Style
-                            <span>— Choose your aesthetic</span>
+                        <label class="form-label" for="design_style">
+                            Design Style <span>— Choose your aesthetic</span>
                         </label>
-
-                        <select
-                            name="design_style"
-                            class="form-select"
-                            required>
-
-                            <option value="">
-                                Select design style
-                            </option>
-
-                            <option value="Modern">
-                                Modern
-                            </option>
-
-                            <option value="Minimalist">
-                                Minimalist
-                            </option>
-
-                            <option value="Luxury">
-                                Luxury
-                            </option>
-
-                            <option value="Scandinavian">
-                                Scandinavian
-                            </option>
-
-                            <option value="Industrial">
-                                Industrial
-                            </option>
-
-                            <option value="Traditional">
-                                Traditional
-                            </option>
-
+                        <select name="design_style" id="design_style" class="form-select" required>
+                            <option value="">Select design style</option>
+                            <option value="Modern">Modern</option>
+                            <option value="Minimalist">Minimalist</option>
+                            <option value="Luxury">Luxury</option>
+                            <option value="Scandinavian">Scandinavian</option>
+                            <option value="Industrial">Industrial</option>
+                            <option value="Traditional">Traditional</option>
                         </select>
-
                     </div>
 
+                    <!-- BUDGET -->
                     <div class="form-group">
-
-                        <label class="form-label">Budget</label>
-
-                        <select class="form-select" name="budget" required>
-                            <option value="">
-                                Select budget
-                            </option>
-                            <option value="Low">
-                                Low
-                            </option>
-
-                            <option value="Medium">
-                                Medium
-                            </option>
-
-                            <option value="Premium">
-                                Premium
-                            </option>
-
+                        <label class="form-label" for="budget">Budget</label>
+                        <select class="form-select" name="budget" id="budget" required>
+                            <option value="">Select budget</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Premium">Premium</option>
                         </select>
-
                     </div>
 
                     <!-- PROMPT -->
-
                     <div class="form-group">
-
-                        <label class="form-label">
-                            Describe Your Design
-                            <span>— Tell AI what you want</span>
+                        <label class="form-label" for="prompt">
+                            Describe Your Design <span>— Tell AI what you want</span>
                         </label>
 
-
                         <div class="prompt-wrapper">
-
                             <textarea
                                 name="prompt"
                                 id="prompt"
                                 class="prompt-input"
-                                placeholder="Example: Create a warm modern living room with wooden furniture, soft lighting, indoor plants and neutral colors..."
+                                placeholder="Example: Create a warm modern living room with wooden furniture, soft lighting, indoor plants and neutral colors…"
                                 required
                             ></textarea>
-
                         </div>
-
-
-                        <!-- EXAMPLES -->
 
                         <div class="prompt-examples">
-
-                            <button
-                                type="button"
-                                class="prompt-chip"
+                            <button type="button" class="prompt-chip"
                                 onclick="setPrompt('Create a modern room with wooden furniture and warm lighting.')">
-
                                 Modern & Warm
-
                             </button>
-
-
-                            <button
-                                type="button"
-                                class="prompt-chip"
+                            <button type="button" class="prompt-chip"
                                 onclick="setPrompt('Create a minimalist room with neutral colors and simple furniture.')">
-
                                 Minimalist
-
                             </button>
-
-
-                            <button
-                                type="button"
-                                class="prompt-chip"
+                            <button type="button" class="prompt-chip"
                                 onclick="setPrompt('Create a luxury interior with elegant furniture, premium lighting and beautiful decorations.')">
-
                                 Luxury
-
                             </button>
-
-
-                            <button
-                                type="button"
-                                class="prompt-chip"
+                            <button type="button" class="prompt-chip"
                                 onclick="setPrompt('Add indoor plants, natural materials and lots of natural light.')">
-
                                 Natural
-
                             </button>
-
                         </div>
-
                     </div>
-
-
 
                     <!-- GENERATE -->
-
-                    <button
-                        type="submit"
-                        class="generate-btn">
-
+                    <button type="submit" class="generate-btn">
                         ✨ Generate My Room Design
-
                     </button>
 
-
                     <div class="privacy-note">
-
                         🔒 Your uploaded image is used only for your design request.
-
                     </div>
-
                 </div>
 
             </div>
-
         </form>
-
     </div>
-
 </main>
 
-
 <script>
+    /* =========================================================
+       IMAGE PREVIEW
+       ========================================================= */
+    (function () {
+        var imageInput = document.getElementById("room_image");
+        var preview = document.getElementById("preview");
+        var uploadBox = document.getElementById("uploadBox");
+        var uploadContent = document.getElementById("uploadContent");
 
-    const imageInput =
-        document.getElementById("room_image");
+        if (!imageInput || !preview || !uploadBox || !uploadContent) return;
 
-    const preview =
-        document.getElementById("preview");
+        imageInput.addEventListener("change", function () {
+            var file = this.files && this.files[0];
+            if (!file) return;
 
-    const uploadBox =
-        document.getElementById("uploadBox");
+            if (!file.type.startsWith("image/")) {
+                alert("Please select a valid image.");
+                this.value = "";
+                return;
+            }
 
-    const uploadContent =
-        document.getElementById("uploadContent");
+            var imageURL = URL.createObjectURL(file);
 
+            preview.src = imageURL;
+            preview.style.display = "block";
+            uploadContent.style.display = "none";
+            uploadBox.classList.add("has-image");
+        });
+    })();
 
-    /*
-    =========================================
-    IMAGE PREVIEW
-    =========================================
-    */
-
-    imageInput.addEventListener("change", function () {
-
-        const file = this.files[0];
-
-        if (!file) {
-            return;
-        }
-
-
-        if (!file.type.startsWith("image/")) {
-
-            alert("Please select a valid image.");
-
-            this.value = "";
-
-            return;
-        }
-
-
-        const imageURL =
-            URL.createObjectURL(file);
-
-
-        preview.src =
-            imageURL;
-
-
-        preview.style.display =
-            "block";
-
-
-        uploadContent.style.display =
-            "none";
-
-
-        uploadBox.classList.add(
-            "has-image"
-        );
-
-    });
-
-
-    /*
-    =========================================
-    PROMPT EXAMPLE BUTTONS
-    =========================================
-    */
-
+    /* =========================================================
+       PROMPT EXAMPLE CHIPS
+       ========================================================= */
     function setPrompt(text) {
-
-        document.getElementById("prompt").value =
-            text;
-
+        var el = document.getElementById("prompt");
+        if (el) el.value = text;
     }
-
 </script>
 
-
 {% include 'footer.html' %}
-
 </body>
 
 </html>

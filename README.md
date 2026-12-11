@@ -57,3 +57,16 @@ This project allows clients to select design packages and get assigned professio
 This project was developed as a final year BCA project to demonstrate practical implementation of Django web development concepts including authentication, database handling, and role-based system design.
 
 ---
+
+## Test booking and payment
+
+Add your Razorpay Test Mode credentials to the local `.env` file.
+
+```dotenv
+RAZORPAY_KEY_ID=your_test_key_id
+RAZORPAY_KEY_SECRET=your_test_key_secret
+```
+
+Enable automatic capture in the Razorpay dashboard and restart Django. Sign in as a client, open a package, and choose **Book Now**. Submit the form and pay the 50% deposit through Razorpay Test Mode. **My Bookings** shows the confirmation after capture, and **Payment History** shows the Razorpay reference. Use **Resume Payment** for an unfinished checkout or **Check Payment Status** if you closed the page after paying.
+
+Cancellation changes the booking status. Handle any refund through Razorpay.

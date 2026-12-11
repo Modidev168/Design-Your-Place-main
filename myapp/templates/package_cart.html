@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Cart | Interior Home Decor</title>
+    <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}">
+    <style>
+        .cart-page { max-width: 54rem; margin: 7rem auto 4rem; padding: 0 1.25rem; }
+        .cart-items { list-style: none; padding: 0; margin: 1.5rem 0; }
+        .cart-item { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #ddd; }
+        .cart-item img { width: 6rem; height: 5rem; border-radius: .5rem; object-fit: cover; }
+        .cart-item-details { flex: 1 1 12rem; }
+        .cart-item-details h2 { font-size: 1.15rem; margin-bottom: .25rem; }
+        .cart-actions { display: flex; align-items: center; gap: .75rem; }
+    </style>
+</head>
+<body>
+    {% include "header.html" %}
+    <main class="cart-page">
+        <h1>My Cart</h1>
+        {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+        {% if cart_items %}
+            <p>Book each package individually to choose your preferred date and services.</p>
+            <ul class="cart-items">
+                {% for item in cart_items %}
+                    <li class="cart-item">
+                        {% if item.package_img %}<img src="{{ item.package_img.url }}" alt="" loading="lazy">{% endif %}
+                        <div class="cart-item-details">
+                            <h2><a href="/singlepackage/{{ item.pk }}">{{ item.package_category }}</a></h2>
+                            <p>Base price &#8377;{{ item.package_price|floatformat:2 }}</p>
+                        </div>
+                        <div class="cart-actions">
+                            <a class="btn btn-primary" href="{% url 'booking' item.pk %}">Book Now</a>
+                            <form method="post" action="{% url 'remove_package_from_cart' item.pk %}">
+                                {% csrf_token %}
+                                <button class="btn btn-outline-secondary" type="submit" aria-label="Remove {{ item.package_category }}">Remove</button>
+                            </form>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Your cart is empty.</p>
+        {% endif %}
+        <a href="/showpackage">Browse Packages</a>
+    </main>
+    {% include "footer.html" %}
+</body>
+</html>

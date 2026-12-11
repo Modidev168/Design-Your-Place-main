@@ -1,826 +1,742 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c0e12">
+    <title>Saved AI Designs — Design Your Place</title>
 
-    <title>Saved AI Designs | Design Your Place</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
 
     <style>
+        /* ============================================================
+           DESIGN TOKENS — Dark Warm Gallery Palette
+           ============================================================ */
+        :root {
+            --bg: #0c0e12;
+            --surface: #171a20;
+            --surface-2: #1e222a;
+            --surface-3: #262b34;
 
-        * {
-            box-sizing: border-box;
+            --line: rgba(255, 255, 255, 0.07);
+            --line-strong: rgba(255, 255, 255, 0.14);
+
+            --cream: #f5f2ec;
+            --cream-soft: rgba(245, 242, 236, 0.72);
+            --muted: #7e8591;
+
+            --terracotta: #c96a4a;
+            --terracotta-soft: #e08a6a;
+            --terracotta-tint: rgba(201, 106, 74, 0.14);
+            --gold: #c9a35a;
+            --gold-soft: #e0bf7c;
+
+            --violet: #8b7dd8;
+            --violet-tint: rgba(139, 125, 216, 0.14);
+
+            --success: #4ade80;
+            --success-tint: rgba(74, 222, 128, 0.14);
+            --danger: #f87171;
+            --danger-tint: rgba(248, 113, 113, 0.12);
+
+            --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 18px 44px -18px rgba(0, 0, 0, 0.65);
+            --shadow-lg: 0 44px 90px -30px rgba(0, 0, 0, 0.9);
+            --shadow-accent: 0 22px 50px -20px rgba(201, 106, 74, 0.55);
+
+            --r-sm: 10px;
+            --r: 16px;
+            --r-lg: 24px;
+            --r-xl: 32px;
+            --r-pill: 999px;
+
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            --maxw: 1320px;
         }
 
+        /* Base body — space for fixed header */
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f6f7fb;
-            color: #1f2937;
+            background: var(--bg);
+            color: var(--cream);
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            font-size: 15px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+        @media (max-width: 991px) {
+            body { padding-top: 72px; }
         }
 
-        /* =========================================
-           PAGE
-        ========================================= */
-
+        /* ============================================================
+           PAGE SHELL
+           ============================================================ */
         .saved-page {
+            position: relative;
             min-height: 100vh;
-            padding: 55px 20px 80px;
-
-            background:
-                radial-gradient(
-                    circle at 10% 10%,
-                    rgba(108, 99, 255, 0.08),
-                    transparent 30%
-                ),
-                radial-gradient(
-                    circle at 90% 20%,
-                    rgba(168, 85, 247, 0.07),
-                    transparent 30%
-                ),
-                #f6f7fb;
+            padding: 5.5rem 40px 5rem;
+            overflow: hidden;
+            background: var(--bg);
+            color: var(--cream);
+        }
+        .saved-page::before {
+            content: "";
+            position: absolute;
+            top: -220px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1100px;
+            height: 620px;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(201, 106, 74, 0.16) 0%,
+                rgba(201, 106, 74, 0) 60%
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+        .saved-page::after {
+            content: "";
+            position: absolute;
+            bottom: -260px;
+            right: -160px;
+            width: 900px;
+            height: 620px;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(201, 163, 90, 0.1) 0%,
+                rgba(201, 163, 90, 0) 60%
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+        .saved-page > .ai-grain {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, transparent 75%);
+            pointer-events: none;
+            opacity: 0.55;
+            z-index: 0;
         }
 
+        .saved-container {
+            position: relative;
+            z-index: 1;
+            max-width: var(--maxw);
+            margin-inline: auto;
+        }
 
-        /* =========================================
-           HEADER
-        ========================================= */
-
+        /* ============================================================
+           PAGE HEADER
+           ============================================================ */
         .saved-header {
-            max-width: 1100px;
-            margin: 0 auto 35px;
             text-align: center;
+            margin-bottom: 3.5rem;
         }
-
         .saved-badge {
             display: inline-flex;
             align-items: center;
-
-            padding: 8px 15px;
-            margin-bottom: 15px;
-
-            border-radius: 50px;
-
-            background: rgba(99, 102, 241, 0.09);
-
-            color: #6366f1;
-
-            font-size: 13px;
+            gap: 0.6rem;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1.3rem;
+            border-radius: var(--r-pill);
+            background: linear-gradient(135deg, rgba(201, 106, 74, 0.14) 0%, rgba(201, 163, 90, 0.08) 100%);
+            border: 1px solid rgba(201, 106, 74, 0.28);
+            color: var(--terracotta-soft);
+            font-size: 0.68rem;
             font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+        }
+        .saved-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--terracotta-soft);
+            box-shadow: 0 0 0 4px rgba(201, 106, 74, 0.18);
+            animation: aiPulse 2.4s ease-in-out infinite;
+        }
+        @keyframes aiPulse {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(201, 106, 74, 0.18); }
+            50% { box-shadow: 0 0 0 8px rgba(201, 106, 74, 0.04); }
         }
 
         .saved-header h1 {
-            margin: 0 0 12px;
-
-            font-size: clamp(32px, 5vw, 46px);
-
-            color: #111827;
-
-            letter-spacing: -1px;
+            margin: 0 0 0.85rem;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--cream);
         }
-
-        .saved-header h1 span {
-            background: linear-gradient(
-                90deg,
-                #6366f1,
-                #8b5cf6,
-                #ec4899
-            );
-
-            -webkit-background-clip: text;
-            background-clip: text;
-
-            color: transparent;
+        .saved-header h1 em {
+            font-style: italic;
+            color: var(--gold-soft);
         }
-
         .saved-header p {
-            max-width: 650px;
-            margin: auto;
-
-            color: #6b7280;
-
-            font-size: 15px;
-            line-height: 1.7;
+            max-width: 560px;
+            margin: 0 auto;
+            color: var(--cream-soft);
+            font-size: 0.95rem;
         }
 
-
-        /* =========================================
-           CONTAINER
-        ========================================= */
-
-        .saved-container {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-
-        /* =========================================
+        /* ============================================================
            MESSAGES
-        ========================================= */
-
+           ============================================================ */
         .message {
-            margin-bottom: 25px;
-
-            padding: 13px 16px;
-
-            border-radius: 12px;
-
-            background: #ecfdf5;
-
-            border: 1px solid #a7f3d0;
-
-            color: #047857;
-
-            font-size: 14px;
+            max-width: var(--maxw);
+            margin: 0 auto 1.5rem;
+            padding: 1rem 1.3rem;
+            border-radius: var(--r);
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.14) 0%, rgba(74, 222, 128, 0.06) 100%);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            border-left: 3px solid var(--success);
+            color: var(--cream);
+            font-size: 0.92rem;
         }
 
-
-        /* =========================================
-           GRID
-        ========================================= */
-
+        /* ============================================================
+           DESIGN GRID
+           ============================================================ */
         .design-grid {
-
             display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 25px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
         }
 
-
-        /* =========================================
+        /* ============================================================
            DESIGN CARD
-        ========================================= */
-
+           ============================================================ */
         .design-card {
-
-            overflow: hidden;
-
-            background: #ffffff;
-
-            border: 1px solid #e5e7eb;
-
-            border-radius: 18px;
-
-            box-shadow:
-                0 10px 35px rgba(15, 23, 42, 0.07);
-
-            transition:
-                transform 0.25s ease,
-                box-shadow 0.25s ease;
-        }
-
-        .design-card:hover {
-
-            transform: translateY(-5px);
-
-            box-shadow:
-                0 18px 45px rgba(15, 23, 42, 0.12);
-        }
-
-
-        /* =========================================
-           IMAGE
-        ========================================= */
-
-        .image-wrapper {
-
             position: relative;
-
-            width: 100%;
-
-            height: 230px;
-
-            background: #111827;
-
+            background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+            border: 1px solid var(--line);
+            border-radius: var(--r-xl);
             overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            isolation: isolate;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.55s var(--ease-out),
+                box-shadow 0.55s var(--ease-out),
+                border-color 0.4s var(--ease);
+        }
+        .design-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg), var(--shadow-accent);
+            border-color: rgba(201, 106, 74, 0.42);
         }
 
-        .image-wrapper img {
-
-            width: 100%;
-
-            height: 100%;
-
-            object-fit: cover;
-
-            display: block;
-        }
-
-
-        /* =========================================
-           SAVED BADGE
-        ========================================= */
-
-        .saved-label {
-
+        /* Top accent bar on hover */
+        .design-card::before {
+            content: "";
             position: absolute;
-
-            top: 12px;
-            right: 12px;
-
-            padding: 6px 10px;
-
-            border-radius: 50px;
-
-            background: rgba(255, 255, 255, 0.95);
-
-            color: #6366f1;
-
-            font-size: 11px;
-
-            font-weight: 600;
-
-            box-shadow:
-                0 4px 12px rgba(0, 0, 0, 0.1);
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--terracotta) 0%, var(--gold) 100%);
+            z-index: 3;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s var(--ease-out);
+        }
+        .design-card:hover::before {
+            transform: scaleX(1);
         }
 
+        /* ---------- Image wrapper ---------- */
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: var(--surface-3);
+        }
+        .image-wrapper img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s var(--ease-out), filter 0.6s var(--ease);
+            filter: brightness(0.92) saturate(1.02);
+        }
+        .design-card:hover .image-wrapper img {
+            transform: scale(1.06);
+            filter: brightness(1) saturate(1.08);
+        }
+        .image-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(10, 12, 15, 0.75) 0%,
+                rgba(10, 12, 15, 0.2) 45%,
+                transparent 100%
+            );
+            pointer-events: none;
+        }
 
-        /* =========================================
-           CARD CONTENT
-        ========================================= */
+        /* Saved label badge on the image */
+        .saved-label {
+            position: absolute;
+            top: 1.1rem;
+            right: 1.1rem;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.85rem;
+            background: rgba(10, 12, 15, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(201, 106, 74, 0.34);
+            border-radius: var(--r-pill);
+            font-family: "Inter", sans-serif;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--terracotta-soft);
+        }
 
+        /* ---------- Card content ---------- */
         .card-content {
-
-            padding: 18px;
+            padding: 1.5rem 1.5rem 1.6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            flex: 1;
         }
 
         .card-content h2 {
-
-            margin: 0 0 10px;
-
-            color: #111827;
-
-            font-size: 18px;
+            margin: 0;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: 500;
+            line-height: 1.15;
+            color: var(--cream);
+            letter-spacing: -0.015em;
         }
 
-
-        /* =========================================
-           DETAILS
-        ========================================= */
-
+        /* ---------- Detail chips ---------- */
         .details {
-
             display: flex;
-
             flex-wrap: wrap;
-
-            gap: 7px;
-
-            margin-bottom: 15px;
+            gap: 0.45rem;
         }
-
         .detail {
-
-            padding: 6px 9px;
-
-            border-radius: 7px;
-
-            background: #f3f4f6;
-
-            color: #6b7280;
-
-            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.7rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line);
+            border-radius: var(--r-pill);
+            color: var(--cream-soft);
+            font-family: "Inter", sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+        }
+        .detail:hover {
+            border-color: rgba(201, 106, 74, 0.4);
+            background: rgba(201, 106, 74, 0.08);
         }
 
-
-        /* =========================================
-           PROMPT
-        ========================================= */
-
+        /* ---------- Prompt preview ---------- */
         .prompt {
-
-            margin-bottom: 18px;
-
-            color: #6b7280;
-
-            font-size: 13px;
-
+            position: relative;
+            padding: 0.8rem 1rem 0.8rem 1.1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--terracotta);
+            border-radius: var(--r-sm);
+            color: var(--cream-soft);
+            font-family: "Inter", sans-serif;
+            font-size: 0.82rem;
             line-height: 1.6;
-
+            font-style: italic;
             display: -webkit-box;
-
             -webkit-line-clamp: 3;
-
             -webkit-box-orient: vertical;
-
             overflow: hidden;
         }
 
-
-        /* =========================================
-           BUTTONS
-        ========================================= */
-
+        /* ---------- Actions ---------- */
         .actions {
-
             display: flex;
-
-            gap: 8px;
-
-            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--line);
+        }
+        .actions form {
+            display: contents;
         }
 
         .btn {
-
+            position: relative;
             flex: 1;
-
-            min-width: 100px;
-
-            padding: 10px 12px;
-
-            border-radius: 9px;
-
-            text-align: center;
-
-            text-decoration: none;
-
-            font-size: 12px;
-
-            font-weight: 600;
-
-            cursor: pointer;
-
-            transition: 0.2s ease;
-        }
-
-
-        /* VIEW */
-
-        .view-btn {
-
-            background: #eef2ff;
-
-            color: #6366f1;
-        }
-
-        .view-btn:hover {
-
-            background: #e0e7ff;
-        }
-
-
-        /* EDIT */
-
-        .edit-btn {
-
-            background: #f5f3ff;
-
-            color: #7c3aed;
-        }
-
-        .edit-btn:hover {
-
-            background: #ede9fe;
-        }
-
-
-        /* REMOVE */
-
-        .remove-btn {
-
-            border: none;
-
-            background: #fef2f2;
-
-            color: #dc2626;
-        }
-
-        .remove-btn:hover {
-
-            background: #fee2e2;
-        }
-
-
-        /* =========================================
-           EMPTY STATE
-        ========================================= */
-
-        .empty-state {
-
-            max-width: 600px;
-
-            margin: 30px auto;
-
-            padding: 60px 30px;
-
-            text-align: center;
-
-            background: #ffffff;
-
-            border: 1px solid #e5e7eb;
-
-            border-radius: 20px;
-
-            box-shadow:
-                0 10px 35px rgba(15, 23, 42, 0.06);
-        }
-
-        .empty-icon {
-
-            width: 75px;
-            height: 75px;
-
-            margin: 0 auto 20px;
-
-            display: flex;
-
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-
-            border-radius: 20px;
-
-            background: #eef2ff;
-
-            font-size: 32px;
+            gap: 0.4rem;
+            padding: 0.75rem 0.9rem;
+            font-family: "Inter", sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: var(--r-pill);
+            cursor: pointer;
+            border: 1px solid transparent;
+            overflow: hidden;
+            isolation: isolate;
+            white-space: nowrap;
+            transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease),
+                background 0.35s var(--ease), border-color 0.35s var(--ease),
+                color 0.35s var(--ease);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
         }
 
+        /* Shimmer for primary buttons */
+        .btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%);
+            transform: translateX(-120%);
+            transition: transform 0.9s var(--ease-out);
+            z-index: -1;
+        }
+        .btn:hover::before {
+            transform: translateX(120%);
+        }
+
+        /* View button — primary terracotta */
+        .view-btn {
+            background: linear-gradient(135deg, var(--terracotta) 0%, #a04c2f 100%);
+            color: #fff;
+            box-shadow: var(--shadow-accent);
+        }
+        .view-btn:hover {
+            box-shadow: 0 24px 48px -20px rgba(201, 106, 74, 0.75);
+        }
+
+        /* Edit button — outline */
+        .edit-btn {
+            background: transparent;
+            color: var(--cream);
+            border-color: var(--line-strong);
+        }
+        .edit-btn:hover {
+            background: var(--violet-tint);
+            border-color: var(--violet);
+            color: #c4b8ff;
+        }
+
+        /* Remove button — danger outline */
+        .remove-btn {
+            background: transparent;
+            color: var(--danger);
+            border-color: rgba(248, 113, 113, 0.28);
+            width: 100%;
+        }
+        .remove-btn:hover {
+            background: var(--danger-tint);
+            border-color: var(--danger);
+            color: #fca5a5;
+        }
+        .remove-btn::before { display: none; }
+
+        /* ============================================================
+           EMPTY STATE
+           ============================================================ */
+        .empty-state {
+            max-width: 620px;
+            margin: 2rem auto;
+            padding: 4.5rem 2rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+            border: 1px dashed var(--line-strong);
+            border-radius: var(--r-xl);
+            box-shadow: var(--shadow-sm);
+        }
+        .empty-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 88px;
+            height: 88px;
+            margin-bottom: 1.4rem;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(201, 106, 74, 0.18) 0%, rgba(201, 163, 90, 0.1) 100%);
+            border: 1px solid rgba(201, 106, 74, 0.28);
+            color: var(--terracotta-soft);
+            font-size: 2.4rem;
+        }
         .empty-state h2 {
-
-            margin: 0 0 10px;
-
-            color: #111827;
+            margin: 0 0 0.6rem;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 1.9rem;
+            font-weight: 500;
+            color: var(--cream);
+            letter-spacing: -0.015em;
         }
-
         .empty-state p {
-
-            margin: 0 0 25px;
-
-            color: #6b7280;
-
-            font-size: 14px;
-
-            line-height: 1.6;
+            max-width: 380px;
+            margin: 0 auto 1.8rem;
+            color: var(--cream-soft);
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+        .empty-state p strong {
+            color: var(--terracotta-soft);
+            font-weight: 600;
         }
 
         .create-btn {
-
-            display: inline-block;
-
-            padding: 12px 20px;
-
-            border-radius: 10px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #6366f1,
-                    #8b5cf6
-                );
-
-            color: white;
-
-            text-decoration: none;
-
-            font-size: 13px;
-
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 1rem 1.9rem;
+            font-family: "Inter", sans-serif;
+            font-size: 0.82rem;
             font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #fff;
+            background: linear-gradient(135deg, var(--terracotta) 0%, #a04c2f 100%);
+            border: none;
+            border-radius: var(--r-pill);
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-accent);
+            overflow: hidden;
+            isolation: isolate;
+            transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+        }
+        .create-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%);
+            transform: translateX(-120%);
+            transition: transform 0.9s var(--ease-out);
+            z-index: -1;
+        }
+        .create-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 28px 60px -22px rgba(201, 106, 74, 0.75);
+        }
+        .create-btn:hover::before {
+            transform: translateX(120%);
         }
 
-
-        /* =========================================
+        /* ============================================================
            RESPONSIVE
-        ========================================= */
-
+           ============================================================ */
+        @media (max-width: 1100px) {
+            .saved-page { padding: 5rem 32px 4.5rem; }
+            .design-grid { gap: 1.5rem; }
+        }
         @media (max-width: 900px) {
-
             .design-grid {
-
-                grid-template-columns:
-                    repeat(2, 1fr);
+                grid-template-columns: repeat(2, 1fr);
             }
         }
-
-
+        @media (max-width: 768px) {
+            .saved-page { padding: 4.5rem 20px 4rem; }
+            .saved-header { margin-bottom: 2.6rem; }
+            .card-content { padding: 1.3rem 1.3rem 1.4rem; }
+        }
         @media (max-width: 600px) {
-
-            .saved-page {
-
-                padding: 35px 15px 60px;
-            }
-
+            .saved-page { padding: 4rem 16px 3.5rem; }
             .design-grid {
-
                 grid-template-columns: 1fr;
+                gap: 1.4rem;
             }
-
-            .image-wrapper {
-
-                height: 250px;
-            }
+            .saved-header h1 { font-size: 1.9rem; }
 
             .actions {
-
                 flex-direction: column;
             }
-
             .btn {
-
                 width: 100%;
             }
+            .empty-state { padding: 3.5rem 1.5rem; }
+            .empty-icon { width: 76px; height: 76px; font-size: 2rem; }
         }
-
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
     </style>
-
 </head>
 
-
 <body>
-
-
 {% include 'header.html' %}
 
-
 <main class="saved-page">
-
-
-    <!-- =========================================
-         HEADER
-    ========================================== -->
-
-    <div class="saved-header">
-
-        <div class="saved-badge">
-            ⭐ YOUR SAVED DESIGNS
-        </div>
-
-        <h1>
-            My <span>Saved Designs</span>
-        </h1>
-
-        <p>
-            Keep your favorite AI-generated room designs
-            in one place and easily view or edit them anytime.
-        </p>
-
-    </div>
-
+    <span class="ai-grain" aria-hidden="true"></span>
 
     <div class="saved-container">
 
+        <!-- ================= HEADER ================= -->
+        <header class="saved-header">
+            <div class="saved-badge">⭐ Your Saved Designs</div>
+            <h1>My <em>Saved Designs</em></h1>
+            <p>
+                Keep your favorite AI-generated room designs in one place
+                and easily view or edit them anytime.
+            </p>
+        </header>
 
-        <!-- =========================================
-             MESSAGES
-        ========================================== -->
-
+        <!-- ================= MESSAGES ================= -->
         {% if messages %}
-
             {% for message in messages %}
-
-                <div class="message">
-
-                    {{ message }}
-
-                </div>
-
+                <div class="message">{{ message }}</div>
             {% endfor %}
-
         {% endif %}
 
-
-        <!-- =========================================
-             DESIGNS
-        ========================================== -->
-
+        <!-- ================= DESIGNS ================= -->
         {% if designs %}
 
-
-            <div class="design-grid">
-
-
-                {% for design in designs %}
-
-
-                    <div class="design-card">
-
-
-                        <!-- IMAGE -->
-
-                        <div class="image-wrapper">
-
-                            {% if design.generated_image %}
-
-                                <img
-                                    src="{{ design.generated_image.url }}"
-                                    alt="AI Generated Room"
-                                >
-
-                            {% elif design.original_image %}
-
-                                <img
-                                    src="{{ design.original_image.url }}"
-                                    alt="Room"
-                                >
-
-                            {% endif %}
-
-
-                            <div class="saved-label">
-
-                                ⭐ Saved
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- CONTENT -->
-
-                        <div class="card-content">
-
-
-                            <h2>
-
-                                {{ design.room_type }}
-
-                            </h2>
-
-
-                            <!-- DETAILS -->
-
-                            <div class="details">
-
-                                <span class="detail">
-
-                                    🎨 {{ design.design_style }}
-
-                                </span>
-
-
-                                {% if design.color_theme %}
-
-                                    <span class="detail">
-
-                                        🎨 {{ design.color_theme }}
-
-                                    </span>
-
-                                {% endif %}
-
-
-                                {% if design.lighting %}
-
-                                    <span class="detail">
-
-                                        💡 {{ design.lighting }}
-
-                                    </span>
-
-                                {% endif %}
-
-
-                                {% if design.budget %}
-
-                                    <span class="detail">
-
-                                        💰 {{ design.budget }}
-
-                                    </span>
-
-                                {% endif %}
-
-                            </div>
-
-
-                            <!-- PROMPT -->
-
-                            {% if design.prompt %}
-
-                                <div class="prompt">
-
-                                    {{ design.prompt }}
-
-                                </div>
-
-                            {% endif %}
-
-
-                            <!-- ACTIONS -->
-
-                            <div class="actions">
-
-
-                                <!-- VIEW -->
-
-                                <a
-                                    href="{% url 'ai_room_result' design_id=design.id %}"
-                                    class="btn view-btn"
-                                >
-
-                                    👁 View
-
-                                </a>
-
-
-                                <!-- EDIT -->
-
-                                <a
-                                    href="{% url 'ai_room_edit' design_id=design.id %}"
-                                    class="btn edit-btn"
-                                >
-
-                                    ✏️ Edit
-
-                                </a>
-
-
-                                <!-- REMOVE -->
-
-                                <form
-                                    method="POST"
-                                    action="{% url 'save_ai_design' design_id=design.id %}"
-                                    style="flex: 1; margin: 0;"
-                                >
-
-                                    {% csrf_token %}
-
-                                    <button
-                                        type="submit"
-                                        class="btn remove-btn"
-                                        style="width: 100%;"
-                                    >
-
-                                        ♡ Remove
-
-                                    </button>
-
-                                </form>
-
-
-                            </div>
-
-
-                        </div>
-
+        <div class="design-grid">
+            {% for design in designs %}
+
+            <article class="design-card">
+
+                <!-- ---------- Image ---------- -->
+                <div class="image-wrapper">
+                    {% if design.generated_image %}
+                        <img
+                            src="{{ design.generated_image.url }}"
+                            alt="AI Generated Room"
+                            loading="lazy"
+                        >
+                    {% elif design.original_image %}
+                        <img
+                            src="{{ design.original_image.url }}"
+                            alt="Room"
+                            loading="lazy"
+                        >
+                    {% endif %}
+
+                    <span class="saved-label">⭐ Saved</span>
+                </div>
+
+                <!-- ---------- Content ---------- -->
+                <div class="card-content">
+
+                    <h2>{{ design.room_type }}</h2>
+
+                    <!-- Detail chips -->
+                    <div class="details">
+                        <span class="detail">🎨 {{ design.design_style }}</span>
+
+                        {% if design.color_theme %}
+                        <span class="detail">🖌️ {{ design.color_theme }}</span>
+                        {% endif %}
+
+                        {% if design.lighting %}
+                        <span class="detail">💡 {{ design.lighting }}</span>
+                        {% endif %}
+
+                        {% if design.budget %}
+                        <span class="detail">💰 {{ design.budget }}</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Prompt preview -->
+                    {% if design.prompt %}
+                    <div class="prompt">{{ design.prompt }}</div>
+                    {% endif %}
+
+                    <!-- Actions -->
+                    <div class="actions">
+
+                        <a
+                            href="{% url 'ai_room_result' design_id=design.id %}"
+                            class="btn view-btn"
+                        >
+                            👁 View
+                        </a>
+
+                        <a
+                            href="{% url 'ai_room_edit' design_id=design.id %}"
+                            class="btn edit-btn"
+                        >
+                            ✏️ Edit
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{% url 'save_ai_design' design_id=design.id %}"
+                        >
+                            {% csrf_token %}
+                            <button type="submit" class="btn remove-btn">
+                                ♡ Remove
+                            </button>
+                        </form>
 
                     </div>
 
+                </div>
 
-                {% endfor %}
+            </article>
 
-
-            </div>
-
+            {% endfor %}
+        </div>
 
         {% else %}
 
+        <!-- ================= EMPTY STATE ================= -->
+        <div class="empty-state">
+            <div class="empty-icon">⭐</div>
+            <h2>No Saved Designs Yet</h2>
+            <p>
+                You haven't saved any AI room designs yet. Generate a room
+                design and click <strong>Save Design</strong> to keep it here.
+            </p>
 
-            <!-- =========================================
-                 EMPTY STATE
-            ========================================== -->
-
-            <div class="empty-state">
-
-
-                <div class="empty-icon">
-
-                    ⭐
-
-                </div>
-
-
-                <h2>
-                    No Saved Designs Yet
-                </h2>
-
-
-                <p>
-
-                    You haven't saved any AI room designs yet.
-                    Generate a room design and click
-                    <strong>Save Design</strong> to keep it here.
-
-                </p>
-
-
-                <a
-                    href="{% url 'ai_room_designer' %}"
-                    class="create-btn"
-                >
-
-                    ✨ Create New Design
-
-                </a>
-
-
-            </div>
-
+            <a href="{% url 'ai_room_designer' %}" class="create-btn">
+                ✨ Create New Design
+            </a>
+        </div>
 
         {% endif %}
 
-
     </div>
-
-
 </main>
 
-
 {% include 'footer.html' %}
-
 
 </body>
 

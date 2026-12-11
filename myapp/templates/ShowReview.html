@@ -1,159 +1,717 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manage Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <title>Show Review</title>
+    <meta name="theme-color" content="#0c0e12">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
+        /* ============================================================
+           DESIGN TOKENS — Dark Warm Gallery Palette
+           ============================================================ */
+        :root {
+            --bg: #0c0e12;
+            --surface: #171a20;
+            --surface-2: #1e222a;
+            --surface-3: #262b34;
+
+            --line: rgba(255, 255, 255, 0.07);
+            --line-strong: rgba(255, 255, 255, 0.14);
+
+            --cream: #f5f2ec;
+            --cream-soft: rgba(245, 242, 236, 0.72);
+            --muted: #7e8591;
+
+            --terracotta: #c96a4a;
+            --terracotta-soft: #e08a6a;
+            --gold: #c9a35a;
+            --gold-soft: #e0bf7c;
+
+            --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 44px 90px -30px rgba(0, 0, 0, 0.9);
+            --shadow-accent: 0 22px 50px -20px rgba(201, 106, 74, 0.55);
+
+            --r-sm: 10px;
+            --r: 18px;
+            --r-lg: 28px;
+            --r-xl: 32px;
+            --r-pill: 999px;
+
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            --maxw: 1320px;
         }
 
+        /* ============================================================
+           BASE
+           ============================================================ */
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            background-color: #f4f4f9;
-            color: #333;
-            height: auto; /* Change from 200px to auto */
-            margin-top: 0;
-            padding: 0;
+            margin: 0;
+            background: var(--bg);
+            color: var(--cream);
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            font-size: 15px;
+            line-height: 1.65;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+        body.noscroll { overflow: hidden; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: inherit; text-decoration: none; }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            color: var(--cream);
+            line-height: 1.12;
+            margin: 0 0 0.5em;
+            font-weight: 500;
+            letter-spacing: -0.015em;
+        }
+        p { color: var(--cream-soft); margin: 0 0 1em; }
+
+        .container {
+            width: 100%;
+            max-width: var(--maxw);
+            margin-inline: auto;
+            padding-inline: 40px;
         }
 
-        .managepackage {
-            display: flex;
-            flex-direction: column;
+        /* ============================================================
+           SHARED ATOMS
+           ============================================================ */
+        .eyebrow {
+            display: inline-flex;
             align-items: center;
+            gap: 0.6rem;
+            font-family: "Inter", sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--terracotta-soft);
+            margin-bottom: 0.9rem;
+        }
+        .eyebrow::before {
+            content: "";
+            width: 30px;
+            height: 1px;
+            background: var(--terracotta-soft);
+        }
+
+        .title-style {
+            font-size: clamp(2rem, 3.2vw, 2.8rem);
+            position: relative;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.1rem;
+            color: var(--cream);
+        }
+        .title-style::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--terracotta);
+        }
+
+        /* ---------- Reveal ---------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+            will-change: transform, opacity;
+        }
+        .reveal.is-visible { opacity: 1; transform: none; }
+        .d1 { transition-delay: 0.08s; }
+        .d2 { transition-delay: 0.16s; }
+        .d3 { transition-delay: 0.24s; }
+
+        /* ============================================================
+           SECTION
+           ============================================================ */
+        .w3l-reviews {
+            position: relative;
+            background: var(--bg);
+            padding: 5.5rem 0 5rem;
+            min-height: 70vh;
+            overflow: hidden;
+        }
+
+        /* ambient glows */
+        .w3l-reviews::before {
+            content: "";
+            position: absolute;
+            top: -220px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1100px;
+            height: 620px;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(201, 106, 74, 0.15) 0%,
+                rgba(201, 106, 74, 0) 60%
+            );
+            pointer-events: none;
+        }
+        .w3l-reviews::after {
+            content: "";
+            position: absolute;
+            bottom: -260px;
+            right: -160px;
+            width: 900px;
+            height: 620px;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(201, 163, 90, 0.1) 0%,
+                rgba(201, 163, 90, 0) 60%
+            );
+            pointer-events: none;
+        }
+
+        .w3l-reviews > .grain {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, transparent 75%);
+            pointer-events: none;
+            opacity: 0.55;
+        }
+
+        .w3l-reviews .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .reviews-head {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .reviews-head .eyebrow {
             justify-content: center;
-            text-align: center;
-            min-height: 100vh;
-            padding: 20px;
+            margin-bottom: 0.7rem;
+        }
+        .reviews-head p.lede {
+            max-width: 560px;
+            margin: 0 auto;
+            color: var(--cream-soft);
+            font-size: 0.94rem;
         }
 
-        h1 {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #333;
+        /* ============================================================
+           REVIEWS PANEL
+           ============================================================ */
+        .reviews-panel {
+            position: relative;
+            background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+            border: 1px solid var(--line);
+            border-radius: var(--r-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            isolation: isolate;
         }
 
-        .portfolio-table {
+        /* top accent sweep */
+        .reviews-panel::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--terracotta) 0%, var(--gold) 50%, var(--terracotta) 100%);
+            background-size: 200% 100%;
+            z-index: 5;
+            animation: accentShift 8s ease-in-out infinite;
+        }
+        @keyframes accentShift {
+            0%, 100% { background-position: 0% 0; }
+            50% { background-position: 100% 0; }
+        }
+
+        /* soft corner glow */
+        .reviews-panel::after {
+            content: "";
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 106, 74, 0.18) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* panel header */
+        .reviews-panel__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 1.6rem 2rem 1.4rem;
+            border-bottom: 1px solid var(--line);
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        .reviews-panel__title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--cream);
+            margin: 0;
+        }
+        .reviews-panel__title::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--terracotta-soft);
+            box-shadow: 0 0 0 4px rgba(201, 106, 74, 0.18);
+            animation: pulseDot 2.4s ease-in-out infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(201, 106, 74, 0.18); }
+            50% { box-shadow: 0 0 0 8px rgba(201, 106, 74, 0.05); }
+        }
+        .reviews-panel__count {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: "Inter", sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: 0.4rem 0.9rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line);
+            border-radius: var(--r-pill);
+        }
+
+        /* ============================================================
+           TABLE
+           ============================================================ */
+        .reviews-table-wrap {
+            position: relative;
+            z-index: 1;
+            overflow-x: auto;
+        }
+        .reviews-table-wrap::-webkit-scrollbar { height: 8px; }
+        .reviews-table-wrap::-webkit-scrollbar-track { background: var(--surface-3); }
+        .reviews-table-wrap::-webkit-scrollbar-thumb {
+            background: rgba(201, 106, 74, 0.4);
+            border-radius: 4px;
+        }
+
+        .reviews-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 20px;
-            background-color: #bca88e; /* Only the table background */
-            color: black; /* Adjust text color if needed */
-            font-weight: bold;
-            border: 1px solid black;
-
+            min-width: 720px;
         }
 
-        .portfolio-table th,
-        .portfolio-table td {
-            border: 1px solid #ddd;
-            padding: 12px;
-            text-align: center;
+        .reviews-table thead th {
+            font-family: "Inter", sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-align: left;
+            padding: 1.1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+        }
+        .reviews-table thead th:first-child {
+            padding-left: 2rem;
+        }
+        .reviews-table thead th:last-child {
+            padding-right: 2rem;
         }
 
-        .portfolio-table th {
-            background-color: #8e6f4e; /* Darker shade for headers */
-            color: white;
+        .reviews-table tbody td {
+            padding: 1.15rem 1.5rem;
+            border-bottom: 1px solid var(--line);
+            font-size: 0.92rem;
+            color: var(--cream);
+            vertical-align: middle;
+            transition: background 0.4s var(--ease);
+        }
+        .reviews-table tbody td:first-child {
+            padding-left: 2rem;
+        }
+        .reviews-table tbody td:last-child {
+            padding-right: 2rem;
         }
 
-        .portfolio-table tr:nth-child(even) {
-            background-color: #d4b89b; /* Slightly lighter shade for alternate rows */
+        .reviews-table tbody tr {
+            position: relative;
+            transition: background 0.4s var(--ease);
+        }
+        .reviews-table tbody tr:hover {
+            background: rgba(201, 106, 74, 0.05);
+        }
+        .reviews-table tbody tr:hover td {
+            border-bottom-color: rgba(201, 106, 74, 0.18);
         }
 
-        .btn-group {
-            display: flex;
+        .reviews-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ID cell */
+        .review-id {
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
-            gap: 10px;
+            min-width: 38px;
+            height: 30px;
+            padding: 0 0.6rem;
+            font-family: "Inter", sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--terracotta-soft);
+            background: rgba(201, 106, 74, 0.12);
+            border: 1px solid rgba(201, 106, 74, 0.25);
+            border-radius: 8px;
         }
 
-        .btn {
-            padding: 8px 12px;
-            border: none;
-            border-radius: 5px;
+        /* Client name */
+        .review-name {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+            color: var(--cream);
+        }
+        .review-avatar {
+            display: inline-grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--gold) 100%);
+            color: #fff;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 1rem;
+            font-weight: 600;
+            flex-shrink: 0;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px -4px rgba(201, 106, 74, 0.55);
+        }
+
+        /* Stars */
+        .review-stars {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.35rem 0.7rem;
+            background: linear-gradient(135deg, rgba(201, 163, 90, 0.14) 0%, rgba(201, 106, 74, 0.08) 100%);
+            border: 1px solid rgba(201, 163, 90, 0.28);
+            border-radius: var(--r-pill);
+        }
+        .review-stars__icon {
+            font-size: 0.85rem;
+            line-height: 1;
+            color: var(--gold-soft);
+            filter: drop-shadow(0 0 4px rgba(201, 163, 90, 0.35));
+        }
+
+        /* Review text */
+        .review-text {
+            color: var(--cream-soft);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 520px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Empty state */
+        .reviews-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--muted);
+        }
+        .reviews-empty__icon {
+            display: inline-grid;
+            place-items: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--surface-3);
+            border: 1px solid var(--line);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            color: var(--muted);
+        }
+        .reviews-empty p {
+            margin: 0.3rem 0 0;
+            font-size: 0.9rem;
+        }
+
+        /* ============================================================
+           BACK TO TOP
+           ============================================================ */
+        #movetop {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 900;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--line-strong);
+            background: var(--surface-2);
+            color: var(--cream);
+            font-size: 1rem;
             cursor: pointer;
-            text-decoration: none;
-            color: white;
-            background-color: red;
+            display: grid;
+            place-items: center;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.5s var(--ease-spring);
+        }
+        #movetop.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+        #movetop:hover {
+            background: var(--terracotta);
+            border-color: var(--terracotta);
+            color: #fff;
+            transform: translateY(-4px);
         }
 
-        .btn-edit {
-            background-color: black !important;
-            color: white !important;
-            padding: 8px 12px;
-            border-radius: 5px;
-            text-decoration: none;
-            border: 1px solid white !important;
-            cursor: pointer;
-            width:85px;
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 1100px) {
+            .container { padding-inline: 32px; }
         }
-
-        .btn-delete {
-            background-color: black !important;
-            color: white !important;
-            padding: 8px 12px;
-            border-radius: 5px;
-            text-decoration: none;
-            border: 1px solid white !important;
-            cursor: pointer;
-            width:85px;
+        @media (max-width: 900px) {
+            .w3l-reviews { padding: 4.5rem 0 4rem; }
+            .reviews-head { margin-bottom: 2.2rem; }
+            .reviews-panel__header { padding: 1.4rem 1.5rem 1.2rem; }
         }
-
-        .btn-delete:hover {
-            color: #bca88e !important;
+        @media (max-width: 768px) {
+            body { font-size: 15px; }
+            .container { padding-inline: 20px; }
+            .w3l-reviews { padding: 4rem 0 3.5rem; }
+            .reviews-head { margin-bottom: 2rem; }
+            .reviews-head p.lede { font-size: 0.9rem; }
+            .reviews-panel__title { font-size: 1.2rem; }
+            .reviews-table thead th { padding: 0.9rem 1.1rem; }
+            .reviews-table thead th:first-child { padding-left: 1.4rem; }
+            .reviews-table thead th:last-child { padding-right: 1.4rem; }
+            .reviews-table tbody td { padding: 1rem 1.1rem; }
+            .reviews-table tbody td:first-child { padding-left: 1.4rem; }
+            .reviews-table tbody td:last-child { padding-right: 1.4rem; }
+            .review-text { max-width: 320px; }
         }
-
-        .btn-edit:hover {
-            color: #bca88e !important;
+        @media (max-width: 576px) {
+            #movetop { right: 16px; bottom: 16px; }
+            .reviews-panel__header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
         }
-
-        @media screen and (max-width: 768px) {
-            .portfolio-table {
-                display: block;
-                overflow-x: auto;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+                scroll-behavior: auto !important;
             }
         }
     </style>
 </head>
 <body>
-{% include 'header.html' %}
-  <section class="managepackage">
-        <h1>Show Review </h1>
+    {% include 'header.html' %}
 
-    <table class="portfolio-table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Client Name</th>
-                <th>Star</th>
-                <th>Review / comment </th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Example portfolio items -->
-             {% for review in reviews %}
+    <!-- ================= SHOW REVIEW ================= -->
+    <main id="main">
+        <section class="w3l-reviews">
+            <span class="grain" aria-hidden="true"></span>
+            <div class="container">
+                <div class="reviews-head">
+                    <p class="eyebrow reveal">Client Feedback</p>
+                    <h2 class="title-style reveal d1" style="display: inline-block">
+                        Show Review
+                    </h2>
+                    <p class="lede reveal d2">
+                        What our clients say about their experience — real
+                        reviews, real spaces, real stories.
+                    </p>
+                </div>
 
-            <tr>
-                <td>{{ review.id }}</td>
-                <td> {{ review.name }} </td>
-                <td>
-                     <div class="rating">
-                            {% for _ in review.star_range %}
-                                ⭐
-                            {% endfor %}
-                        </div>
-                </td>
-                <td>{{ review.review }}</td>
+                <div class="reviews-panel reveal d1">
+                    <div class="reviews-panel__header">
+                        <h3 class="reviews-panel__title">All Reviews</h3>
+                        <span class="reviews-panel__count">
+                            <i class="fa fa-comments" aria-hidden="true"></i>
+                            {{ reviews|length }} Review{{ reviews|length|pluralize }}
+                        </span>
+                    </div>
 
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-  </section>
+                    <div class="reviews-table-wrap">
+                        <table class="reviews-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 80px;">ID</th>
+                                    <th style="width: 220px;">Client Name</th>
+                                    <th style="width: 180px;">Rating</th>
+                                    <th>Review / Comment</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for review in reviews %}
+                                <tr>
+                                    <td>
+                                        <span class="review-id">#{{ review.id }}</span>
+                                    </td>
+                                    <td>
+                                        <div class="review-name">
+                                            <span class="review-avatar">
+                                                {{ review.name|slice:":1" }}
+                                            </span>
+                                            {{ review.name }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="review-stars" aria-label="{{ review.star_range|length }} star rating">
+                                            {% for _ in review.star_range %}
+                                            <i class="fa-solid fa-star review-stars__icon" aria-hidden="true">⭐</i>
+                                            {% endfor %}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <p class="review-text">{{ review.review }}</p>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4">
+                                        <div class="reviews-empty">
+                                            <span class="reviews-empty__icon">
+                                                <i class="fa fa-comments" aria-hidden="true"></i>
+                                            </span>
+                                            <p>No reviews yet</p>
+                                            <p>Client reviews will appear here once submitted.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- =============== //SHOW REVIEW ================ -->
+
     {% include 'footer.html' %}
+
+    <button type="button" id="movetop" title="Go to top" aria-label="Go to top">
+        <span class="fa fa-level-up" aria-hidden="true"></span>
+    </button>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/theme-change.js' %}"></script>
+
+    <script>
+        /* ---------- SCROLL REVEAL ---------- */
+        (function () {
+            var els = document.querySelectorAll(".reveal");
+            if (!els.length) return;
+
+            if (!("IntersectionObserver" in window)) {
+                els.forEach(function (el) { el.classList.add("is-visible"); });
+                return;
+            }
+
+            var io = new IntersectionObserver(
+                function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                            io.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.1, rootMargin: "0px 0px -60px 0px" }
+            );
+            els.forEach(function (el) { io.observe(el); });
+        })();
+
+        /* ---------- BACK TO TOP ---------- */
+        (function () {
+            var btn = document.getElementById("movetop");
+            if (!btn) return;
+
+            function onScroll() {
+                btn.classList.toggle(
+                    "is-visible",
+                    window.scrollY > 300 || document.documentElement.scrollTop > 300
+                );
+            }
+            window.addEventListener("scroll", onScroll, { passive: true });
+            btn.addEventListener("click", function () {
+                window.scrollTo({
+                    top: 0,
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                        ? "auto"
+                        : "smooth",
+                });
+            });
+            onScroll();
+        })();
+
+        /* ---------- NAVBAR ---------- */
+        $(window).on("scroll", function () {
+            $("#site-header").toggleClass("nav-fixed", $(window).scrollTop() >= 80);
+        });
+
+        $(".navbar-toggler").on("click", function () {
+            $("header").toggleClass("active");
+            $("body").toggleClass("noscroll");
+        });
+        $(window).on("resize", function () {
+            if ($(window).width() > 991) $("header").removeClass("active");
+        });
+    </script>
 </body>
 </html>

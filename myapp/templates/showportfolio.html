@@ -1,299 +1,754 @@
-{% csrf_token %}
-<!DOCTYPE html>
-<html lang="en" xmlns="http://www.w3.org/1999/html">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    /* General Reset */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio — Furnishings</title>
+    <meta
+      name="description"
+      content="Explore our portfolio of interior design and furniture projects."
+    />
+    <meta name="theme-color" content="#101216" />
 
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      background-color: #f4f4f4;
-      color: #333;
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..700&family=Dancing+Script:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
 
-    h1 {
-      font-size: 2.5rem;
-      color: #333;
-      margin-bottom: 1rem;
-      text-align: center;
-    }
+    <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}" />
 
-    /* Section Styles */
-    .section {
-      padding: 2rem;
-      margin: 0rem 0;
+    <!-- ================= PREMIUM UI LAYER ================= -->
+    <style>
+      /* ============================================================
+         DESIGN TOKENS — Dark Warm Gallery Palette
+         ============================================================ */
+      :root {
+        /* Surfaces (dark warm gallery) */
+        --bg: #101216;
+        --surface: #181b21;
+        --surface-2: #20242c;
+        --surface-3: #262b34;
 
-    }
+        /* Lines */
+        --line: rgba(255, 255, 255, 0.07);
+        --line-strong: rgba(255, 255, 255, 0.14);
 
-    #portfolio {
-      background-color:black;
-      animation: fadeIn 2s ease-out;
+        /* Text (warm whites) */
+        --cream: #f5f2ec;
+        --cream-soft: rgba(245, 242, 236, 0.72);
+        --muted: #7e8591;
+        --muted-2: #596170;
 
-    }
+        /* Accents */
+        --terracotta: #c96a4a;
+        --terracotta-soft: #e08a6a;
+        --terracotta-tint: rgba(201, 106, 74, 0.14);
+        --gold: #c9a35a;
+        --olive: #7d8567;
 
-    /* Portfolio Items Grid */
+        /* Shadows */
+        --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
+        --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 18px 44px -18px rgba(0, 0, 0, 0.65);
+        --shadow-lg: 0 36px 70px -28px rgba(0, 0, 0, 0.8);
+        --shadow-accent: 0 22px 50px -20px rgba(201, 106, 74, 0.5);
 
-/* Portfolio Items Grid */
-    .portfolio-items {
-      width: 90%; /* Make sure it takes the full width of its container */
-      display: grid;
-      margin-left:90px;
-      margin-right:50px;
-      grid-template-columns: repeat(3, 1fr); /* 4 items per row */
-      gap: 1rem;
-      animation: slideUp 1.5s ease-out;
-      padding: 20px; /* Adding padding for spacing */
-      margin-top:50px;
-    }
+        /* Radii */
+        --r-sm: 10px;
+        --r: 18px;
+        --r-lg: 28px;
+        --r-pill: 999px;
 
-    .portfolio-item {
-      background-color:#bca88e;
-      padding: 1.5rem;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      text-align: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+        /* Motion */
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-    .portfolio-item img {
-            margin-top:10px;
-            margin-bottom:10px;
-            height: 370px;
-            width: 100%;
-            border-radius: 5px;
-            margin-bottom: 1rem;
-            transition: transform 0.3s ease;
-            object-fit: cover;
-    }
-
-    .portfolio-item h3 {
-      font-size: 1.5rem;
-      color: white;
-      margin-bottom: 0.5rem;
-      padding: 20px;
-      background:black;
-      border-radius: 5px;
-      text-align: center;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-
-    .portfolio-item h2 {
-      font-size: 1.5rem;
-      color: white;
-      margin-bottom: 0.5rem;
-      padding: 20px;
-      background:black;
-      border-radius: 5px;
-      text-align: center;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .portfolio-item:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
-    }
-
-    .portfolio-item:hover img {
-      transform: scale(1.05);
-    }
-
-    /* Keyframe Animations */
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
+        --maxw: 1220px;
       }
-      to {
+
+      /* ============================================================
+         BASE
+         ============================================================ */
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--cream);
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        font-weight: 400;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      body.noscroll {
+        overflow: hidden;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        color: var(--cream);
+        line-height: 1.12;
+        margin: 0 0 0.5em;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+      }
+      p {
+        color: var(--cream-soft);
+        margin: 0 0 1em;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--maxw);
+        margin-inline: auto;
+        padding-inline: 24px;
+      }
+      .container-narrow {
+        max-width: 1020px;
+      }
+
+      /* ============================================================
+         SHARED ATOMS
+         ============================================================ */
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: "Inter", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--terracotta-soft);
+        margin-bottom: 1rem;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 32px;
+        height: 1px;
+        background: var(--terracotta-soft);
+      }
+
+      .title-style {
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        position: relative;
+        padding-bottom: 0.7rem;
+        margin-bottom: 1.4rem;
+        color: var(--cream);
+      }
+      .title-style::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 0;
+        width: 56px;
+        height: 2px;
+        background: var(--terracotta);
+      }
+
+      /* ---------- Reveal ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+        will-change: transform, opacity;
+      }
+      .reveal.is-visible {
         opacity: 1;
+        transform: none;
       }
-    }
+      .d1 {
+        transition-delay: 0.1s;
+      }
+      .d2 {
+        transition-delay: 0.2s;
+      }
+      .d3 {
+        transition-delay: 0.3s;
+      }
+      .d4 {
+        transition-delay: 0.4s;
+      }
 
-    @keyframes slideUp {
-      from {
-        transform: translateY(50px);
-        opacity: 0;
+      /* ============================================================
+         PORTFOLIO SECTION
+         ============================================================ */
+      .w3l-portfolio {
+        position: relative;
+        background: var(--bg);
+        padding: 7rem 0 8rem;
+        min-height: 70vh;
+        overflow: hidden;
       }
-      to {
+
+      /* soft ambient glow behind the grid */
+      .w3l-portfolio::before {
+        content: "";
+        position: absolute;
+        top: -180px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 900px;
+        height: 500px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(201, 106, 74, 0.12) 0%,
+          rgba(201, 106, 74, 0) 60%
+        );
+        pointer-events: none;
+      }
+      .w3l-portfolio::after {
+        content: "";
+        position: absolute;
+        bottom: -200px;
+        right: -100px;
+        width: 700px;
+        height: 500px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(201, 163, 90, 0.08) 0%,
+          rgba(201, 163, 90, 0) 60%
+        );
+        pointer-events: none;
+      }
+
+      .w3l-portfolio .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .portfolio-head {
+        text-align: center;
+        margin-bottom: 4.5rem;
+      }
+      .portfolio-head .eyebrow {
+        justify-content: center;
+      }
+      .portfolio-head p {
+        max-width: 620px;
+        margin: 0 auto;
+        color: var(--cream-soft);
+      }
+
+      /* ---------- Grid ---------- */
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+      }
+
+      /* ---------- Card ---------- */
+      .portfolio-card {
+        position: relative;
+        display: block;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.6s var(--ease-out),
+          box-shadow 0.6s var(--ease-out), border-color 0.5s var(--ease);
+        isolation: isolate;
+      }
+      .portfolio-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lg), var(--shadow-accent);
+        border-color: rgba(201, 106, 74, 0.45);
+      }
+
+      /* Image wrapper keeps a perfect 4:5 ratio */
+      .portfolio-card__media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background: var(--surface-2);
+      }
+      .portfolio-card__media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 1.2s var(--ease-out), filter 0.7s var(--ease);
+        display: block;
+        filter: brightness(0.92) saturate(1.02);
+      }
+      .portfolio-card:hover .portfolio-card__media img {
+        transform: scale(1.07);
+        filter: brightness(1) saturate(1.08);
+      }
+
+      /* Gradient overlay for text readability */
+      .portfolio-card__media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(10, 12, 15, 0.96) 0%,
+          rgba(10, 12, 15, 0.72) 30%,
+          rgba(10, 12, 15, 0.15) 62%,
+          transparent 100%
+        );
+        pointer-events: none;
+        transition: opacity 0.5s var(--ease);
+      }
+
+      /* Overlay content */
+      .portfolio-card__overlay {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 2rem 1.8rem 1.9rem;
+        z-index: 2;
+        color: var(--cream);
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        transform: translateY(6px);
+        transition: transform 0.5s var(--ease);
+      }
+      .portfolio-card:hover .portfolio-card__overlay {
         transform: translateY(0);
-        opacity: 1;
       }
-    }
-  </style>
-</head>
-<body>
- {% include 'header.html' %}
 
-<!-- header-->
-   <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
-                    <ul class="navbar-nav ml-lg-auto">
+      .portfolio-card__eyebrow {
+        font-family: "Inter", sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--terracotta-soft);
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .portfolio-card__eyebrow::before {
+        content: "";
+        width: 18px;
+        height: 1px;
+        background: var(--terracotta-soft);
+      }
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="about">About</a>
-                        </li>
+      .portfolio-card__title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.85rem;
+        font-weight: 500;
+        line-height: 1.1;
+        margin: 0;
+        color: #ffffff;
+      }
 
-                        <li class="nav-item dropdown">
-                             {% for i in category %}
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Category <span class="fa fa-angle-down"></span>
-                            </a>
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <a class="dropdown-item" href="/categorywiseprotfolio">{{ i.portfolio }}</a>
-                        </div>
-                         {% endfor %}
-                        </li>
-                        {% if request.session.log_name %}
-                        {% if request.session.log_role == "client" %}
-                        <li class="nav-item">
-                            <a class="nav-link" href="showportfolio">Portfolio</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="showpackage">Packages</a>
-                        </li>
-                         {% else %}
-                          <li class="nav-item">
-                            <a class="nav-link" href="addportfolio">AddPortfolio</a>
-                        </li>
+      .portfolio-card__designer {
+        font-family: "Inter", sans-serif;
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        color: rgba(245, 242, 236, 0.66);
+        margin: 0;
+      }
+      .portfolio-card__designer::before {
+        content: "by ";
+        color: rgba(245, 242, 236, 0.42);
+      }
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="addpackage">AddPackage</a>
-                        </li>
-                        {% endif %}
-                        {% endif %}
-                        <li class="nav-item active">
-                            <a class="nav-link" href="contact">Contact Us</a>
-                        </li>
+      .portfolio-card__cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: "Inter", sans-serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: var(--cream);
+        margin-top: 0.85rem;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.5s var(--ease) 0.08s,
+          transform 0.5s var(--ease) 0.08s;
+      }
+      .portfolio-card__cta::after {
+        content: "";
+        width: 22px;
+        height: 1px;
+        background: var(--terracotta-soft);
+        transition: width 0.4s var(--ease);
+      }
+      .portfolio-card:hover .portfolio-card__cta {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .portfolio-card:hover .portfolio-card__cta::after {
+        width: 34px;
+      }
 
-                        <li class="nav-item active">
-                            <a class="nav-link" href="\Register">Sign Up</a>
-                        </li>
+      /* Decorative top accent bar (appears on hover) */
+      .portfolio-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--terracotta) 0%,
+          var(--gold) 100%
+        );
+        z-index: 3;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.6s var(--ease-out);
+      }
+      .portfolio-card:hover::before {
+        transform: scaleX(1);
+      }
 
-                        <li class="nav-item active">
-                            <a class="nav-link" href="\login">Login</a>
-                        </li>
+      /* ---------- Empty state ---------- */
+      .portfolio-empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 5rem 2rem;
+        background: var(--surface);
+        border: 1px dashed var(--line-strong);
+        border-radius: var(--r-lg);
+        box-shadow: var(--shadow-xs);
+      }
+      .portfolio-empty .eyebrow {
+        justify-content: center;
+      }
+      .portfolio-empty p {
+        margin: 0;
+        color: var(--muted);
+      }
 
-                    </ul>
-                </div>
+      /* ============================================================
+         TOASTS
+         ============================================================ */
+      .toast-stack {
+        position: fixed;
+        top: 96px;
+        right: 24px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        pointer-events: none;
+      }
+      .toast {
+        pointer-events: auto;
+        background: var(--surface-2);
+        color: var(--cream);
+        padding: 1rem 1.3rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow-lg);
+        border-left: 3px solid var(--terracotta);
+        font-size: 0.9rem;
+        max-width: 340px;
+        animation: toastIn 0.5s var(--ease-out);
+      }
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
 
+      /* ============================================================
+         BACK TO TOP
+         ============================================================ */
+      #movetop {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 900;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 1px solid var(--line-strong);
+        background: var(--surface-2);
+        color: var(--cream);
+        font-size: 1.05rem;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        box-shadow: var(--shadow-lg);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: all 0.4s var(--ease);
+      }
+      #movetop.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+      #movetop:hover {
+        background: var(--terracotta);
+        border-color: var(--terracotta);
+        color: #fff;
+        transform: translateY(-4px);
+      }
 
-  <!-- Portfolio Section -->
-                <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
-                    {% if request.session.log_name %}
+      /* ============================================================
+         RESPONSIVE
+         ============================================================ */
+      @media (max-width: 1024px) {
+        .portfolio-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.75rem;
+        }
+        .portfolio-card__title {
+          font-size: 1.7rem;
+        }
+      }
 
-                    <ul class="navbar-nav ml-lg-auto">
+      @media (max-width: 768px) {
+        .w3l-portfolio {
+          padding: 4.5rem 0 5rem;
+        }
+        .portfolio-head {
+          margin-bottom: 3rem;
+        }
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+          max-width: 460px;
+          margin-inline: auto;
+        }
+        .portfolio-card__media {
+          aspect-ratio: 4 / 3.4;
+        }
+        .portfolio-card__cta {
+          opacity: 1;
+          transform: none;
+        }
+      }
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="about">About</a>
-                        </li>
+      @media (max-width: 576px) {
+        .toast-stack {
+          left: 16px;
+          right: 16px;
+        }
+        .toast {
+          max-width: none;
+        }
+        #movetop {
+          right: 16px;
+          bottom: 16px;
+        }
+        .portfolio-card__overlay {
+          padding: 1.5rem 1.3rem 1.4rem;
+        }
+        .portfolio-card__title {
+          font-size: 1.55rem;
+        }
+      }
 
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Interior Solution <span class="fa fa-angle-down"></span>
-                            </a>
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <a class="dropdown-item" href="#">Residential</a>
-                            <a class="dropdown-item" href="#">Commercial</a>
-                        </div>
-                        </li>
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="addportfolio">AddPortfolio</a>
-                        </li>
+  <body>
+    {% include 'header.html' %}
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="showportfolio">Portfolio</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="addpackage">AddPackage</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="showpackage">Packages</a>
-                        </li>
-
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="contact">Contact Us</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="\Register">Sign Up</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="\login">Login</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <img src="static/Images/user.png"  height="30px" width="30px" alt="User">
-                            <span class="nav-link">{{ request.session.log_name }}</span>
-                        {% else %}
-                        <a class="nav-link" href="/login">Login</a>
-                        <a class="btn btn-outline-light me-2" href="/">Sign Up</a>
-                            {% endif %}
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="box">
-                  <section id="portfolio" class="section">
-                    <div class="portfolio-items">
-                      {% for i in Portfolio %}
-                      <div class="portfolio-item">
-                        <h3>{{i.designstyle}}</h3>
-                          <a href="\singleportfolio/{{ i.id }}"><img src="{{ i.sampleimage.url }}" alt="Portfolio 1"></a>
-                        <h2>{{ i.Designer_Name }}</h2>
-                      </div>
-                      {% endfor %}
-                    </div>
-                  </section>
-                </div>
-
-      <!-- portfolio 2     -->
-<!--      <div class="portfolio-item">-->
-<!--        <img src="https://via.placeholder.com/300" alt="Project 2">-->
-
-<!--        <h3>Project 2</h3>-->
-<!--        <p>Project description goes here.</p>-->
-<!--      </div>-->
-<!--      <div class="portfolio-item">-->
-<!--        <img src="https://via.placeholder.com/300" alt="Project 3">-->
-
-        <!--         portfolio 3-->
-
-<!--        <h3>Project 3</h3>-->
-<!--        <p>Project description goes here.</p>-->
-<!--      </div>-->
-<!--      <div class="portfolio-item">-->
-<!--        <img src="https://via.placeholder.com/300" alt="Project 4">-->
-        <!--         portfolio 4-->
-
-<!--        <h3>Project 4</h3>-->
-<!--        <p>Project description goes here.</p>-->
-<!--      </div>-->
+    {% if messages %}
+    <div class="toast-stack" role="status" aria-live="polite">
+      {% for i in messages %}
+      <div class="toast" data-toast>{{ i }}</div>
+      {% endfor %}
     </div>
-  </section>
- </div>
+    {% endif %}
 
-  <!-- Footer -->
-<!--  <footer style="text-align: center; padding: 2rem;">-->
-<!--  </footer>-->
- {% include 'footer.html' %}
-</body>
+    <main id="main">
+      <!-- ================= PORTFOLIO ================= -->
+      <section class="w3l-portfolio">
+        <div class="container">
+          <div class="portfolio-head">
+            <p class="eyebrow reveal">Our Work</p>
+            <h2 class="title-style reveal d1" style="display: inline-block">
+              Portfolio
+            </h2>
+            <p class="reveal d2">
+              A curated selection of interiors and furniture pieces shaped by
+              our studio — where material, light and detail come together.
+            </p>
+          </div>
+
+          <div class="portfolio-grid">
+            {% for i in Portfolio %}
+            <a
+              href="/singleportfolio/{{ i.id }}"
+              class="portfolio-card reveal d1"
+              aria-label="View project: {{ i.designstyle }}"
+            >
+              <div class="portfolio-card__media">
+                <img
+                  src="{{ i.sampleimage.url }}"
+                  alt="{{ i.designstyle }} — designed by {{ i.Designer_Name }}"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="portfolio-card__overlay">
+                <span class="portfolio-card__eyebrow">Interior Project</span>
+                <h3 class="portfolio-card__title">{{ i.designstyle }}</h3>
+                <p class="portfolio-card__designer">{{ i.Designer_Name }}</p>
+                <span class="portfolio-card__cta">View project</span>
+              </div>
+            </a>
+            {% empty %}
+            <div class="portfolio-empty reveal">
+              <p class="eyebrow">No projects yet</p>
+              <p>Portfolio items will appear here once added.</p>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+      <!-- =============== //PORTFOLIO ================ -->
+    </main>
+
+    {% include 'footer.html' %}
+
+    <button type="button" id="movetop" title="Go to top" aria-label="Go to top">
+      <span class="fa fa-level-up" aria-hidden="true"></span>
+    </button>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/theme-change.js' %}"></script>
+
+    <script>
+      /* =========================================================
+         SCROLL REVEAL
+         ========================================================= */
+      (function () {
+        var els = document.querySelectorAll(".reveal");
+        if (!els.length) return;
+
+        if (!("IntersectionObserver" in window)) {
+          els.forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+          return;
+        }
+
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+        );
+
+        els.forEach(function (el) {
+          io.observe(el);
+        });
+      })();
+
+      /* =========================================================
+         TOASTS
+         ========================================================= */
+      (function () {
+        document.querySelectorAll("[data-toast]").forEach(function (t) {
+          setTimeout(function () {
+            t.style.transition = "opacity .35s, transform .35s";
+            t.style.opacity = "0";
+            t.style.transform = "translateX(20px)";
+            setTimeout(function () {
+              t.remove();
+            }, 380);
+          }, 4500);
+        });
+      })();
+
+      /* =========================================================
+         BACK TO TOP
+         ========================================================= */
+      (function () {
+        var btn = document.getElementById("movetop");
+        if (!btn) return;
+
+        function onScroll() {
+          btn.classList.toggle(
+            "is-visible",
+            window.scrollY > 300 || document.documentElement.scrollTop > 300
+          );
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        btn.addEventListener("click", function () {
+          window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "auto"
+              : "smooth",
+          });
+        });
+        onScroll();
+      })();
+
+      /* =========================================================
+         NAVBAR
+         ========================================================= */
+      $(window).on("scroll", function () {
+        $("#site-header").toggleClass("nav-fixed", $(window).scrollTop() >= 80);
+      });
+
+      $(".navbar-toggler").on("click", function () {
+        $("header").toggleClass("active");
+        $("body").toggleClass("noscroll");
+      });
+      $(window).on("resize", function () {
+        if ($(window).width() > 991) $("header").removeClass("active");
+      });
+    </script>
+  </body>
 </html>

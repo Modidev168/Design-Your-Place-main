@@ -1,42 +1,142 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment</title>
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-</head>
-<body>
-    <h2>Complete Your Payment</h2>
-    <button id="pay-btn">Pay ₹{{ finalamount }}</button>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo Payment | Interior Home Decor</title>
 
-    <script>
-        var options = {
-            "key": "{{ key }}",
-            "amount": "{{ amount }}",
-            "currency": "INR",
-            "name": "Booking Payment",
-            "description": "Pay 50% booking amount",
-            "order_id": "{{ order_id }}",
-            "handler": function (response){
-                fetch("/payment-success/", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                    body: new URLSearchParams({
-                        "razorpay_payment_id": response.razorpay_payment_id,
-                        "razorpay_order_id": response.razorpay_order_id,
-                        "razorpay_signature": response.razorpay_signature
-                    })
-                }).then(response => window.location.href = "/featchbooking");
-            },
-            "theme": { "color": "#3399cc" }
-        };
-        
-        var rzp1 = new Razorpay(options);
-        document.getElementById("pay-btn").onclick = function(e){
-            rzp1.open();
-            e.preventDefault();
+    <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}">
+
+    <style>
+        .checkout-card {
+            max-width: 550px;
+            margin: 7rem auto 4rem;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.1);
         }
-    </script>
+
+        .payment-details {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .payment-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .payment-actions button {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .success-btn { background: #198754; }
+        .failure-btn { background: #dc3545; }
+
+        .demo-notice {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<main class="checkout-card">
+
+    <h1>Booking Deposit</h1>
+
+    <p>
+        Booking #{{ payment.booking_id }}
+        &middot;
+        {{ payment.booking.package_type }}
+    </p>
+
+    <div class="payment-details">
+        <span>Package Total</span>
+        <strong>₹{{ payment.booking.totalamount|floatformat:2 }}</strong>
+    </div>
+
+    <div class="payment-details">
+        <span>50% Deposit</span>
+        <strong>₹{{ payment.amount|floatformat:2 }}</strong>
+    </div>
+
+    <div class="demo-notice">
+        <strong>College Project Demo</strong>
+        <p>
+            This is a simulated payment system.
+            No real money will be deducted.
+        </p>
+    </div>
+
+    {% if can_pay %}
+
+    <form method="POST" action="{% url 'payment-success' %}">
+        {% csrf_token %}
+
+        <input
+            type="hidden"
+            name="razorpay_order_id"
+            value="{{ payment.razorpay_order_id }}"
+        >
+
+        <div class="payment-actions">
+
+            <button
+                type="submit"
+                name="action"
+                value="success"
+                class="success-btn"
+            >
+                Simulate Successful Payment
+            </button>
+
+            <button
+                type="submit"
+                name="action"
+                value="failure"
+                class="failure-btn"
+            >
+                Simulate Failed Payment
+            </button>
+
+        </div>
+    </form>
+
+    {% else %}
+
+        <p>
+            This booking is not currently eligible for payment.
+        </p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'managebooking' %}">
+        Back to My Bookings
+    </a>
+
+</main>
+
+{% include 'footer.html' %}
+
 </body>
 </html>

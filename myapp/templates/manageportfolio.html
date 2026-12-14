@@ -1,8 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% block head %}
     <title>Manage Portfolio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
@@ -121,11 +118,13 @@
             }
         }
     </style>
-</head>
-<body>
-{% include 'header.html' %}
+{% endblock %}
+{% block content %}
   <section class="manageportfolio">
         <h1>Manage Portfolio</h1>
+        {% for message in messages %}
+        <p role="status">{{ message }}</p>
+        {% endfor %}
 
     <table class="portfolio-table">
         <thead>
@@ -150,18 +149,21 @@
                 <td>{{ i.designstyle }}</td>
                 <td>{{ i.designerskill }}</td>
                 <td>{{ i.experience }}</td>
-                <td><img src="/media/{{ i.sampleimage }}" alt="Portfolio" width="80"></td>
+                <td>{% if i.sampleimage %}<img src="{{ i.sampleimage.url }}" alt="Portfolio image" width="80">{% else %}No image{% endif %}</td>
                 <td>
                     <div class="btn-group">
-                        <a href="/editportfolio/{{i.id}}" class="btn btn-edit">Edit</a>
-                        <a href="/deleteportfolio/{{ i.id }}" class="btn btn-delete">Remove</a>
+                        <a href="{% url 'editportfolio' i.id %}" class="btn btn-edit">Edit</a>
+                        <form method="post" action="{% url 'deleteportfolio' i.id %}" class="d-inline" onsubmit="return confirm('Remove this item?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-delete">Remove</button>
+                        </form>
                     </div>
                 </td>
             </tr>
+            {% empty %}
+            <tr><td colspan="8">No portfolio entries to manage.</td></tr>
             {% endfor %}
         </tbody>
     </table>
   </section>
-    {% include 'footer.html' %}
-</body>
-</html>
+{% endblock %}

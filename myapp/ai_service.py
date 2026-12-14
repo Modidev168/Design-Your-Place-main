@@ -1,3 +1,4 @@
+from PIL import Image
 import requests
 from django.conf import settings
 
@@ -98,13 +99,16 @@ def generate_room_design(design):
 
     if design.original_image:
 
-        with open(design.original_image.path, "rb") as image_file:
+        with design.original_image.open("rb") as image_file:
+            image = Image.open(image_file)
+            content_type = Image.MIME.get(image.format, "application/octet-stream")
+            image_file.seek(0)
 
             files = {
                 "input_image_0": (
                     design.original_image.name,
                     image_file,
-                    "image/jpeg"
+                    content_type
                 ),
             }
 
@@ -207,25 +211,12 @@ def generate_room_design(design):
     # COMMON RESPONSE HANDLING
     # -----------------------------------------
 
-    print("Cloudflare status:", response.status_code)
-
     if response.status_code != 200:
-        print("Cloudflare error:")
-        print(response.text)
-
-        raise Exception(
-            f"Cloudflare API error: {response.text}"
-        )
+        raise RuntimeError(f"Image provider returned HTTP {response.status_code}")
 
     result = response.json()
-
-    print("Cloudflare response received")
-
-    if not result.get("success"):
-        raise Exception(
-            f"Cloudflare generation failed: {result}"
-        )
-
-    image_base64 = result["result"]["image"]
+    image_base64 = (result.get("result") or {}).get("image")
+    if not result.get("success") or not isinstance(image_base64, str) or not image_base64:
+        raise RuntimeError("Image provider returned no image")
 
     return image_base64

@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% load static %}
+{% block head %}
     <title>Residential Interior Solution</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
 
     <style>
@@ -224,21 +222,9 @@
             }
         }
 
-     .nav-buttons {
-            margin-top: 0px;
-            margin-bottom: 200px;
-        }
-
-    .nav-buttons,btn1{
-        padding-top:50px;
-        margin-left:500px;
-    }
-    .nav-buttons,btn2{
-        margin-right:600px;
-    }
         /* Full-width Video Section */
         .video-section {
-            width: 1500px;
+            width: min(100%, 1500px);
             position: relative;
             overflow: hidden;
             background: black;
@@ -250,30 +236,9 @@
             height: auto;
             display: block;
         }
-        .video-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-        .video-overlay h2 {
-            font-size: 2.5rem;
-            font-style: normal;
-            font-weight: bold;
-        }
     </style>
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-</head>
-<body>
- {% include 'header.html' %}
+{% endblock %}
+{% block content %}
      <!-- image with text section -->
     <section class="w3l-text-6">
         <div class="text-6-mian bottom-space py-5">
@@ -281,7 +246,7 @@
 
                 <div class="row top-cont-grid align-items-center">
                     <div class="col-lg-5 right-img sec-img-ab">
-                        <img src="static/images/dream house.jpg" alt="" class="img-responsive img-fluid" />
+                        <img src="{% static 'images/dream house.jpg' %}" alt="" class="img-responsive img-fluid" />
                     </div>
                     <div class="col-lg-1">
 
@@ -304,7 +269,7 @@
 
                     </div>
                     <div class="col-lg-5 right-img">
-                        <img src="static/images/house1.jpg" alt="" class="img-responsive img-fluid" />
+                        <img src="{% static 'images/house1.jpg' %}" alt="" class="img-responsive img-fluid" />
                     </div>
                 </div>
 
@@ -313,7 +278,7 @@
 
                 <div class="row top-cont-grid align-items-center">
                     <div class="col-lg-5 right-img sec-img-ab">
-                        <img src="static/images/home1.jpg" alt="" class="img-responsive img-fluid" />
+                        <img src="{% static 'images/home1.jpg' %}" alt="" class="img-responsive img-fluid" />
                     </div>
                     <div class="col-lg-1">
 
@@ -342,47 +307,9 @@
 
 </div>
   <section class="video-section">
-                <video autoplay muted loop>
-                <source src="static/videos/home.mp4" type="video/mp4">
+                <video autoplay muted loop playsinline preload="metadata">
+                <source src="{% static 'videos/home.mp4' %}" type="video/mp4">
                 Your browser does not support the video tag.
                 </video>
-                <div class="video-overlay">
-                <h2></h2>
-                 </div>
      </section>
- <!-- jQuery Library -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-
-<!-- Magnific Popup CSS -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css">
-
-<!-- Magnific Popup JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script>
-<script>
-    $(document).ready(function () {
-        $('.popup-with-zoom-anim').magnificPopup({
-            type: 'iframe',
-            mainClass: 'mfp-fade',
-            removalDelay: 300,
-            preloader: false,
-            fixedContentPos: false
-        });
-    });
-</script>
-
- <script>
-    $(document).ready(function () {
-        $('.popup-with-zoom-anim').magnificPopup({
-            type: 'inline', // Use "inline" for local videos
-            mainClass: 'mfp-fade',
-            removalDelay: 300,
-            preloader: false,
-            fixedContentPos: false
-        });
-    });
-</script>
-
-
- {% include 'footer.html' %}
-</body>
-</html>
+{% endblock %}

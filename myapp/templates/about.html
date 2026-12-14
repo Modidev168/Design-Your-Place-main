@@ -1,9 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+{% block head %}
   <title>About — Furnishings</title>
   <meta name="description" content="Learn about our interior design and furniture studio — our story, values, and team.">
   <meta name="theme-color" content="#0c0e12">
@@ -13,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}">
-  <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
 
   <style>
     /* ============================================================
@@ -744,10 +740,8 @@
       }
     }
   </style>
-</head>
-
-<body>
-  {% include 'header.html' %}
+{% endblock %}
+{% block content %}
 
   <main id="main">
 
@@ -1004,7 +998,8 @@
 
   </main>
 
-  {% include 'footer.html' %}
+{% endblock %}
+{% block scripts %}
 
   <button type="button" id="movetop" title="Go to top" aria-label="Go to top">
     <span class="fa fa-level-up" aria-hidden="true"></span>
@@ -1014,7 +1009,6 @@
   <script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
   <script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
   <script src="{% static 'js/bootstrap.min.js' %}"></script>
-  <script src="{% static 'js/theme-change.js' %}"></script>
 
   <script>
     /* ---------- SCROLL REVEAL ---------- */
@@ -1079,18 +1073,5 @@
       });
     });
 
-    /* ---------- NAVBAR ---------- */
-    $(window).on("scroll", function () {
-      $("#site-header").toggleClass("nav-fixed", $(window).scrollTop() >= 80);
-    });
-
-    $(".navbar-toggler").on("click", function () {
-      $("header").toggleClass("active");
-      $("body").toggleClass("noscroll");
-    });
-    $(window).on("resize", function () {
-      if ($(window).width() > 991) $("header").removeClass("active");
-    });
   </script>
-</body>
-</html>
+{% endblock %}

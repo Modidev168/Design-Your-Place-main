@@ -1,10 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Designer Portfolio Form</title>
-    <link rel="stylesheet" href="style.css">
+{% extends "base.html" %}
+{% block head %}
+    <title>Leave a Review</title>
     <style>
          /* General Styling */
         * {
@@ -32,7 +28,7 @@
         .review-card {
             max-width: 500px;
             background-color: rgba(0, 0, 0, 0.6);
-            padding: 50px;
+            padding: clamp(1rem, 6vw, 3rem);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             border-radius: 10px;
             width: 100%;
@@ -47,32 +43,19 @@
         }
 
         .stars {
-            font-size: 32px;
-            margin: 15px 0;
-        }
-        .star {
-            cursor: pointer;
-            color: lightgray;
-        }
-        .star.active {
-            color: gold;
+            border: 0;
+            color: #fff;
+            margin: 1.25rem 0;
         }
 
-        #rating-value{
-          color: #ccddff;
-          font-weight:bold;
-          padding-bottom:20px;
-          font-size: 20px;
-        }
+        .stars legend { margin-bottom: 0.5rem; }
+        .stars label { display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.25rem; }
+        .stars input { accent-color: #99bbff; }
+        .review-card label[for] { display: block; color: #fff; text-align: left; }
+        .review-card textarea { width: 100%; padding: 0.75rem; border-radius: 5px; }
+        .review-card .errorlist { color: #ffd0d0; text-align: left; padding-left: 1.25rem; }
+        .review-card .feedback { color: #fff; margin-bottom: 1rem; }
 
-        input, textarea {
-            width: 100%;
-            margin-top: 30px;
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 18px;
-        }
         .submit-btn {
             background-color: #99bbff;
             color: white;
@@ -85,66 +68,34 @@
             margin-top: 30px;
         }
     </style>
-</head>
-<body>
+{% endblock %}
+{% block content %}
 
-{% include 'header.html' %}
-
-{% if messages %}
-{% for i in messages %}
-<script>alert("{{ i }}");</script>
-{% endfor %}
-{% endif %}
 
 <section class="rating-sec">
     <div class="review-card">
         <h3>Leave a Review</h3>
-        <form method="post" action="\fetchratingpagedata">
+        {% for message in messages %}
+            <p class="feedback" role="status">{{ message }}</p>
+        {% endfor %}
+        <form method="post" action="{% url 'fetchreviewdata' %}">
             {% csrf_token %}
-            <input type="text" name="name" placeholder="Enter your name" value="{{request.session.log_name}}"  readonly required>
-
-            <!-- Hidden input to store rating value -->
-            <input type="hidden" id="rating" name="rating" required>
-
-            <div class="stars">
-                <span class="star" data-value="1">★</span>
-                <span class="star" data-value="2">★</span>
-                <span class="star" data-value="3">★</span>
-                <span class="star" data-value="4">★</span>
-                <span class="star" data-value="5">★</span>
-            </div>
-
-            <p id="rating-value"><strong>0 out of 5</strong></p>
-
-            <input type="hidden" name="star" id="rating-input">
-
-            <textarea name="review" placeholder="Write your review here..." required></textarea>
+            {{ review_form.errors }}
+            <fieldset class="stars">
+                <legend>Rating out of 5</legend>
+                {% for rating in "12345" %}
+                    <label>
+                        <input type="radio" name="star" value="{{ rating }}" required
+                               {% if review_form.star.value == rating %}checked{% endif %}>
+                        {{ rating }} <span aria-hidden="true">?</span>
+                    </label>
+                {% endfor %}
+            </fieldset>
+            <label for="review-text">Your review</label>
+            <textarea id="review-text" name="review" rows="4" required>{{ review_form.review.value|default_if_none:'' }}</textarea>
             <button type="submit" class="submit-btn">Submit Review</button>
         </form>
     </div>
-
-    <script>
-    const stars = document.querySelectorAll('.star');
-    const ratingInput = document.getElementById('rating-input');  // Hidden input
-    const ratingValue = document.getElementById('rating-value');
-
-    stars.forEach(star => {
-        star.addEventListener('click', () => {
-            const value = star.getAttribute('data-value');
-
-            stars.forEach(s => s.classList.remove('active'));
-            for (let i = 0; i < value; i++) {
-                stars[i].classList.add('active');
-            }
-
-            ratingValue.innerHTML = `<strong>${value} out of 5</strong>`;
-            ratingInput.value = value;  // ✅ Save rating in hidden input
-        });
-    });
-</script>
-
 </section>
 
-{% include 'footer.html' %}
-</body>
-</html>
+{% endblock %}

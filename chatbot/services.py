@@ -53,7 +53,13 @@ Rules:
 
 When asking for a preference, provide a few options.
 """
+class ChatProviderError(Exception):
+    pass
+
+
 def call_cloudflare(prompt,max_tokens=400,temperature=0.3,repetition_penalty=1.1,frequency_penalty=0.2):
+    if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
+        raise ChatProviderError("Cloudflare credentials are missing.")
 
     url = (
         "https://api.cloudflare.com/client/v4/"
@@ -84,27 +90,20 @@ def call_cloudflare(prompt,max_tokens=400,temperature=0.3,repetition_penalty=1.1
             "frequency_penalty": frequency_penalty,
         }
 
-    response = requests.post(
-        url,
-        headers=headers,
-        json=data,
-        timeout=60,
-    )
-
+    try:
+        response = requests.post(url, headers=headers, json=data, timeout=60)
+    except requests.RequestException as exc:
+        raise ChatProviderError(type(exc).__name__) from exc
     if not response.ok:
-        print("CLOUDFLARE STATUS:", response.status_code)
-        print("CLOUDFLARE ERROR:", response.text)
-
-    response.raise_for_status()
-
-    result = response.json()
-
-    if not result.get("success"):
-        raise Exception(
-            f"Cloudflare AI error: {result}"
-        )
-
-    return result["result"]["response"].strip()
+        raise ChatProviderError(f"Cloudflare returned HTTP {response.status_code}.")
+    try:
+        payload = response.json()
+        reply = payload["result"]["response"]
+        if payload.get("success") and isinstance(reply, str) and reply.strip():
+            return reply.strip()
+    except (ValueError, KeyError, TypeError):
+        pass
+    raise ChatProviderError("Cloudflare returned an invalid chat response.")
 
 def get_next_design_question(design_context):
 
@@ -598,7 +597,7 @@ def generate_general_response(message, conversation_history=None):
 
     return clean_ai_response(response)
 
-def search_website_data(message, user=None):
+def search_website_data(message, account=None):
     """
     Search website/project information from the database.
 
@@ -615,7 +614,7 @@ def search_website_data(message, user=None):
     # FIND DESIGNER / CLIENT BY NAME
     # =========================================================
 
-    users = registermodel.objects.all()
+    users = registermodel.objects.filter(Role__iexact="designer")
 
     # Look for a matching fullname in the question.
     matched_users = []
@@ -702,16 +701,11 @@ def search_website_data(message, user=None):
         "booking status",
     ]):
 
-        if matched_users:
-            booking_data = booking.objects.filter(
-                Designerid__in=matched_users
-            )
-        elif user:
-            booking_data = booking.objects.filter(
-                client_id=user
-            )
-        else:
-            booking_data = booking.objects.none()
+        booking_data = booking.objects.none()
+        if account and account.account_role == "client":
+            booking_data = booking.objects.filter(client_id=account)
+        elif account and account.account_role == "designer":
+            booking_data = booking.objects.filter(package_id__Designerid=account)
 
         for item in booking_data[:10]:
             results.append(
@@ -764,16 +758,7 @@ def search_website_data(message, user=None):
         "room designs",
     ]):
 
-        if matched_users:
-            design_data = AIRoomDesign.objects.filter(
-                client__in=matched_users
-            )
-        elif user:
-            design_data = AIRoomDesign.objects.filter(
-                client=user
-            )
-        else:
-            design_data = AIRoomDesign.objects.none()
+        design_data = AIRoomDesign.objects.filter(client=account) if account else AIRoomDesign.objects.none()
 
         for item in design_data[:10]:
             results.append(

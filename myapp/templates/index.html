@@ -1,9 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+{% block head %}
     <title>Furnishings — Interior &amp; Furniture Studio</title>
     <meta
       name="description"
@@ -19,7 +16,6 @@
     />
 
     <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}" />
-    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}" />
 
     <!-- ================= PREMIUM UI LAYER ================= -->
     <style>
@@ -1264,10 +1260,8 @@
         }
       }
     </style>
-  </head>
-
-  <body>
-    {% include 'header.html' %}
+{% endblock %}
+{% block content %}
 
     {% if messages %}
     <div class="toast-stack" role="status" aria-live="polite">
@@ -1692,7 +1686,8 @@
     </main>
 
     {% include 'chatbot/chatbot_widget.html' %}
-    {% include 'footer.html' %}
+{% endblock %}
+{% block scripts %}
 
     <button type="button" id="movetop" title="Go to top" aria-label="Go to top">
       <span class="fa fa-level-up" aria-hidden="true"></span>
@@ -1703,7 +1698,6 @@
     <script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
     <script src="{% static 'js/bootstrap.min.js' %}"></script>
-    <script src="{% static 'js/theme-change.js' %}"></script>
     <script src="{% static 'js/counter.js' %}"></script>
 
     <script>
@@ -1918,5 +1912,4 @@
         });
       });
     </script>
-  </body>
-</html>
+{% endblock %}

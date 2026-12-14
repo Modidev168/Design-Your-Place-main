@@ -1,10 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% block head %}
     <title>Designer Portfolio Form</title>
-    <link rel="stylesheet" href="style.css">
     <style>
       /* General Styling */
 * {
@@ -129,10 +125,9 @@ button:focus {
     }
 }
     </style>
-</head>
-<body>
+{% endblock %}
+{% block content %}
 
-{% include 'header.html' %}
 
 {% if messages %}
 {% for i in messages %}
@@ -148,6 +143,7 @@ button:focus {
 
         <form class="portfolio-form" action="{% url 'updateportfolio' edit_portfolio.id %}" method="POST" enctype="multipart/form-data">
             {% csrf_token %}
+            {{ entry_form.errors }}
         
             <!-- Designer Name -->
             <div class="form-group full-width">
@@ -189,9 +185,11 @@ button:focus {
             <!-- Sample Image -->
             <div class="form-group">
                 <label for="work-upload">Upload a Sample Design:</label>
-                <input type="file" id="work-upload" name="work-upload" accept="image/*,video/*">
+                <input type="file" id="work-upload" name="work-upload" accept="image/*">
                 <br>
+                {% if edit_portfolio.sampleimage %}
                 <img src="{{ edit_portfolio.sampleimage.url }}" alt="Sample Design" width="100">
+                {% endif %}
             </div>
         
             <!-- Submit Button -->
@@ -202,7 +200,8 @@ button:focus {
         
     </div>
 </section>
-{% include 'footer.html' %}
+{% endblock %}
+{% block scripts %}
 
 <script>
 function updateCategories() {
@@ -245,5 +244,4 @@ function updateCategories() {
 }
 </script>
 
-</body>
-</html>
+{% endblock %}

@@ -4,9 +4,9 @@ from decimal import Decimal, ROUND_HALF_UP
 from uuid import uuid4
 
 from django import forms
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.urls import reverse
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
 from requests.exceptions import RequestException
 from django.conf import settings
 from calendar import month
@@ -16,6 +16,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import *
 from django.contrib.auth.hashers import check_password
 from django.core.mail import send_mail
+from smtplib import SMTPException
 from django.contrib.auth.tokens import default_token_generator
 from django.utils.http import urlsafe_base64_encode
 from django.utils.encoding import force_bytes
@@ -23,17 +24,22 @@ from django.utils.http import urlsafe_base64_decode
 from django.contrib.auth.hashers import make_password
 from django.utils import timezone
 from datetime import timedelta
-import random
+import secrets
+import re
+import logging
 import base64
 from django.db.models import Max
 from django.core.files.base import ContentFile
 from .ai_service import generate_room_design
 from django.db.models import Q
-from django.contrib.auth import login
 from django.contrib.auth.models import User
 from functools import wraps
 from django.contrib.auth import login, logout as django_logout
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
+from django.views.static import serve as serve_media_file
+
+
+logger = logging.getLogger(__name__)
 
 
 def login_required_custom(view_func):
@@ -99,191 +105,167 @@ def loginpage(request):
     context = base()
     return render(request, "login.html", context)
 
-def fetchregisterdata(request):
+ACCOUNT_PASSWORD_MIN_LENGTH = 8
+ACCOUNT_PASSWORD_MAX_LENGTH = 128
 
-    fullname = request.POST.get("fullname")
-    email = request.POST.get("email")
-    raw_password = request.POST.get("password")
-    confirm_password = request.POST.get("confirmpassword")
-    phone = request.POST.get("phone")
-    identyCard = request.FILES.get("Identy_Card")
 
-    if raw_password != confirm_password:
-        messages.error(request, "Passwords do not match.")
-        return redirect("registerpage")
-
-    # Public registration = CLIENT only
-    role = "client"
-
-    insertquery = registermodel(
-        fullname=fullname,
-        email=email,
-        password=make_password(raw_password),
-        phone=phone,
-        Identy_Card=identyCard,
-        Role=role
+class RegistrationForm(forms.Form):
+    fullname = forms.CharField(max_length=20)
+    email = forms.EmailField(max_length=150)
+    phone = forms.RegexField(r"^[0-9]{10}$", error_messages={"invalid": "Enter a 10-digit phone number."})
+    password = forms.CharField(
+        min_length=ACCOUNT_PASSWORD_MIN_LENGTH, max_length=ACCOUNT_PASSWORD_MAX_LENGTH, strip=False,
     )
-
-    insertquery.save()
-
-    messages.success(request, "Registration successful. Please login.")
-
-    return redirect("login")
-
-
+    confirmpassword = forms.CharField(max_length=ACCOUNT_PASSWORD_MAX_LENGTH, strip=False)
+    def clean(self):
+        data = super().clean()
+        if "password" in data and "confirmpassword" in data and data["confirmpassword"] != data["password"]:
+            self.add_error("confirmpassword", "Passwords do not match.")
+        return data
 
 
-# register and login is same or not check to email and password
-
-def checklogindata(request):
-
-    useremail = request.POST.get("email")
-    userpassword = request.POST.get("password")
-
-    try:
-        userdata = registermodel.objects.get(email=useremail)
-
-    except registermodel.DoesNotExist:
-
-        messages.error(request, "Invalid email or password")
-        return render(request, "login.html")
-
-
-    # if check_password(userpassword, userdata.password):
-
-    #     request.session["log_id"] = userdata.id
-    #     request.session["log_name"] = userdata.fullname
-    #     request.session["log_email"] = userdata.email
-    #     request.session["log_role"] = userdata.Role
-
-    #     django_user = User.objects.filter(email=userdata.email).first()
-
-    #     if not django_user:
-    #         django_user = User.objects.create_user(
-    #             username=userdata.email,
-    #             email=userdata.email,
-    #             first_name=userdata.fullname,
-    #         )
-
-    #     login(request, django_user)
-    #     print("Login Successful")
-    #     print("REGISTERMODEL ID:", userdata.id)
-    #     print("DJANGO USER ID:", django_user.id)
-    #     print("DJANGO USERNAME:", django_user.username)
-
-    #     return redirect("showportfolio")
-
-    if check_password(userpassword, userdata.password):
-
-        request.session["log_id"] = userdata.id
-        request.session["log_name"] = userdata.fullname
-        request.session["log_email"] = userdata.email
-        request.session["log_role"] = userdata.Role
-
-        print("BEFORE DJANGO LOGIN:")
-        print("log_id:", request.session.get("log_id"))
-        print("log_name:", request.session.get("log_name"))
-        print("log_email:", request.session.get("log_email"))
-        print("log_role:", request.session.get("log_role"))
-
-        django_user = User.objects.filter(email=userdata.email).first()
-
-        if not django_user:
-            django_user = User.objects.create_user(
-                username=userdata.email,
-                email=userdata.email,
-                first_name=userdata.fullname,
-            )
-
-        login(request, django_user)
-
-        print("AFTER DJANGO LOGIN:")
-        print("log_id:", request.session.get("log_id"))
-        print("log_name:", request.session.get("log_name"))
-        print("log_email:", request.session.get("log_email"))
-        print("log_role:", request.session.get("log_role"))
-
-        print("AUTHENTICATED:", request.user.is_authenticated)
-
+@require_POST
+def fetchregisterdata(request):
+    if request.session.get("log_id"):
         return redirect("index")
+    form = RegistrationForm(request.POST)
+    if form.is_valid():
+        data = form.cleaned_data
+        email = data["email"]
+        try:
+            with transaction.atomic():
+                if registermodel.objects.filter(email__iexact=email).exists():
+                    form.add_error("email", "An account already uses this email address.")
+                else:
+                    registermodel.objects.create(
+                        fullname=data["fullname"],
+                        email=email.lower(),
+                        password=make_password(data["password"]),
+                        phone=data["phone"],
+                    )
+        except IntegrityError:
+            if not registermodel.objects.filter(email__iexact=email).exists():
+                raise
+            form.add_error("email", "An account already uses this email address.")
+        if not form.errors:
+            messages.success(request, "Registration successful. Please log in.")
+            return redirect("login")
+    return render(request, "Register.html", {**base(), "registration_form": form})
 
-    else:
 
-        messages.error(request, "Invalid email or password")
-        return render(request, "login.html")
+def account_for_email(email):
+    try:
+        email = forms.EmailField(max_length=150).clean(email)
+    except forms.ValidationError:
+        return None
+    accounts = registermodel.objects.filter(email__iexact=email)
+    exact = accounts.filter(email=email).first()
+    if exact:
+        return exact
+    matches = list(accounts[:2])
+    if len(matches) == 1:
+        return matches[0]
+    return None
 
+
+@require_POST
+def checklogindata(request):
+    userdata = account_for_email(request.POST.get("email", "").strip())
+    password = request.POST.get("password", "")
+    if not userdata or not password or len(password) > 4096 or not check_password(password, userdata.password):
+        messages.error(request, "Invalid email or password.")
+        return render(request, "login.html", base())
+
+    django_user, _ = User.objects.get_or_create(
+        username=userdata.email,
+        defaults={"email": userdata.email, "first_name": userdata.fullname},
+    )
+    if django_user.is_staff or django_user.is_superuser or not django_user.is_active:
+        messages.error(request, "This account cannot sign in here.")
+        return render(request, "login.html", base())
+    login(request, django_user)
+    request.session.update({
+        "log_id": userdata.id,
+        "log_name": userdata.fullname,
+        "log_email": userdata.email,
+        "log_role": userdata.account_role,
+    })
+    return redirect("index")
+
+
+@require_POST
 def logout(request):
     django_logout(request)
-    request.session.flush()
-
     return redirect("index")
 
 
 def indexpage(request):
     context = base()
-    print(context)
     return render(request, "index.html", context)
 
 
 def aboutpage(request):
     context = base()
-    print(context)
     return render(request, "about.html", context)
 
 
 def Residentialpage(request):
     context = base()
-    print(context)
     return render(request, "Residential.html", context)
 
 
 def Commercialpage(request):
     context = base()
-    print(context)
     return render(request, "Commercial.html", context)
 
 
 @role_required("designer", "admin")
 def addportfoliopage(request):
     context = base()
-    print(context)
     return render(request, "addportfolio.html", context)
 
 
 @role_required("designer", "admin")
+@require_POST
 def fetchportfoliodata(request):
-    # fetch portfolio data
-    Designer_Name = request.POST.get("Designer_Name")
-    aboutyourself = request.POST.get("about")
-    designstyle = request.POST.get("Design_style")
-    designerskill = request.POST.get("skills")
-    experience = request.POST.get("experience")
-    sampleimage = request.FILES["work-upload"]
+    form = PortfolioForm(request.POST, request.FILES)
+    if form.is_valid():
+        entry = form.save(commit=False)
+        entry.Designerid_id = request.session["log_id"]
+        entry.save()
+        messages.success(request, "Portfolio added successfully.")
+        return redirect("addportfolio")
+    return render(request, "addportfolio.html", {**base(), "entry_form": form})
 
-    # fetch sellerid from session variable
-    Designerid = request.session["log_id"]
 
-    # print portfolio data
-    print("desinger name=", Designer_Name)
-    print("aboutyourself=", aboutyourself)
-    print("designstyle=", designstyle)
-    print("category=", category)
-    print("designerskill=", designerskill)
-    print("experience=", experience)
-    print("sampleimages", sampleimage)
+def validate_listing_image(image):
+    if image and image.size > 10 * 1024 * 1024:
+        raise forms.ValidationError("Upload an image up to 10 MB.")
 
-    # query to store data into portfolio model
 
-    insertquery = portfolio(Designer_Name=Designer_Name, aboutyourself=aboutyourself,
-                            designstyle=Portfoliocategory(id=designstyle),
-                            designerskill=designerskill, experience=experience, sampleimage=sampleimage,
-                            Designerid=registermodel(id=Designerid))
-    insertquery.save()
-    messages.success(request, "Portfolio added successfully")
+class PortfolioForm(forms.ModelForm):
+    def __init__(self, data, files, **kwargs):
+        data = data.copy()
+        files = files.copy()
+        for source, target in (
+            ("about", "aboutyourself"), ("Design_style", "designstyle"), ("skills", "designerskill")
+        ):
+            data[target] = data.get(source, "")
+        if "work-upload" in files:
+            files["sampleimage"] = files["work-upload"]
+        super().__init__(data, files, **kwargs)
+        self.fields["Designer_Name"].required = True
+        self.fields["designstyle"].required = True
 
-    print("success")
+    def clean_sampleimage(self):
+        image = self.cleaned_data["sampleimage"]
+        if self.files.get("sampleimage"):
+            validate_listing_image(image)
+        return image
 
-    return render(request, "addportfolio.html")
+    class Meta:
+        model = portfolio
+        fields = ("Designer_Name", "aboutyourself", "designstyle", "designerskill", "experience", "sampleimage")
 
 
 @role_required("designer", "admin")
@@ -307,12 +289,14 @@ def edit_portfolio(request, portfolio_id):
         request,
         "editportfolio.html",
         {
+            **base(),
             "edit_portfolio": edit_portfolio,
             "design_styles": design_styles,
         }
     )
 
 @role_required("designer", "admin")
+@require_POST
 def update_portfolio(request, portfolio_id):
 
     if request.session.get("log_role") == "admin":
@@ -330,39 +314,17 @@ def update_portfolio(request, portfolio_id):
             Designerid=request.session["log_id"]
         )
 
-    if request.method == "POST":
-
-        edit_portfolio.Designer_Name = request.POST.get("Designer_Name")
-        edit_portfolio.aboutyourself = request.POST.get("about")
-
-        edit_portfolio.designstyle = get_object_or_404(
-            Portfoliocategory,
-            id=request.POST.get("Design_style")
-        )
-
-        edit_portfolio.category = request.POST.get("Category")
-        edit_portfolio.designerskill = request.POST.get("skills")
-        edit_portfolio.experience = request.POST.get("experience")
-
-        if "work-upload" in request.FILES:
-            edit_portfolio.sampleimage = request.FILES["work-upload"]
-
-        edit_portfolio.save()
-
-        messages.success(
-            request,
-            "Portfolio updated successfully!"
-        )
-
+    form = PortfolioForm(request.POST, request.FILES, instance=edit_portfolio)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Portfolio updated successfully!")
         return redirect("manageportfolio")
 
     return render(
-        request,
-        "editportfolio.html",
-        {
-            "edit_portfolio": edit_portfolio
-        }
+        request, "editportfolio.html",
+        {**base(), "edit_portfolio": edit_portfolio, "design_styles": Portfoliocategory.objects.all(), "entry_form": form},
     )
+
 
 def showportfoliopage(request):
     # fetch portfolio data
@@ -377,7 +339,7 @@ def showportfoliopage(request):
 def singleportfoliopage(request, id):
     # query to fetch single product data
 
-    singledata = portfolio.objects.get(id=id)
+    singledata = get_object_or_404(portfolio, pk=id)
     fetchdata = category.objects.all()
     context = base()
     context.update({
@@ -411,9 +373,10 @@ def manageportfoliopage(request):
 
     context = {"data": fetchdata,}
 
-    return render(request,"manageportfolio.html",context)
+    return render(request, "manageportfolio.html", context)
 
 @role_required("designer", "admin")
+@require_POST
 def deleteportfolio(request, id):
 
     if request.session.get("log_role") == "admin":
@@ -446,45 +409,51 @@ def addpackagepage(request):
     return render(request, "addpackage.html", context)
 
 @role_required("designer", "admin")
-def fetchpackagedata(request):  # insert data into  packagemodel
-    # fetch package data
-    context = base()
-    Designer_Name = request.POST.get("Designer_Name")
-    packagetype = request.POST.get("Package-type")
-    designstyle = request.POST.get("Design_style")
-    packagecategory = request.POST.get("category")
-    BhkType = request.POST.get("bhkType")
-    price = request.POST.get("price")
-    timeduration = request.POST.get("duration")
-    desc = request.POST.get("Package-desc")
-    packageimg = request.FILES["Package-Images"]
-    ExtraServices = request.POST.getlist("services[]")
+@require_POST
+def fetchpackagedata(request):
+    form = PackageForm(request.POST, request.FILES)
+    if form.is_valid():
+        entry = form.save(commit=False)
+        entry.Designerid_id = request.session["log_id"]
+        entry.save()
+        messages.success(request, "Package added successfully.")
+        return redirect("addpackage")
+    return render(request, "addpackage.html", {**base(), "entry_form": form})
 
-    # fetch sellerid from session variable
-    Designerid = request.session["log_id"]
 
-    # print package data
-    print("Designer Name", Designer_Name)
-    print("packagetype=", packagetype)
-    print("pakage design style=", designstyle)
-    print("package category =", packagecategory)
-    print("bhkType=", BhkType)
-    print("price=", price)
-    print("Time Duration=", timeduration)
-    print("description=", desc)
-    print("package image=", packageimg)
-    print("services", ExtraServices)
+class PackageForm(forms.ModelForm):
+    package_price = forms.DecimalField(min_value=Decimal("1"), max_digits=10, decimal_places=2)
+    ExtraServices = forms.MultipleChoiceField(choices=packages.SERVICE_CHOICES, required=False)
 
-    # query to store data into package model
-    insertquery = packages(Designer_Name=Designer_Name, package_type=Packagecategory(id=packagetype),
-                           package_design_style=designstyle, package_category=packagecategory, BhkType=BhkType,
-                           package_price=price, time_duration=timeduration, package_desc=desc, package_img=packageimg,
-                           ExtraServices=ExtraServices, Designerid=registermodel(id=Designerid))
-    insertquery.save()
-    messages.success(request, "Package added successfully")
+    def __init__(self, data, files, **kwargs):
+        data = data.copy()
+        files = files.copy()
+        for source, target in (
+            ("Package-type", "package_type"), ("Design_style", "package_design_style"),
+            ("category", "package_category"), ("bhkType", "BhkType"),
+            ("price", "package_price"), ("duration", "time_duration"), ("Package-desc", "package_desc"),
+        ):
+            data[target] = data.get(source, "")
+        data.setlist("ExtraServices", data.getlist("services[]") or data.getlist("services"))
+        if "Package-Images" in files:
+            files["package_img"] = files["Package-Images"]
+        super().__init__(data, files, **kwargs)
+        self.fields["package_type"].required = True
+        self.fields["package_img"].required = not self.instance.pk or not self.instance.package_img
 
-    print("data is inserted ")
-    return render(request, "addpackage.html", context)
+    def clean_package_img(self):
+        image = self.cleaned_data["package_img"]
+        if self.files.get("package_img"):
+            validate_listing_image(image)
+        return image
+
+    class Meta:
+        model = packages
+        fields = (
+            "Designer_Name", "package_type", "package_design_style", "package_category", "BhkType",
+            "package_price", "time_duration", "package_desc", "package_img", "ExtraServices",
+        )
+
 
 @role_required("designer", "admin")
 def mypackages(request):
@@ -532,15 +501,12 @@ def showpackage(request):
 
 def singlepackagepage(request, id):
     context = base()
-    # quary to fetch single package data
-    singledata = packages.objects.get(
-        id=id)  # package is a model name and id is required in a any one package differt id's are there
+    singledata = get_object_or_404(packages, pk=id)
     fetchdata = category.objects.all()
     context.update({
         "data": singledata,
         "category": fetchdata,
     })
-    print(context)
     return render(request, "singlepackage.html", context)
 
 
@@ -580,93 +546,41 @@ def managepackagepage(request):
     )
 
 @role_required("designer", "admin")
+@require_POST
 def deletepackage(request, id):
-    context = base()
-    print(context)
-    print(id)
+    entries = packages.objects.all()
+    if request.session["log_role"] == "designer":
+        entries = entries.filter(Designerid=request.session["log_id"])
+    with transaction.atomic():
+        entry = get_object_or_404(entries.select_for_update(), pk=id)
+        if booking.objects.filter(package_id=entry).exists():
+            messages.error(request, "This package has bookings and cannot be removed.")
+        else:
+            entry.delete()
+            messages.success(request, "Package deleted successfully.")
+    return redirect("managepackage")
 
-    # delete from package where id=id
-    packages.objects.get(id=id).delete()
-
-    messages.success(request, "Package deleted successfully.")
-    return redirect("/managepackage",context)
 
 @role_required("designer", "admin")
+@require_http_methods(["GET", "POST"])
 def edit_package(request, package_id):
-
-    if request.session.get("log_role") == "admin":
-
-        package = get_object_or_404(
-            packages,
-            id=package_id
-        )
-
-    else:
-
-        package = get_object_or_404(
-            packages,
-            id=package_id,
-            Designerid=request.session["log_id"]
-        )
-
+    entries = packages.objects.all()
+    if request.session["log_role"] == "designer":
+        entries = entries.filter(Designerid=request.session["log_id"])
+    package = get_object_or_404(entries, pk=package_id)
+    form = None
     if request.method == "POST":
-
-        package.Designer_Name = request.POST.get("Designer_Name")
-
-        package.package_type = get_object_or_404(
-            Packagecategory,
-            id=request.POST.get("Package-type")
-        )
-
-        package.package_design_style = request.POST.get(
-            "Design_style"
-        )
-
-        package.package_category = request.POST.get(
-            "category"
-        )
-
-        package.BhkType = request.POST.get(
-            "bhkType"
-        )
-
-        package.package_price = request.POST.get(
-            "price"
-        )
-
-        package.time_duration = request.POST.get(
-            "duration"
-        )
-
-        package.package_desc = request.POST.get(
-            "Package-desc"
-        )
-
-        if "Package-Images" in request.FILES:
-            package.package_img = request.FILES[
-                "Package-Images"
-            ]
-
-        package.ExtraServices = request.POST.getlist(
-            "services"
-        )
-
-        package.save()
-
-        messages.success(
-            request,
-            "Package updated successfully"
-        )
-
-        return redirect("managepackage")
+        form = PackageForm(request.POST, request.FILES, instance=package)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Package updated successfully.")
+            return redirect("managepackage")
 
     return render(
-        request,
-        "editpackage.html",
-        {
-            "editpackage": package
-        }
+        request, "editpackage.html",
+        {**base(), "package_categories": Packagecategory.objects.all(), "editpackage": package, "entry_form": form},
     )
+
 
 SERVICE_PRICES = dict(zip(
     (value for value, label in booking.SERVICE_CHOICES),
@@ -696,6 +610,12 @@ class BookingForm(forms.Form):
     )
     services = forms.MultipleChoiceField(choices=booking.SERVICE_CHOICES, required=False)
     terms = forms.BooleanField(label="I agree to the terms and conditions")
+
+    def clean_date(self):
+        date = self.cleaned_data["date"]
+        if date <= timezone.now():
+            raise forms.ValidationError("Choose a booking date and time in the future.")
+        return date
 
 
 def razorpay_client():
@@ -752,161 +672,77 @@ def remove_package_from_cart(request, pack_id):
     return redirect("package_cart")
 
 
-
 @role_required("client")
 def featchbooking(request):
     if request.method != "POST":
         return redirect("managebooking")
 
-    # Validate package ID
-    package_id_field = forms.IntegerField(
-        min_value=1,
-        max_value=2**63 - 1
-    )
-
+    package_id = forms.IntegerField(min_value=1, max_value=2**63 - 1)
     try:
-        package_id = package_id_field.clean(
-            request.POST.get("package_id")
-        )
+        package_id = package_id.clean(request.POST.get("package_id"))
     except forms.ValidationError:
-        messages.error(request, "Invalid package selected.")
         return redirect("managebooking")
-
-    # Get selected package
     package = get_object_or_404(packages, pk=package_id)
-
-    # Validate booking form
     form = BookingForm(request.POST)
-
     if not form.is_valid():
         return render_booking(request, package, form)
 
     details = form.cleaned_data
-
-    # Get logged-in client
-    client = get_object_or_404(
-        registermodel,
-        pk=request.session["log_id"]
-    )
-
-    # Remove duplicate services
+    client = get_object_or_404(registermodel, pk=request.session["log_id"])
     services = list(dict.fromkeys(details["services"]))
-
-    # Validate selected services
-    valid_services = dict(booking.SERVICE_CHOICES)
-
-    if any(service not in valid_services for service in services):
-        form.add_error(None, "Invalid service selected.")
+    base_price = Decimal(str(package.package_price))
+    if not base_price.is_finite() or base_price <= 0:
+        form.add_error(None, "This package does not have a valid price.")
         return render_booking(request, package, form)
 
-    # Calculate package price
-    try:
-        base_price = Decimal(str(package.package_price))
-
-        if not base_price.is_finite() or base_price <= 0:
-            raise ValueError("Invalid package price.")
-
-        total_paise = rupees_to_paise(
-            base_price + sum(
-                SERVICE_PRICES[service] for service in services
-            )
-        )
-
-        # Calculate 50% booking deposit
-        amount_paise = (total_paise + 1) // 2
-
-    except (ValueError, TypeError, ArithmeticError):
-        form.add_error(None, "Invalid package price.")
-        return render_booking(request, package, form)
-
+    total_paise = rupees_to_paise(base_price + sum(SERVICE_PRICES[service] for service in services))
+    amount_paise = (total_paise + 1) // 2
     if amount_paise < 100:
-        form.add_error(
-            None,
-            "The booking deposit must be at least INR 1."
-        )
+        form.add_error(None, "The booking deposit must be at least INR 1.")
         return render_booking(request, package, form)
 
-    # Check Razorpay Test API credentials
-    if not (
-        settings.RAZORPAY_KEY_ID
-        and settings.RAZORPAY_KEY_SECRET
-    ):
-        form.add_error(
-            None,
-            "Razorpay Test Mode credentials are not configured."
-        )
+    if not (settings.RAZORPAY_KEY_ID and settings.RAZORPAY_KEY_SECRET):
+        form.add_error(None, "Online payments are currently unavailable.")
         return render_booking(request, package, form)
 
-    # Create Razorpay order
     try:
-        order = razorpay_client().order.create(
-            {
-                "amount": amount_paise,
-                "currency": "INR",
-                "receipt": uuid4().hex,
-            },
-            timeout=10
-        )
-
-    except GATEWAY_ERRORS:
-        form.add_error(
-            None,
-            "Unable to start Razorpay checkout. Please try again."
-        )
+        order = razorpay_client().order.create({
+            "amount": amount_paise, "currency": "INR", "receipt": uuid4().hex,
+        }, timeout=10)
+    except GATEWAY_ERRORS as exc:
+        logger.warning("Razorpay order creation failed (%s)", type(exc).__name__)
+        form.add_error(None, "We could not start checkout. Please try again.")
         return render_booking(request, package, form)
 
-    # Save booking and payment in database
-    try:
-        with transaction.atomic():
-
-            reservation = booking.objects.create(
-                client_id=client,
-                Designerid=package.Designerid,
-                Client_Name=client.fullname,
-                package_type=str(package.package_type or ""),
-                design_style=package.package_design_style,
-                totalamount=total_paise / 100,
-                package_category=package.package_category,
-                date_time=details["date"],
-                location=details["location"],
-                BHKType=details["bhkType"],
-                propertySize=details["propertySize"],
-                Time_duration=package.time_duration,
-                status="Pending",
-                requirement=details["requirement"],
-                services=services,
-                package_id=package,
-            )
-
-            Payment.objects.create(
-                booking=reservation,
-                razorpay_order_id=order["id"],
-                amount=amount_paise / 100,
-                status="Pending",
-            )
-
-    except Exception:
-        # Do not expose internal database errors to the customer
-        messages.error(
-            request,
-            "Unable to save your booking. Please try again."
+    with transaction.atomic():
+        reservation = booking.objects.create(
+            client_id=client,
+            Designerid=package.Designerid,
+            Client_Name=client.fullname,
+            package_type=str(package.package_type or ""),
+            design_style=package.package_design_style,
+            totalamount=total_paise / 100,
+            package_category=package.package_category,
+            date_time=details["date"],
+            location=details["location"],
+            BHKType=details["bhkType"],
+            propertySize=details["propertySize"],
+            Time_duration=package.time_duration,
+            status="Pending",
+            requirement=details["requirement"],
+            services=services,
+            package_id=package,
         )
-        return redirect("managebooking")
+        Payment.objects.create(
+            booking=reservation, razorpay_order_id=order["id"], amount=amount_paise / 100,
+        )
 
-    # Remove booked package from cart
-    cart = request.session.get("package_cart", [])
-
-    if package.pk in cart:
+    if package.pk in request.session.get("package_cart", []):
         request.session["package_cart"] = [
-            item for item in cart
-            if item != package.pk
+            package_id for package_id in request.session["package_cart"] if package_id != package.pk
         ]
 
-    # Redirect to Razorpay checkout
-    return redirect(
-        "payment_page",
-        order_id=order["id"]
-    )
+    return redirect("payment_page", order_id=order["id"])
 
 
 @role_required("client", "admin")
@@ -1003,78 +839,97 @@ def cancelbooking(request, id):
 
 def contactpage(request):
     context = base()
-    print(context)
     return render(request, "contact.html", context)
 
 
-def fetchcontactdata(request):  # fetch contact data
-    name = request.POST.get("name")
-    email = request.POST.get("email")
-    subject = request.POST.get("subject")
-    phoneno = request.POST.get("mno")
-    message = request.POST.get("message")
+@require_POST
+def fetchcontactdata(request):
+    form = ContactForm(request.POST)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Your message was sent.")
+        return redirect("contact")
+    return render(request, "contact.html", {**base(), "contact_form": form})
 
-    print("fullname=", name)
-    print("email=", email)
-    print("subject=", subject)
-    print("phone number=", phoneno)
-    print("message=", message)
 
-    insertquery = contact(name=name, email=email, subject=subject, phone_number=phoneno, message=message)
-    insertquery.save()
-    messages.success(request, "contact added successfully")
+class ContactForm(forms.ModelForm):
+    phone_number = forms.CharField(label="Phone number", max_length=32)
 
-    print("data is inserted ")
-    return render(request, "contact.html")
+    def __init__(self, data):
+        data = data.copy()
+        data["phone_number"] = data.get("mno", "")
+        super().__init__(data)
+
+    def clean_phone_number(self):
+        value = self.cleaned_data["phone_number"]
+        digits = re.sub(r"[^0-9]", "", value)
+        if not re.fullmatch(r"\+?[0-9 ()-]+", value) or not 7 <= len(digits) <= 15:
+            raise forms.ValidationError("Enter a phone number with 7 to 15 digits.")
+        return int(digits)
+
+    class Meta:
+        model = contact
+        fields = ("name", "email", "subject", "phone_number", "message")
+
+
+def user_media(request, path):
+    if any(part in {"", ".", ".."} for part in path.split("/")) or "\\" in path:
+        raise Http404
+    account_id = request.session.get("log_id")
+    staff = request.user.is_staff or (account_id and request.session.get("log_role") == "admin")
+    private = path.startswith("ai_rooms/")
+
+    if private and not staff:
+        if not account_id:
+            raise Http404
+        owns_design = AIRoomDesign.objects.filter(client_id=account_id).filter(
+            Q(original_image=path) | Q(generated_image=path) | Q(design_versions__generated_image=path)
+        ).exists()
+        if not owns_design:
+            raise Http404
+    elif path.startswith(("photos/", "identity_cards/")):
+        owners = registermodel.objects.filter(Identy_Card=path)
+        private = path.startswith("identity_cards/") or owners.exists()
+        if private and not staff and not owners.filter(pk=account_id).exists():
+            raise Http404
+
+    response = serve_media_file(request, path, document_root=settings.MEDIA_ROOT)
+    if private:
+        response["Cache-Control"] = "private, no-store"
+    return response
 
 
 def full_image_view(request, package_id):
-    context = base()
-    print(context)
-    package = get_object_or_404(packages, id=package_id)  # Correct way to fetch the package
-    return render(request, 'full_image.html', {'package': package},context)  # Use singular name
+    package = get_object_or_404(packages, id=package_id)
+    return render(request, "full_image.html", {**base(), "image_package": package})
+
 
 @role_required("client")
 def reviewpage(request):
-    context = base()
-    print(context)
-    return render(request, "Review.html",context)
+    return render(request, "Review.html", base())
+
 
 @role_required("client")
+@require_POST
 def fetchreviewdata(request):
+    form = ReviewForm(request.POST)
+    if form.is_valid():
+        submitted_review = form.save(commit=False)
+        submitted_review.client_id = get_object_or_404(registermodel, pk=request.session["log_id"])
+        submitted_review.name = submitted_review.client_id.fullname
+        submitted_review.save()
+        messages.success(request, "Review submitted successfully!")
+        return redirect("review")
+    return render(request, "Review.html", {**base(), "review_form": form})
 
-    context = base()
 
-    if request.method == "POST":
+class ReviewForm(forms.ModelForm):
+    star = forms.IntegerField(min_value=1, max_value=5)
 
-        name = request.POST.get("name")
-        star = request.POST.get("star")
-        review_text = request.POST.get("review")
+    class Meta:
+        model = review
+        fields = ("star", "review")
 
-        client = get_object_or_404(
-            registermodel,
-            id=request.session["log_id"]
-        )
-
-        insertquery = review(
-            client_id=client,
-            name=name,
-            star=int(star),
-            review=review_text
-        )
-
-        insertquery.save()
-
-        messages.success(
-            request,
-            "Review submitted successfully!"
-        )
-
-    return render(
-        request,
-        "Review.html",
-        context
-    )
 
 @role_required("client")
 def managereviewpage(request):
@@ -1088,179 +943,219 @@ def managereviewpage(request):
 
 def thankyoupage(request):
     context = base()
-    print(context)
-    return render(request, "thankyoupage.html")
+    return render(request, "thankyoupage.html", base())
 
 @role_required("client")
 @require_POST
 def payment_success(request):
     order_id = request.POST.get("razorpay_order_id")
-    action = request.POST.get("action")
+    if not order_id:
+        return JsonResponse({"error": "The checkout order is missing."}, status=400)
+    if len(order_id) > Payment._meta.get_field("razorpay_order_id").max_length:
+        return JsonResponse({"error": "The checkout order is invalid."}, status=400)
 
-    if not order_id or action not in ["success", "failure"]:
-        messages.error(request, "Invalid payment request.")
-        return redirect("managebooking")
+    payment = get_object_or_404(
+        Payment, razorpay_order_id=order_id, booking__client_id=request.session["log_id"],
+    )
+    if payment.status == "Completed" and payment.razorpay_payment_id:
+        return JsonResponse({"redirect": reverse("managebooking")})
+
+    if not (settings.RAZORPAY_KEY_ID and settings.RAZORPAY_KEY_SECRET):
+        return JsonResponse({"error": "Online payments are currently unavailable."}, status=503)
+
+    gateway = razorpay_client()
+    payment_id = request.POST.get("razorpay_payment_id")
+    signature = request.POST.get("razorpay_signature")
+    check_status = request.POST.get("action") == "check"
+    try:
+        if check_status:
+            candidates = gateway.order.payments(payment.razorpay_order_id, timeout=10)["items"]
+        else:
+            if (
+                not payment_id
+                or len(payment_id) > Payment._meta.get_field("razorpay_payment_id").max_length
+                or not signature
+                or len(signature) > Payment._meta.get_field("razorpay_signature").max_length
+            ):
+                return JsonResponse({"error": "The payment details are incomplete."}, status=400)
+            gateway.utility.verify_payment_signature({
+                "razorpay_order_id": payment.razorpay_order_id,
+                "razorpay_payment_id": payment_id,
+                "razorpay_signature": signature,
+            })
+            candidates = [gateway.payment.fetch(payment_id, timeout=10)]
+    except razorpay.errors.SignatureVerificationError:
+        return JsonResponse({"error": "The payment signature is invalid."}, status=400)
+    except GATEWAY_ERRORS:
+        return JsonResponse({"error": "Razorpay could not verify the payment. Please check again."}, status=503)
+
+    captured = next((item for item in candidates if (
+        item["status"] == "captured"
+        and (check_status or item["id"] == payment_id)
+        and item["order_id"] == payment.razorpay_order_id
+        and item["currency"] == "INR"
+        and item["amount"] == rupees_to_paise(payment.amount)
+    )), None)
+    if captured is None:
+        return JsonResponse({"error": "No captured deposit was found. Check again if you already paid."}, status=409)
 
     with transaction.atomic():
-        payment = get_object_or_404(
-            Payment.objects.select_for_update().select_related("booking"),
-            razorpay_order_id=order_id,
-            booking__client_id=request.session["log_id"],
-        )
-
-        if payment.status == "Completed":
-            messages.info(request, "This payment is already completed.")
-            return redirect("managebooking")
-
-        if payment.booking.status == "canceled":
-            messages.error(request, "This booking has been canceled.")
-            return redirect("managebooking")
-
-        if action == "success":
+        payment = Payment.objects.select_for_update().get(pk=payment.pk)
+        if payment.status != "Completed" or not payment.razorpay_payment_id:
             payment.status = "Completed"
-            payment.razorpay_payment_id = (
-                f"DEMO-PAY-{uuid4().hex[:12].upper()}"
-            )
-            payment.razorpay_signature = None
-            payment.save(update_fields=[
-                "status",
-                "razorpay_payment_id",
-                "razorpay_signature",
-            ])
+            payment.razorpay_payment_id = captured["id"]
+            payment.razorpay_signature = None if check_status else signature
+            payment.save(update_fields=["status", "razorpay_payment_id", "razorpay_signature"])
+            confirmed = booking.objects.filter(pk=payment.booking_id, status="Pending").update(status="Confirmed")
+            if confirmed:
+                messages.success(request, "Deposit received. Your booking is confirmed.")
+            else:
+                messages.success(request, "Deposit verified. See Payment History for the receipt.")
 
-            payment.booking.status = "Confirmed"
-            payment.booking.save(update_fields=["status"])
-
-            messages.success(
-                request,
-                "Demo payment successful! Your booking is confirmed."
-            )
-
-        else:
-            payment.status = "Failed"
-            payment.save(update_fields=["status"])
-
-            messages.error(
-                request,
-                "Demo payment failed. You can try again."
-            )
-
-    return redirect("managebooking")
+    return JsonResponse({"redirect": reverse("managebooking")})
 
 
 @role_required("client")
 def payment_page(request, order_id):
     payment = get_object_or_404(
         Payment.objects.select_related("booking"),
-        razorpay_order_id=order_id,
-        booking__client_id=request.session["log_id"],
+        razorpay_order_id=order_id, booking__client_id=request.session["log_id"],
     )
-
-    if payment.status == "Completed":
+    if payment.status == "Completed" and payment.razorpay_payment_id:
         return redirect("payment_history")
 
+    configured = bool(settings.RAZORPAY_KEY_ID and settings.RAZORPAY_KEY_SECRET)
     return render(request, "payment_page.html", {
         **base(),
         "payment": payment,
-        "can_pay": (
-            payment.booking.status == "Pending"
-            and payment.status in ["Pending", "Failed"]
-        ),
+        "configured": configured,
+        "can_pay": configured and payment.booking.status == "Pending" and payment.status == "Pending",
+        "checkout": {
+            "key": settings.RAZORPAY_KEY_ID,
+            "order_id": payment.razorpay_order_id,
+            "amount": rupees_to_paise(payment.amount),
+            "currency": "INR",
+            "name": "Interior Home Decor",
+            "description": "50% booking deposit",
+        },
     })
 
+
+def reset_account(request, *, lock=False):
+    account_id = request.session.get("reset_account_id")
+    if not account_id:
+        return None
+    accounts = registermodel.objects.all()
+    if lock:
+        accounts = accounts.select_for_update()
+    account = accounts.filter(pk=account_id).first()
+    if (
+        account and account.reset_otp and account.otp_created_at
+        and account.otp_created_at.isoformat() == request.session.get("reset_issued_at")
+        and timezone.now() < account.otp_created_at + timedelta(minutes=5)
+    ):
+        return account
+    return None
+
+
+def clear_password_reset(request):
+    for key in ("reset_account_id", "reset_issued_at", "otp_verified", "otp_attempts"):
+        request.session.pop(key, None)
+
+
+@require_http_methods(["GET", "POST"])
 def forgot_password(request):
-
     if request.method == "POST":
-
-        email = request.POST.get("email")
-
-        try:
-            user = registermodel.objects.get(email=email)
-
-        except registermodel.DoesNotExist:
-            messages.error(request, "Email not registered")
+        clear_password_reset(request)
+        account = account_for_email(request.POST.get("email", "").strip())
+        if not account:
+            messages.error(request, "Email not registered.")
             return redirect("forgot_password")
 
-        otp = str(random.randint(100000, 999999))
+        otp = str(secrets.randbelow(900000) + 100000)
+        issued_at = timezone.now()
+        try:
+            send_mail(
+                "Password Reset OTP",
+                f"Your OTP is: {otp}\n\nThis OTP is valid for 5 minutes.",
+                settings.DEFAULT_FROM_EMAIL,
+                [account.email],
+            )
+        except (OSError, SMTPException):
+            messages.error(request, "We could not send the code. Please try again.")
+            return redirect("forgot_password")
 
-        user.reset_otp = otp
-        user.otp_created_at = timezone.now()
-        user.save()
-
-        send_mail(
-            "Password Reset OTP",
-            f"Your OTP is: {otp}\n\nThis OTP is valid for 5 minutes.",
-            "modidev747@gmail.com",
-            [email],
-            fail_silently=False,
-        )
-
-        request.session["reset_email"] = email
-
-        messages.success(request, "OTP sent successfully")
-
+        account.reset_otp = otp
+        account.otp_created_at = issued_at
+        account.save(update_fields=["reset_otp", "otp_created_at"])
+        request.session["reset_account_id"] = account.pk
+        request.session["reset_issued_at"] = issued_at.isoformat()
+        messages.success(request, "OTP sent successfully.")
         return redirect("verify_otp")
 
-    return render(request, "forgotpassword.html")
+    return render(request, "forgotpassword.html", base())
 
+
+@require_http_methods(["GET", "POST"])
 def verify_otp(request):
-
-    email = request.session.get("reset_email")
-
-    if not email:
+    account = reset_account(request)
+    if not account:
+        clear_password_reset(request)
         return redirect("forgot_password")
 
-    user = registermodel.objects.get(email=email)
-
     if request.method == "POST":
-
-        otp = request.POST.get("otp")
-
-        if user.reset_otp != otp:
-            messages.error(request, "Invalid OTP")
+        otp = request.POST.get("otp", "")
+        if not re.fullmatch(r"[0-9]{6}", otp) or not secrets.compare_digest(account.reset_otp, otp):
+            attempts = request.session.get("otp_attempts", 0) + 1
+            if attempts >= 5:
+                clear_password_reset(request)
+                messages.error(request, "Too many attempts. Request a new code.")
+                return redirect("forgot_password")
+            request.session["otp_attempts"] = attempts
+            messages.error(request, "Invalid OTP.")
             return redirect("verify_otp")
 
-        if timezone.now() > user.otp_created_at + timedelta(minutes=5):
-            messages.error(request, "OTP expired")
-            return redirect("forgot_password")
-
+        request.session.cycle_key()
         request.session["otp_verified"] = True
-
         return redirect("new_password")
 
-    return render(request, "verifyotp.html")
+    return render(request, "verifyotp.html", base())
 
+
+@require_http_methods(["GET", "POST"])
 def new_password(request):
-
-    if not request.session.get("otp_verified"):
+    if not request.session.get("otp_verified") or not reset_account(request):
+        clear_password_reset(request)
         return redirect("forgot_password")
 
-    email = request.session.get("reset_email")
-
-    user = registermodel.objects.get(email=email)
-
     if request.method == "POST":
-
-        password = request.POST.get("password")
-        confirm = request.POST.get("confirm")
-
+        password = request.POST.get("password", "")
+        confirm = request.POST.get("confirm", "")
+        if not ACCOUNT_PASSWORD_MIN_LENGTH <= len(password) <= ACCOUNT_PASSWORD_MAX_LENGTH:
+            messages.error(request, "Enter a password between 8 and 128 characters.")
+            return redirect("new_password")
         if password != confirm:
-            messages.error(request, "Passwords do not match")
+            messages.error(request, "Passwords do not match.")
             return redirect("new_password")
 
-        user.password = make_password(password)
-        user.reset_otp = None
-        user.otp_created_at = None
-        user.save()
+        with transaction.atomic():
+            account = reset_account(request, lock=True)
+            if not account:
+                clear_password_reset(request)
+                return redirect("forgot_password")
+            account.password = make_password(password)
+            account.reset_otp = None
+            account.otp_created_at = None
+            account.save(update_fields=["password", "reset_otp", "otp_created_at"])
 
-        request.session.flush()
-
-        messages.success(request, "Password changed successfully")
-
+        clear_password_reset(request)
+        messages.success(request, "Password changed successfully.")
         return redirect("login")
 
-    return render(request, "resetpassword.html")
+    return render(request, "resetpassword.html", base())
 
+
+@require_http_methods(["GET", "POST"])
 def reset_password(request, uidb64, token):
 
     try:
@@ -1342,40 +1237,42 @@ def showreview(request):
         "reviews": fetchreview,
     })
 
-    return render(request, "showreview.html",context)
+    return render(request, "ShowReview.html", context)
+
+ROOM_PROMPT_MAX_LENGTH = 2000
+
+
+class RoomDesignForm(forms.ModelForm):
+    prompt = forms.CharField(max_length=ROOM_PROMPT_MAX_LENGTH)
+
+    def __init__(self, data=None, files=None):
+        if files is not None:
+            files = files.copy()
+            if "room_image" in files:
+                files["original_image"] = files["room_image"]
+        super().__init__(data, files)
+
+    def clean_original_image(self):
+        image = self.cleaned_data["original_image"]
+        if image.image.format not in {"JPEG", "PNG"} or image.size > 10 * 1024 * 1024:
+            raise forms.ValidationError("Upload a JPG or PNG image up to 10 MB.")
+        if image.image.width * image.image.height > 25_000_000:
+            raise forms.ValidationError("Choose an image smaller than 25 megapixels.")
+        return image
+
+    class Meta:
+        model = AIRoomDesign
+        fields = ("original_image", "room_type", "design_style", "color_theme", "lighting", "budget", "prompt")
+
 
 @role_required("client", "admin")
+@require_http_methods(["GET", "POST"])
 def ai_room_designer(request):
-
-    if 'log_id' not in request.session:
-        return redirect("login")
-
+    form = RoomDesignForm()
     if request.method == "POST":
-
-        room_image = request.FILES.get("room_image")
-        room_type = request.POST.get("room_type")
-        design_style = request.POST.get("design_style")
-        prompt = request.POST.get("prompt")
-        color_theme = request.POST.get("color_theme")
-        lighting = request.POST.get("lighting")
-        budget = request.POST.get("budget")
-
-        print("========== AI ROOM DESIGN ==========")
-        print("Image:", room_image)
-        print("Room Type:", room_type)
-        print("Design Style:", design_style)
-        print("Prompt:", prompt)
-        print("User ID:", request.session["log_id"])
-        print("====================================")
-
-        if not room_image:
-
-            messages.error(
-                request,
-                "Please upload an image of your room."
-            )
-
-            return redirect("ai_room_designer")
+        form = RoomDesignForm(request.POST, request.FILES)
+        if not form.is_valid():
+            return render(request, "ai_room_designer.html", {**base(), "room_form": form})
 
         design = None
 
@@ -1385,23 +1282,10 @@ def ai_room_designer(request):
                 id=request.session["log_id"]
             )
 
-            # Create database record
-            design = AIRoomDesign.objects.create(
-                client=client,
-                original_image=room_image,
-                room_type=room_type,
-                design_style=design_style,
-                color_theme=color_theme,
-                lighting=lighting,
-                budget=budget,
-                prompt=prompt,
-                status="processing",
-                version=1,
-                parent_design=None,
-            )
-
-            print("Design saved successfully!")
-            print("Design ID:", design.id)
+            design = form.save(commit=False)
+            design.client = client
+            design.status = "processing"
+            design.save()
 
             # Generate image
             generated_image = generate_room_design(design)
@@ -1422,15 +1306,6 @@ def ai_room_designer(request):
 
             design.save()
 
-            print("====================================")
-            print("AI DESIGN COMPLETED")
-            print("Design ID:", design.id)
-            print(
-                "Generated:",
-                design.generated_image.name
-            )
-            print("====================================")
-
             messages.success(
                 request,
                 "Your room design has been generated successfully!"
@@ -1441,13 +1316,8 @@ def ai_room_designer(request):
                 design_id=design.id
             )
 
-        except Exception as e:
-
-            print("====================================")
-            print("AI GENERATION ERROR")
-            print(e)
-            print("====================================")
-
+        except Exception:
+            logger.exception("Room design generation failed")
             if design:
 
                 design.status = "failed"
@@ -1463,10 +1333,8 @@ def ai_room_designer(request):
 
             return redirect("ai_room_designer")
 
-    return render(
-        request,
-        "ai_room_designer.html"
-    )
+    return render(request, "ai_room_designer.html", {**base(), "room_form": form})
+
 
 # def ai_room_result(request, design_id):
 
@@ -1547,6 +1415,7 @@ def ai_room_history(request):
     )
 
 @role_required("client", "admin")
+@require_http_methods(["GET", "POST"])
 def ai_room_edit(request, design_id):
 
     if request.session.get("log_role") == "admin":
@@ -1569,14 +1438,11 @@ def ai_room_edit(request, design_id):
         ).strip()
 
         if not edit_prompt:
-            messages.error(
-                request,
-                "Please enter what you want to change."
-            )
-            return redirect(
-                "ai_room_edit",
-                design_id=design_id
-            )
+            messages.error(request, "Please enter what you want to change.")
+            return redirect("ai_room_edit", design_id=design_id)
+        if len(edit_prompt) > ROOM_PROMPT_MAX_LENGTH:
+            messages.error(request, "Enter up to 2,000 characters.")
+            return redirect("ai_room_edit", design_id=design_id)
 
         # -----------------------------------------
         # FIND ROOT DESIGN
@@ -1887,6 +1753,7 @@ def ai_room_edit(request, design_id):
 #     )
 
 @role_required("client")
+@require_POST
 def save_ai_design(request, design_id):
 
     design = get_object_or_404(
@@ -2055,6 +1922,7 @@ def ai_room_versions(request, design_id):
 #     )
 
 @role_required("client")
+@require_POST
 def delete_ai_design(request, design_id):
 
     if 'log_id' not in request.session:
@@ -2082,13 +1950,15 @@ def delete_ai_design(request, design_id):
     )
 
 @role_required("client", "admin")
+@require_POST
+@transaction.atomic
 def restore_design_version(request, design_id, version_id):
 
     if "log_id" not in request.session:
         return redirect("login")
 
     design = get_object_or_404(
-        AIRoomDesign,
+        AIRoomDesign.objects.select_for_update(),
         id=design_id,
         client_id=request.session["log_id"]
     )
@@ -2113,7 +1983,7 @@ def restore_design_version(request, design_id, version_id):
         design=design,
         version=next_version,
         room_type=design.room_type,
-        room_size=None,
+        room_size=design.room_size,
         design_style=design.design_style,
         color_theme=design.color_theme,
         lighting=design.lighting,
@@ -2137,15 +2007,15 @@ def restore_design_version(request, design_id, version_id):
     # ---------------------------------
 
     design.room_type = version.room_type
+    design.room_size = version.room_size
     design.design_style = version.design_style
     design.color_theme = version.color_theme
     design.lighting = version.lighting
     design.budget = version.budget
 
-    design.prompt = version.design_plan
+    design.prompt = version.design_plan or ""
 
-    if version.generated_image:
-        design.generated_image = version.generated_image
+    design.generated_image = version.generated_image
 
     design.status = "completed"
 

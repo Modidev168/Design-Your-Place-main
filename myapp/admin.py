@@ -1,12 +1,40 @@
+from django import forms
 from django.contrib import admin
+from django.contrib.auth.hashers import make_password
 from .models import *
 
 # Register your models here.
 
-class showregistermodel(admin.ModelAdmin):
-    list_display = ["id","fullname","email","password","phone","Role"]
+class RegisterAccountForm(forms.ModelForm):
+    password = forms.CharField(
+        required=False, strip=False, min_length=8, max_length=128,
+        widget=forms.PasswordInput, help_text="Leave blank to keep the current password.",
+    )
 
-admin.site.register(registermodel,showregistermodel)
+    class Meta:
+        model = registermodel
+        fields = ("fullname", "email", "password", "phone", "Identy_Card", "Role")
+
+    def clean_email(self):
+        email = self.cleaned_data["email"]
+        if registermodel.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError("An account already uses this email address.")
+        return email
+
+    def clean_password(self):
+        password = self.cleaned_data["password"]
+        if password:
+            return make_password(password)
+        if self.instance.pk:
+            return self.instance.password
+        raise forms.ValidationError("Enter an initial password.")
+
+
+@admin.register(registermodel)
+class RegisterAccountAdmin(admin.ModelAdmin):
+    form = RegisterAccountForm
+    list_display = ("id", "fullname", "email", "phone", "Role")
+
 
  # category
 class showcategory(admin.ModelAdmin):

@@ -1,9 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+{% block head %}
     <title>Portfolio — Furnishings</title>
     <meta
       name="description"
@@ -19,7 +16,6 @@
     />
 
     <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}" />
-    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}" />
 
     <!-- ================= PREMIUM UI LAYER ================= -->
     <style>
@@ -587,10 +583,8 @@
         }
       }
     </style>
-  </head>
-
-  <body>
-    {% include 'header.html' %}
+{% endblock %}
+{% block content %}
 
     {% if messages %}
     <div class="toast-stack" role="status" aria-live="polite">
@@ -623,12 +617,16 @@
               aria-label="View project: {{ i.designstyle }}"
             >
               <div class="portfolio-card__media">
+                {% if i.sampleimage %}
                 <img
                   src="{{ i.sampleimage.url }}"
                   alt="{{ i.designstyle }} — designed by {{ i.Designer_Name }}"
                   loading="lazy"
                   decoding="async"
                 />
+                {% else %}
+                  <p>No project image available</p>
+                {% endif %}
               </div>
 
               <div class="portfolio-card__overlay">
@@ -650,7 +648,8 @@
       <!-- =============== //PORTFOLIO ================ -->
     </main>
 
-    {% include 'footer.html' %}
+{% endblock %}
+{% block scripts %}
 
     <button type="button" id="movetop" title="Go to top" aria-label="Go to top">
       <span class="fa fa-level-up" aria-hidden="true"></span>
@@ -659,7 +658,6 @@
     <!-- ================= SCRIPTS ================= -->
     <script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
     <script src="{% static 'js/bootstrap.min.js' %}"></script>
-    <script src="{% static 'js/theme-change.js' %}"></script>
 
     <script>
       /* =========================================================
@@ -735,20 +733,5 @@
         onScroll();
       })();
 
-      /* =========================================================
-         NAVBAR
-         ========================================================= */
-      $(window).on("scroll", function () {
-        $("#site-header").toggleClass("nav-fixed", $(window).scrollTop() >= 80);
-      });
-
-      $(".navbar-toggler").on("click", function () {
-        $("header").toggleClass("active");
-        $("body").toggleClass("noscroll");
-      });
-      $(window).on("resize", function () {
-        if ($(window).width() > 991) $("header").removeClass("active");
-      });
     </script>
-  </body>
-</html>
+{% endblock %}

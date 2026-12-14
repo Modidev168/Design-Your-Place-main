@@ -1,8 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% block head %}
     <title>Thank You!</title>
     <style>
        .thankyou{
@@ -67,9 +64,8 @@
           cursor: pointer;
     }
     </style>
-</head>
-<body>
-{% include 'header.html' %}
+{% endblock %}
+{% block content %}
     <section class="thankyou">
     <div class="thank-you-container">
         <h1>Thank you for your inquiry </h1>
@@ -97,6 +93,4 @@
         createConfetti();
     </script>
         </section>
-{% include 'footer.html' %}
-</body>
-</html>
+{% endblock %}

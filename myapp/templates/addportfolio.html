@@ -1,10 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% block head %}
     <title>Designer Portfolio Form</title>
-    <link rel="stylesheet" href="style.css">
     <style>
       /* General Styling */
 * {
@@ -129,10 +125,9 @@ button:focus {
     }
 }
     </style>
-</head>
-<body>
+{% endblock %}
+{% block content %}
 
-{% include 'header.html' %}
 
 {% if messages %}
 {% for i in messages %}
@@ -146,8 +141,9 @@ button:focus {
             <h1>Designer Portfolio Submission</h1>
         </header>
 
-        <form  class="portfolio-form" action="\fetchportfoliodata" method="POST" enctype="multipart/form-data">
+        <form  class="portfolio-form" action="{% url 'fetchportfoliodata' %}" method="POST" enctype="multipart/form-data">
              {% csrf_token %}
+            {{ entry_form.errors }}
             <!-- About Yourself Input -->
 
             <div class="form-group full-width">
@@ -186,7 +182,7 @@ button:focus {
             <!-- Upload Your Work Example -->
             <div class="form-group">
                 <label for="work-upload">Upload a Designer Image:</label>
-                <input type="file" id="work-upload" name="work-upload" accept="image/*,video/*" required>
+                <input type="file" id="work-upload" name="work-upload" accept="image/*" required>
             </div>
             <!-- Submit Button -->
             <div class="form-group full-width">
@@ -195,7 +191,8 @@ button:focus {
         </form>
     </div>
 </section>
-{% include 'footer.html' %}
+{% endblock %}
+{% block scripts %}
 
 <script>
 function updateCategories() {
@@ -238,5 +235,4 @@ function updateCategories() {
 }
 </script>
 
-</body>
-</html>
+{% endblock %}

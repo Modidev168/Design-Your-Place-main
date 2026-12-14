@@ -1,10 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block head %}
     <meta name="theme-color" content="#0c0e12">
     <title>Edit AI Room Design — Design Your Place</title>
 
@@ -536,10 +532,8 @@
             }
         }
     </style>
-</head>
-
-<body>
-{% include 'header.html' %}
+{% endblock %}
+{% block content %}
 
 <main class="ai-edit-page">
     <span class="ai-grain" aria-hidden="true"></span>
@@ -563,12 +557,14 @@
                         alt="Current AI Design"
                         loading="lazy"
                     >
-                {% else %}
+                {% elif design.original_image %}
                     <img
                         src="{{ design.original_image.url }}"
                         alt="Original Room"
                         loading="lazy"
                     >
+                {% else %}
+                    <p>No room image available</p>
                 {% endif %}
             </div>
         </section>
@@ -602,12 +598,16 @@
         <div class="form-card">
             <form method="POST">
                 {% csrf_token %}
+                {% for message in messages %}
+                    <p role="alert">{{ message }}</p>
+                {% endfor %}
 
                 <label for="edit_prompt">What would you like to change?</label>
 
                 <textarea
                     id="edit_prompt"
                     name="edit_prompt"
+                    maxlength="2000"
                     placeholder="Example: Change the sofa to white, add indoor plants and make the room brighter."
                     required
                 ></textarea>
@@ -631,7 +631,4 @@
     </div>
 </main>
 
-{% include 'footer.html' %}
-</body>
-
-</html>
+{% endblock %}

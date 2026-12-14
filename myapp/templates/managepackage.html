@@ -1,8 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% block head %}
     <title>Manage Package</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
@@ -121,11 +118,13 @@
             }
         }
     </style>
-</head>
-<body>
-{% include 'header.html' %}
+{% endblock %}
+{% block content %}
   <section class="managepackage">
         <h1>Manage Package</h1>
+        {% for message in messages %}
+        <p role="status">{{ message }}</p>
+        {% endfor %}
 
     <table class="portfolio-table">
         <thead>
@@ -166,18 +165,21 @@
                     {% endif %}
                 </td>
 <!--                <td>{{ i.ExtraServices }}</td>-->
-                <td><img src="/media/{{ i.package_img }}" alt="Portfolio" width="80"></td>
+                <td>{% if i.package_img %}<img src="{{ i.package_img.url }}" alt="Package image" width="80">{% else %}No image{% endif %}</td>
                 <td>
                     <div class="btn-group">
-                        <a href="/edit-package/{{i.id}}" class="btn btn-edit">Edit</a>
-                        <a href="/deletepackage/{{ i.id }}" class="btn btn-delete">Remove</a>
+                        <a href="{% url 'edit_package' i.id %}" class="btn btn-edit">Edit</a>
+                        <form method="post" action="{% url 'deletepackage' i.id %}" class="d-inline" onsubmit="return confirm('Remove this item?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-delete">Remove</button>
+                        </form>
                     </div>
                 </td>
             </tr>
+            {% empty %}
+            <tr><td colspan="12">No packages to manage.</td></tr>
             {% endfor %}
         </tbody>
     </table>
   </section>
-    {% include 'footer.html' %}
-</body>
-</html>
+{% endblock %}

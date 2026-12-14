@@ -4,7 +4,7 @@ const currentTheme = localStorage.getItem('theme');
 if (currentTheme) {
     document.documentElement.setAttribute('data-theme', currentTheme);
   
-    if (currentTheme === 'dark') {
+    if (toggleSwitch && currentTheme === 'dark') {
         toggleSwitch.checked = true;
     }
 }
@@ -19,4 +19,6 @@ function switchTheme(e) {
     }    
 }
 
-toggleSwitch.addEventListener('change', switchTheme, false);
+if (toggleSwitch) {
+    toggleSwitch.addEventListener('change', switchTheme);
+}

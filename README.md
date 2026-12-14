@@ -47,8 +47,19 @@ This project allows clients to select design packages and get assigned professio
 3. Install dependencies:
    pip install -r requirements.txt
 
-4. Run the server:
+4. Apply migrations and run the server:
+
+   ```sh
+   python manage.py migrate
    python manage.py runserver
+   ```
+
+Local development uses SQLite by default. To use an existing PostgreSQL database, set
+`DB_NAME` and `DB_PASSWORD` in `.env`. Set `DB_USER`, `DB_HOST`, and `DB_PORT` if
+your connection differs from `postgres@127.0.0.1:5432`.
+
+For deployment, set `DJANGO_DEBUG=false`, a unique `DJANGO_SECRET_KEY`, and a
+comma-separated list of hostnames in `DJANGO_ALLOWED_HOSTS`.
 
 ---
 
@@ -70,3 +81,16 @@ RAZORPAY_KEY_SECRET=your_test_key_secret
 Enable automatic capture in the Razorpay dashboard and restart Django. Sign in as a client, open a package, and choose **Book Now**. Submit the form and pay the 50% deposit through Razorpay Test Mode. **My Bookings** shows the confirmation after capture, and **Payment History** shows the Razorpay reference. Use **Resume Payment** for an unfinished checkout or **Check Payment Status** if you closed the page after paying.
 
 Cancellation changes the booking status. Handle any refund through Razorpay.
+## Password reset email
+
+Set your Gmail address and application password in the local `.env` file before using password reset.
+
+```dotenv
+EMAIL_HOST_USER=you@example.com
+EMAIL_HOST_PASSWORD=your_app_password
+```
+
+
+Route private media requests through Django when deploying. Configure your web server
+to pass `/media/ai_rooms/`, `/media/identity_cards/`, and `/media/photos/` to
+Django so the account access checks apply to current and legacy files.

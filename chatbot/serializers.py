@@ -24,8 +24,6 @@ class ChatConversationSerializer(serializers.ModelSerializer):
             "updated_at",
             "messages",
         ]
+        read_only_fields = ("id", "created_at", "updated_at")
 class SendMessageSerializer(serializers.Serializer):
-     message = serializers.CharField(
-        required=True,
-        allow_blank = False
-    )
+    message = serializers.CharField(max_length=2000)

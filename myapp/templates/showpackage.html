@@ -1,9 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block head %}
   <title>Show Packages</title>
   <meta name="theme-color" content="#101216">
 
@@ -12,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}">
-  <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
 
   <style>
     /* ============================================================
@@ -197,8 +193,8 @@
     /* ---------- Grid ---------- */
     .package-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+      gap: 1.2rem;
     }
 
     /* ---------- Card ---------- */
@@ -216,7 +212,7 @@
       isolation: isolate;
     }
     .package-card:hover {
-      transform: translateY(-10px);
+      transform: translateY(-4px);
       box-shadow: var(--shadow-lg), var(--shadow-accent);
       border-color: rgba(201, 106, 74, 0.45);
     }
@@ -243,7 +239,9 @@
     .package-card__media {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3.2;
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
       overflow: hidden;
       background: var(--surface-2);
     }
@@ -274,41 +272,12 @@
       pointer-events: none;
     }
 
-    /* Category tag on image */
-    .package-card__tag {
-      position: absolute;
-      top: 1.1rem;
-      left: 1.1rem;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.4rem 0.85rem;
-      background: rgba(10, 12, 15, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: var(--r-pill);
-      font-family: "Inter", sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      font-weight: 600;
-      color: var(--cream);
-    }
-    .package-card__tag::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--terracotta-soft);
-      box-shadow: 0 0 0 3px rgba(201, 106, 74, 0.22);
-    }
+    .package-card__placeholder { z-index: 1; margin: 0; font-size: 0.85rem; }
 
     /* ---------- Body ---------- */
     .package-card__body {
       position: relative;
-      padding: 1.7rem 1.7rem 1.9rem;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
@@ -318,23 +287,11 @@
 
     .package-card__category {
       font-family: "Cormorant Garamond", serif;
-      font-size: 1.75rem;
+      font-size: 1.55rem;
       font-weight: 500;
       line-height: 1.15;
       color: var(--cream);
       margin: 0;
-    }
-
-    .package-card__rule {
-      width: 40px;
-      height: 2px;
-      background: var(--terracotta);
-      border-radius: 2px;
-      transition: width 0.5s var(--ease-out);
-      margin: 0.35rem 0 0.6rem;
-    }
-    .package-card:hover .package-card__rule {
-      width: 64px;
     }
 
     .package-card__price {
@@ -342,8 +299,7 @@
       align-items: baseline;
       gap: 0.4rem;
       margin-top: auto;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--line);
+      padding-top: 0.25rem;
     }
     .package-card__currency {
       font-family: "Inter", sans-serif;
@@ -362,47 +318,36 @@
       letter-spacing: -0.01em;
     }
 
-    .package-card__cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      align-self: flex-start;
-      font-family: "Inter", sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      font-weight: 500;
-      color: var(--cream);
-      margin-top: 1rem;
-      opacity: 0.55;
-      transition: opacity 0.4s var(--ease), transform 0.5s var(--ease);
-    }
-    .package-card__cta::after {
-      content: "";
-      width: 22px;
-      height: 1px;
-      background: var(--terracotta-soft);
-      transition: width 0.4s var(--ease);
-    }
-    .package-card:hover .package-card__cta {
-      opacity: 1;
-    }
-    .package-card:hover .package-card__cta::after {
-      width: 34px;
-    }
     .package-card__actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0 1.25rem;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--line);
+    }
+    .package-card__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.5rem;
+      padding: 0.35rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      background: transparent;
+      color: var(--cream);
+      font: 600 0.78rem "Inter", sans-serif;
+      cursor: pointer;
+    }
+    .package-card__cta:hover,
+    .package-card__cta:focus-visible {
+      border-color: var(--terracotta-soft);
+      color: var(--cream);
+      background: var(--surface-2);
     }
     .package-card__book {
-      opacity: 1;
-    }
-    button.package-card__cta {
-      border: 0;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
+      background: var(--terracotta-soft);
+      color: #17110e;
     }
 
     /* ---------- Empty state ---------- */
@@ -456,27 +401,12 @@
     /* ============================================================
        RESPONSIVE
        ============================================================ */
-    @media (max-width: 1024px) {
-      .package-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.75rem;
-      }
-      .package-card__category { font-size: 1.6rem; }
-    }
     @media (max-width: 768px) {
       .w3l-packages { padding: 4.5rem 0 5rem; }
       .packages-head { margin-bottom: 3rem; }
-      .package-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        max-width: 460px;
-        margin-inline: auto;
-      }
-      .package-card__media { aspect-ratio: 4 / 3; }
     }
     @media (max-width: 576px) {
       #movetop { right: 16px; bottom: 16px; }
-      .package-card__body { padding: 1.4rem 1.3rem 1.5rem; }
       .package-card__category { font-size: 1.45rem; }
       .package-card__amount { font-size: 1.6rem; }
     }
@@ -489,9 +419,8 @@
       }
     }
   </style>
-</head>
-<body>
-  {% include 'header.html' %}
+{% endblock %}
+{% block content %}
 
   <!-- ================= PACKAGES ================= -->
   <main id="main">
@@ -516,18 +445,20 @@
               class="package-card__media"
               aria-label="View package: {{ i.package_category }}"
             >
+              {% if i.package_img %}
               <img
-                src="/media/{{ i.package_img }}"
+                src="{{ i.package_img.url }}"
                 alt="{{ i.package_category }} package"
                 loading="lazy"
                 decoding="async"
               >
-              <span class="package-card__tag">{{ i.package_category }}</span>
+              {% else %}
+              <p class="package-card__placeholder">No package image available</p>
+              {% endif %}
             </a>
 
             <div class="package-card__body">
               <h3 class="package-card__category">{{ i.package_category }}</h3>
-              <span class="package-card__rule"></span>
 
               <div class="package-card__price">
                 <span class="package-card__currency">Rs.</span>
@@ -540,7 +471,7 @@
                   <a href="{% url 'booking' i.pk %}" class="package-card__cta package-card__book">Book Now</a>
                   <form method="post" action="{% url 'add_package_to_cart' i.pk %}">
                     {% csrf_token %}
-                    <button type="submit" class="package-card__cta package-card__book">Add to Cart</button>
+                    <button type="submit" class="package-card__cta">Add to Cart</button>
                   </form>
                 {% endif %}
               </div>
@@ -558,7 +489,8 @@
   </main>
   <!-- =============== //PACKAGES ================ -->
 
-  {% include 'footer.html' %}
+{% endblock %}
+{% block scripts %}
 
   <button type="button" id="movetop" title="Go to top" aria-label="Go to top">
     <span class="fa fa-level-up" aria-hidden="true"></span>
@@ -567,7 +499,6 @@
   <!-- ================= SCRIPTS ================= -->
   <script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
   <script src="{% static 'js/bootstrap.min.js' %}"></script>
-  <script src="{% static 'js/theme-change.js' %}"></script>
 
   <script>
     /* ---------- SCROLL REVEAL ---------- */
@@ -617,18 +548,5 @@
       onScroll();
     })();
 
-    /* ---------- NAVBAR ---------- */
-    $(window).on("scroll", function () {
-      $("#site-header").toggleClass("nav-fixed", $(window).scrollTop() >= 80);
-    });
-
-    $(".navbar-toggler").on("click", function () {
-      $("header").toggleClass("active");
-      $("body").toggleClass("noscroll");
-    });
-    $(window).on("resize", function () {
-      if ($(window).width() > 991) $("header").removeClass("active");
-    });
   </script>
-</body>
-</html>
+{% endblock %}

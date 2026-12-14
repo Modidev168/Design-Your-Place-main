@@ -1,10 +1,7 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login — Furnishings</title>
+{% block head %}
+    <title>{% block auth_title %}Login{% endblock %} ? Furnishings</title>
     <meta name="theme-color" content="#0c0e12">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}">
-    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
 
     <style>
         /* ============================================================
@@ -212,7 +208,7 @@
             background: var(--terracotta-soft);
         }
 
-        .login-header h2 {
+        .login-header h1 {
             font-family: "Cormorant Garamond", serif;
             font-size: clamp(1.9rem, 3vw, 2.4rem);
             font-weight: 500;
@@ -221,7 +217,7 @@
             margin: 0 0 0.5rem;
             line-height: 1.1;
         }
-        .login-header h2 em {
+        .login-header h1 em {
             font-style: italic;
             color: var(--gold-soft);
         }
@@ -491,7 +487,7 @@
         }
 
         @media (max-width: 420px) {
-            .login-header h2 { font-size: 1.65rem; }
+            .login-header h1 { font-size: 1.65rem; }
             .login-header p.subtitle { font-size: 0.82rem; }
             .input-group input { font-size: 0.9rem; padding: 0.8rem 0.95rem; }
         }
@@ -505,7 +501,9 @@
             }
         }
     </style>
+    {% block auth_styles %}{% endblock %}
 
+    {% block auth_head_script %}
     <script>
         function togglePassword() {
             var passwordField = document.getElementById("password");
@@ -519,10 +517,9 @@
             }
         }
     </script>
-</head>
-
-<body>
-    {% include 'header.html' %}
+    {% endblock %}
+{% endblock %}
+{% block content %}
 
     {% if messages %}
     <div class="toast-stack" role="status" aria-live="polite">
@@ -536,19 +533,21 @@
     <section class="login-sec">
         <span class="grain" aria-hidden="true"></span>
 
-        <div class="login-wrapper">
+        <div class="login-wrapper{% block auth_card_class %}{% endblock %}">
 
             <!-- Header -->
             <div class="login-header">
+                {% block auth_heading %}
                 <p class="eyebrow">Welcome Back</p>
-                <h2>Sign in to <em>continue</em></h2>
+                <h1>Sign in to <em>continue</em></h1>
                 <p class="subtitle">
                     Access your projects, packages and bookings in one place.
                 </p>
+                {% endblock %}
                 <span class="divider" aria-hidden="true"></span>
             </div>
 
-            <!-- Form -->
+            {% block auth_form %}
             <form
                 class="login-form"
                 action="{% url 'checklogindata' %}"
@@ -578,8 +577,6 @@
                         name="password"
                         placeholder="Enter your password"
                         autocomplete="current-password"
-                        pattern="[A-Za-z\d@$!%*?&]{8,12}"
-                        title="8 to 12 characters. Letters, numbers and symbols @$!%*?& are allowed."
                         required
                     >
                     <span
@@ -599,25 +596,28 @@
                     </div>
                 </div>
             </form>
+            {% endblock %}
 
             <!-- Signup link -->
             <div class="signup-link">
+                {% block auth_footer %}
                 <p>
                     <a href="/">Don't have an account?</a>
-                    <a href="Register">Sign up</a>
+                    <a href="{% url 'registerpage' %}">Sign up</a>
                 </p>
+                {% endblock %}
             </div>
 
         </div>
     </section>
     <!-- =============== //LOGIN ================ -->
 
-    {% include 'footer.html' %}
+{% endblock %}
+{% block scripts %}
 
     <!-- ================= SCRIPTS ================= -->
     <script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
     <script src="{% static 'js/bootstrap.min.js' %}"></script>
-    <script src="{% static 'js/theme-change.js' %}"></script>
 
     <script>
         /* ---------- TOASTS ---------- */
@@ -632,18 +632,5 @@
             });
         })();
 
-        /* ---------- NAVBAR ---------- */
-        $(window).on("scroll", function () {
-            $("#site-header").toggleClass("nav-fixed", $(window).scrollTop() >= 80);
-        });
-
-        $(".navbar-toggler").on("click", function () {
-            $("header").toggleClass("active");
-            $("body").toggleClass("noscroll");
-        });
-        $(window).on("resize", function () {
-            if ($(window).width() > 991) $("header").removeClass("active");
-        });
     </script>
-</body>
-</html>
+{% endblock %}

@@ -1,142 +1,109 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Demo Payment | Interior Home Decor</title>
-
+{% block head %}
+    <title>Booking Deposit | Interior Home Decor</title>
     <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}">
-
     <style>
-        .checkout-card {
-            max-width: 550px;
-            margin: 7rem auto 4rem;
-            padding: 2rem;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,.1);
-        }
-
-        .payment-details {
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 12px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .payment-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 25px;
-        }
-
-        .payment-actions button {
-            padding: 12px;
-            border: none;
-            border-radius: 6px;
-            color: white;
-            cursor: pointer;
-        }
-
-        .success-btn { background: #198754; }
-        .failure-btn { background: #dc3545; }
-
-        .demo-notice {
-            background: #fff3cd;
-            color: #856404;
-            padding: 12px;
-            border-radius: 6px;
-            margin: 20px 0;
-        }
+        .checkout-card { max-width: 36rem; margin: 7rem auto 4rem; padding: clamp(1rem, 5vw, 2rem); }
+        .checkout-card dl { display: grid; grid-template-columns: 1fr auto; gap: .75rem; margin: 1.5rem 0; }
+        .checkout-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0; }
+        .checkout-card [role="status"] { margin: 1rem 0; }
     </style>
-</head>
+{% endblock %}
+{% block content %}
+    <main class="checkout-card">
+        <h1>Booking Deposit</h1>
+        <p>Booking #{{ payment.booking_id }} &middot; {{ payment.booking.package_type }}</p>
+        <dl>
+            <dt>Package total</dt><dd>&#8377;{{ payment.booking.totalamount|floatformat:2 }}</dd>
+            <dt>50% deposit</dt><dd>&#8377;{{ payment.amount|floatformat:2 }}</dd>
+        </dl>
+        {% if configured %}
+            {% if not can_pay %}<p>You can check the status of an earlier payment for this booking.</p>{% endif %}
+            <form id="verification" method="post" action="{% url 'payment-success' %}">
+                {% csrf_token %}
+                <input type="hidden" name="razorpay_order_id" value="{{ payment.razorpay_order_id }}">
+                <div class="checkout-actions">
+                    {% if can_pay %}<button class="btn btn-primary" type="button" id="pay">Pay Deposit</button>{% endif %}
+                    <button class="btn btn-outline-secondary" type="submit" id="check-payment" name="action" value="check">Check Payment Status</button>
+                </div>
+            </form>
+            <p id="payment-status" role="status" aria-live="polite"></p>
+        {% else %}
+            <p role="status">Online payments are currently unavailable. You can return to this booking later.</p>
+        {% endif %}
+        <a href="{% url 'managebooking' %}">Back to My Bookings</a>
+    </main>
+{% endblock %}
+{% block scripts %}
+    {% if configured %}
+        {{ checkout|json_script:"checkout-options" }}
+        {% if can_pay %}<script src="https://checkout.razorpay.com/v1/checkout.js"></script>{% endif %}
+        <script type="module">
+            const form = document.getElementById("verification");
+            const status = document.getElementById("payment-status");
+            const pay = document.getElementById("pay");
+            const check = document.getElementById("check-payment");
+            let receivedPayment = null;
 
-<body>
+            async function verifyPayment(details) {
+                const data = new FormData(form);
+                for (const [name, value] of Object.entries(details)) data.set(name, value);
+                check.disabled = true;
+                if (pay) pay.disabled = true;
+                status.textContent = "Checking payment with Razorpay...";
+                try {
+                    const response = await fetch(form.action, { method: "POST", body: data });
+                    const result = await response.json();
+                    if (response.ok && result.redirect) {
+                        window.location.assign(result.redirect);
+                        return;
+                    }
+                    status.textContent = result.error || "Payment verification is temporarily unavailable.";
+                } catch {
+                    status.textContent = "Payment verification is temporarily unavailable. Please check again.";
+                }
+                check.disabled = false;
+                if (pay && !receivedPayment) pay.disabled = false;
+            }
 
-{% include 'header.html' %}
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                verifyPayment({ action: "check" });
+            });
 
-<main class="checkout-card">
-
-    <h1>Booking Deposit</h1>
-
-    <p>
-        Booking #{{ payment.booking_id }}
-        &middot;
-        {{ payment.booking.package_type }}
-    </p>
-
-    <div class="payment-details">
-        <span>Package Total</span>
-        <strong>₹{{ payment.booking.totalamount|floatformat:2 }}</strong>
-    </div>
-
-    <div class="payment-details">
-        <span>50% Deposit</span>
-        <strong>₹{{ payment.amount|floatformat:2 }}</strong>
-    </div>
-
-    <div class="demo-notice">
-        <strong>College Project Demo</strong>
-        <p>
-            This is a simulated payment system.
-            No real money will be deducted.
-        </p>
-    </div>
-
-    {% if can_pay %}
-
-    <form method="POST" action="{% url 'payment-success' %}">
-        {% csrf_token %}
-
-        <input
-            type="hidden"
-            name="razorpay_order_id"
-            value="{{ payment.razorpay_order_id }}"
-        >
-
-        <div class="payment-actions">
-
-            <button
-                type="submit"
-                name="action"
-                value="success"
-                class="success-btn"
-            >
-                Simulate Successful Payment
-            </button>
-
-            <button
-                type="submit"
-                name="action"
-                value="failure"
-                class="failure-btn"
-            >
-                Simulate Failed Payment
-            </button>
-
-        </div>
-    </form>
-
-    {% else %}
-
-        <p>
-            This booking is not currently eligible for payment.
-        </p>
-
+            if (pay) {
+                pay.addEventListener("click", () => {
+                    if (typeof Razorpay === "undefined") {
+                        status.textContent = "Razorpay could not load. Refresh this page to try again.";
+                        return;
+                    }
+                    pay.disabled = true;
+                    check.disabled = true;
+                    const options = JSON.parse(document.getElementById("checkout-options").textContent);
+                    options.handler = (response) => {
+                        receivedPayment = response;
+                        verifyPayment(response);
+                    };
+                    options.modal = { ondismiss: () => {
+                        if (receivedPayment) return;
+                        pay.disabled = false;
+                        check.disabled = false;
+                        status.textContent = "Checkout closed. You can try again or check your payment status.";
+                    } };
+                    try {
+                        const checkout = new Razorpay(options);
+                        checkout.on("payment.failed", () => {
+                            status.textContent = "The payment attempt failed. You can retry in checkout.";
+                        });
+                        checkout.open();
+                    } catch {
+                        pay.disabled = false;
+                        check.disabled = false;
+                        status.textContent = "Checkout could not open. Please try again.";
+                    }
+                });
+            }
+        </script>
     {% endif %}
-
-    <br>
-
-    <a href="{% url 'managebooking' %}">
-        Back to My Bookings
-    </a>
-
-</main>
-
-{% include 'footer.html' %}
-
-</body>
-</html>
+{% endblock %}

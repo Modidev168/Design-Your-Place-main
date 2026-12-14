@@ -1,10 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block head %}
     <meta name="theme-color" content="#0c0e12">
     <title>Design Versions — Design Your Place</title>
 
@@ -519,10 +515,8 @@
             }
         }
     </style>
-</head>
-
-<body>
-{% include 'header.html' %}
+{% endblock %}
+{% block content %}
 
 <main class="versions-page">
     <span class="ai-grain" aria-hidden="true"></span>
@@ -550,13 +544,15 @@
                         alt="Room Design"
                         loading="lazy"
                     >
-                {% else %}
+                {% elif version.original_image %}
                     <img
                         src="{{ version.original_image.url }}"
                         class="version-image"
                         alt="Room"
                         loading="lazy"
                     >
+                {% else %}
+                    <p>No room image available</p>
                 {% endif %}
 
                 <div class="version-content">
@@ -610,8 +606,4 @@
     </div>
 </main>
 
-{% include 'footer.html' %}
-
-</body>
-
-</html>
+{% endblock %}

@@ -1,9 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block head %}
     <meta name="theme-color" content="#0c0e12">
     <title>AI Room Design Result — Design Your Place</title>
 
@@ -745,10 +742,8 @@
         }
       }
     </style>
-  </head>
-
-  <body>
-    {% include 'header.html' %}
+{% endblock %}
+{% block content %}
 
     <main class="ai-result-page">
       <span class="ai-grain" aria-hidden="true"></span>
@@ -897,13 +892,10 @@
               </a>
               {% endif %}
 
-              <a
-                href="{% url 'restore_design_version' design.id version.id %}"
-                class="btn-sm btn-sm--outline"
-                onclick="return confirm('Restore this design version?');"
-              >
-                Restore
-              </a>
+              <form method="post" action="{% url 'restore_design_version' design.id version.id %}" onsubmit="return confirm('Restore this design version?');">
+                {% csrf_token %}
+                <button type="submit" class="btn-sm btn-sm--outline">Restore</button>
+              </form>
             </div>
           </div>
           {% endfor %}
@@ -932,12 +924,14 @@
             🔄 View Versions
           </a>
 
-          <a
-            href="{% url 'save_ai_design' design.id %}"
-            class="action-btn save-btn"
-          >
-            {% if design.is_saved %} ❤️ Saved {% else %} 🤍 Save Design {% endif %}
-          </a>
+          {% if request.session.log_role == 'client' %}
+          <form method="post" action="{% url 'save_ai_design' design.id %}">
+            {% csrf_token %}
+            <button type="submit" class="action-btn save-btn">
+              {% if design.is_saved %}Remove from Saved{% else %}Save Design{% endif %}
+            </button>
+          </form>
+          {% endif %}
 
           <a href="{% url 'ai_room_designer' %}" class="btn new-design">
             + Design Another Room
@@ -948,6 +942,4 @@
       </div>
     </main>
 
-    {% include 'footer.html' %}
-  </body>
-</html>
+{% endblock %}

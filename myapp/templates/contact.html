@@ -1,9 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block head %}
     <title>Contact Us — Furnishings</title>
     <meta name="theme-color" content="#0c0e12">
 
@@ -12,7 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}">
-    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
 
     <style>
         /* ============================================================
@@ -264,7 +260,7 @@
             height: 100%;
         }
 
-        .contact-info h3 {
+        .contact-info h1 {
             font-family: "Cormorant Garamond", serif;
             font-size: clamp(1.6rem, 2.4vw, 2rem);
             font-weight: 500;
@@ -273,7 +269,7 @@
             letter-spacing: -0.02em;
             line-height: 1.1;
         }
-        .contact-info h3 em {
+        .contact-info h1 em {
             font-style: italic;
             color: var(--gold-soft);
         }
@@ -462,6 +458,8 @@
             color: var(--gold-soft);
         }
 
+        .contact-form .errorlist { margin: 0 0 1rem; padding-left: 1.2rem; color: #ffb7ad; }
+
         .contact-form .rule {
             display: block;
             width: 48px;
@@ -645,7 +643,7 @@
             .contact-info { padding: 2rem 1.5rem 1.6rem; }
             .contact-form { padding: 2rem 1.5rem 1.8rem; }
             .form-grid { grid-template-columns: 1fr; row-gap: 1rem; }
-            .contact-info h3,
+            .contact-info h1,
             .contact-form h3 { font-size: 1.55rem; }
             .info-item__icon { width: 40px; height: 40px; font-size: 0.95rem; }
             .info-item__value { font-size: 0.9rem; }
@@ -668,10 +666,8 @@
             }
         }
     </style>
-</head>
-
-<body>
-    {% include 'header.html' %}
+{% endblock %}
+{% block content %}
 
     {% if messages %}
     <div class="toast-stack" role="status" aria-live="polite">
@@ -692,7 +688,7 @@
                 <aside class="contact-info reveal">
                     <div class="contact-info__inner">
                         <p class="eyebrow">Let's Talk</p>
-                        <h3>We'd love to <em>hear from you</em></h3>
+                        <h1>We'd love to <em>hear from you</em></h1>
                         <span class="rule" aria-hidden="true"></span>
                         <p class="lede">
                             Have a question, a project idea, or just want to
@@ -769,8 +765,9 @@
                         <h3>Tell us about your <em>project</em></h3>
                         <span class="rule" aria-hidden="true"></span>
 
-                        <form action="\fetchcontactdata" method="post">
+                        <form action="{% url 'fetchcontactdata' %}" method="post">
                             {% csrf_token %}
+                            {{ contact_form.errors }}
 
                             <div class="form-grid">
                                 <div class="input-group">
@@ -779,6 +776,7 @@
                                         type="text"
                                         id="name"
                                         name="name"
+                                        value="{{ contact_form.name.value|default_if_none:'' }}"
                                         placeholder="John Doe"
                                         autocomplete="name"
                                         required
@@ -791,6 +789,7 @@
                                         type="email"
                                         id="email"
                                         name="email"
+                                        value="{{ contact_form.email.value|default_if_none:'' }}"
                                         placeholder="you@example.com"
                                         autocomplete="email"
                                         required
@@ -803,6 +802,7 @@
                                         type="tel"
                                         id="phone"
                                         name="mno"
+                                        value="{{ contact_form.phone_number.value|default_if_none:'' }}"
                                         placeholder="+91 12345 67890"
                                         autocomplete="tel"
                                         required
@@ -815,6 +815,7 @@
                                         type="text"
                                         id="subject"
                                         name="subject"
+                                        value="{{ contact_form.subject.value|default_if_none:'' }}"
                                         placeholder="How can we help?"
                                         required
                                     >
@@ -828,7 +829,7 @@
                                         rows="4"
                                         placeholder="Tell us a little about your project, timeline and ideas…"
                                         required
-                                    ></textarea>
+                                    >{{ contact_form.message.value|default_if_none:'' }}</textarea>
                                 </div>
 
                                 <div class="input-group full-width" style="margin-top: 0.3rem;">
@@ -844,12 +845,12 @@
     </section>
     <!-- =============== //CONTACT ================ -->
 
-    {% include 'footer.html' %}
+{% endblock %}
+{% block scripts %}
 
     <!-- ================= SCRIPTS ================= -->
     <script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
     <script src="{% static 'js/bootstrap.min.js' %}"></script>
-    <script src="{% static 'js/theme-change.js' %}"></script>
 
     <script>
         /* ---------- SCROLL REVEAL ---------- */
@@ -888,18 +889,5 @@
             });
         })();
 
-        /* ---------- NAVBAR ---------- */
-        $(window).on("scroll", function () {
-            $("#site-header").toggleClass("nav-fixed", $(window).scrollTop() >= 80);
-        });
-
-        $(".navbar-toggler").on("click", function () {
-            $("header").toggleClass("active");
-            $("body").toggleClass("noscroll");
-        });
-        $(window).on("resize", function () {
-            if ($(window).width() > 991) $("header").removeClass("active");
-        });
     </script>
-</body>
-</html>
+{% endblock %}

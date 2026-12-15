@@ -1,15 +1,15 @@
-from django.shortcuts import render
-from .models import ChatConversation,ChatMessage
+from django.shortcuts import redirect
+from .models import ChatConversation, ChatMessage, DesignContext
 from rest_framework.views import APIView
 from rest_framework.response import Response 
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.throttling import SimpleRateThrottle
 from rest_framework import status
 from myapp.models import AIRoomDesign,registermodel,DesignVersion
 from myapp.ai_service import generate_room_design
-from myapp.views import ai_room_result
-from .models import *
-from .serializers import *
+from .serializers import ChatConversationSerializer, ChatMessageSerializer, SendMessageSerializer
 from .services import (
+    ChatProviderError,
     extract_design_context,
     generate_ai_response,
     detect_chat_intent,
@@ -17,42 +17,72 @@ from .services import (
     search_website_data,
     generate_database_response,)
 import base64
+import logging
 from django.core.files.base import ContentFile
 from django.urls import reverse
 from django.db.models import Max
+from django.db import transaction
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import csrf_protect
+
+logger = logging.getLogger(__name__)
 
 class ChatConversationListCreateView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self,request):
-        conversation = ChatConversation.objects.filter(user = request.user).order_by("-updated_at")
+        conversation = ChatConversation.objects.filter(user=request.user).prefetch_related("messages").order_by("-updated_at")
         serializer = ChatConversationSerializer(conversation,many=True)
         return Response(serializer.data)
     def post(self,request):
-        title = request.data.get("title","New Design Chat")
-        conversation = ChatConversation.objects.create(user=request.user,title = title)
-        serializer = ChatConversationSerializer(conversation)
-        return Response(serializer.data,status=status.HTTP_201_CREATED)
+        serializer = ChatConversationSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save(user=request.user, title=serializer.validated_data.get("title") or "New Design Chat")
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
 
-class SendMessageView(APIView):
+class ChatReplyView(APIView):
+    def handle_exception(self, exc):
+        if isinstance(exc, ChatProviderError):
+            logger.warning("Chat provider unavailable: %s", exc)
+            return Response(
+                {"error": "The AI assistant is temporarily unavailable. Please try again shortly."},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+        return super().handle_exception(exc)
 
+
+class GuestChatThrottle(SimpleRateThrottle):
+    scope = "guest_chat"
+    rate = "10/min"
+
+    def get_cache_key(self, request, view):
+        return self.cache_format % {"scope": self.scope, "ident": request.META.get("REMOTE_ADDR", "unknown")}
+
+
+class GuestChatView(ChatReplyView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    throttle_classes = [GuestChatThrottle]
+
+    @method_decorator(csrf_protect)
+    def post(self, request):
+        serializer = SendMessageSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        reply = generate_general_response(serializer.validated_data["message"])
+        return Response({"reply": reply})
+
+
+class SendMessageView(ChatReplyView):
     permission_classes = [IsAuthenticated]
 
+    @transaction.atomic
     def post(self, request, conversation_id):
 
-        print("DJANGO USER ID:", request.user.id)
-        print("DJANGO USERNAME:", request.user.username)
-        print("CONVERSATION ID:", conversation_id)
-
-        # =====================================================
-        # CHECK LOGIN
-        # =====================================================
-
-        if "log_id" not in request.session:
-            return Response(
-                {"error": "Please login first."},
-                status=status.HTTP_401_UNAUTHORIZED
-            )
+        account = registermodel.objects.filter(
+            pk=request.session.get("log_id"), email=request.user.username,
+        ).first()
+        if not account or account.account_role not in {"client", "admin", "designer"}:
+            return Response({"error": "Please sign in first."}, status=status.HTTP_401_UNAUTHORIZED)
 
         # =====================================================
         # VALIDATE MESSAGE
@@ -119,8 +149,6 @@ class SendMessageView(APIView):
             context_data
         )
 
-        print("MESSAGE:", message)
-        print("CHAT INTENT:", intent)
 
         # =====================================================
         # CONVERSATION HISTORY
@@ -158,7 +186,6 @@ class SendMessageView(APIView):
 
         if intent == "general":
 
-            print("GENERAL QUESTION")
 
             ai_response = generate_general_response(
                 message,
@@ -171,11 +198,10 @@ class SendMessageView(APIView):
 
         elif intent == "database":
 
-            print("DATABASE QUESTION")
 
             database_context, found = search_website_data(
                 message,
-                request.user
+                account
             )
 
             if found:
@@ -199,7 +225,6 @@ class SendMessageView(APIView):
 
         elif intent == "interior":
 
-            print("INTERIOR DESIGN QUESTION")
 
             # -------------------------------------------------
             # Extract only for interior questions
@@ -207,7 +232,6 @@ class SendMessageView(APIView):
 
             design_data = extract_design_context(message)
 
-            print("EXTRACTED DESIGN DATA:", design_data)
 
             # -------------------------------------------------
             # Update DesignContext
@@ -262,10 +286,6 @@ class SendMessageView(APIView):
                 design_context.budget,
             ])
 
-            print(
-                "ALL DESIGN FIELDS COMPLETED:",
-                all_fields_completed
-            )
 
             # -------------------------------------------------
             # Generate room design only when complete
@@ -282,34 +302,14 @@ class SendMessageView(APIView):
                     ]
                 )
 
-                # =============================================
-                # GET CLIENT
-                # =============================================
-
-                try:
-
-                    client = registermodel.objects.get(
-                        id=request.session["log_id"]
-                    )
-
-                except registermodel.DoesNotExist:
-
-                    return Response(
-                        {
-                            "error":
-                            "No registered profile found "
-                            "for this user."
-                        },
-                        status=status.HTTP_400_BAD_REQUEST
-                    )
-
+            if all_fields_completed and account.account_role in {"client", "admin"}:
                 # =============================================
                 # CREATE / GET ROOM DESIGN
                 # =============================================
 
                 room_design, created = (
                     AIRoomDesign.objects.get_or_create(
-                        client=client,
+                        client=account,
                         chat_conversation=conversation,
                         defaults={
                             "room_type":
@@ -444,32 +444,27 @@ class SendMessageView(APIView):
                 # GENERATE IMAGE
                 # =============================================
 
-                generated_image = generate_room_design(
-                    room_design
-                )
-
-                image_bytes = base64.b64decode(
-                    generated_image
-                )
-
-                room_design.generated_image.save(
-                    f"room_design_{room_design.id}.png",
-                    ContentFile(image_bytes),
-                    save=False
-                )
-
-                room_design.status = "completed"
-
-                room_design.save()
+                try:
+                    image_bytes = base64.b64decode(generate_room_design(room_design), validate=True)
+                    room_design.generated_image.save(
+                        f"room_design_{room_design.id}.png", ContentFile(image_bytes), save=False,
+                    )
+                except Exception:
+                    logger.exception("Chat room design generation failed")
+                    room_design.status = "failed"
+                    room_design.save(update_fields=["status"])
+                    room_design = None
+                    ai_response += "\n\nI couldn't generate the image. Please try again."
+                else:
+                    room_design.status = "completed"
+                    room_design.save(update_fields=["generated_image", "status"])
 
         elif intent == "modify_design":
 
-            print("MODIFY EXISTING DESIGN")
 
             # Extract changed design information
             design_data = extract_design_context(message)
 
-            print("MODIFICATION DATA:", design_data)
 
             # Update only values supplied by the user
             for field, value in design_data.items():
@@ -494,8 +489,6 @@ class SendMessageView(APIView):
                 "budget": design_context.budget,
             }
 
-            print("UPDATED DESIGN CONTEXT:")
-            print(context_data)
 
             # Generate updated design plan
             ai_response = generate_ai_response(
@@ -546,6 +539,7 @@ class SendMessageView(APIView):
         # RESPONSE
         # =====================================================
 
+        conversation.save(update_fields=["updated_at"])
         return Response({
 
             "user_message": {
@@ -589,7 +583,7 @@ class SendMessageView(APIView):
         })
 
 def chat_page(request):
-    return render(request, "chatbot/chat.html")
+    return redirect("index")
 
 class ChatConversationMessagesView(APIView):
 

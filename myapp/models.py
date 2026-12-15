@@ -1,5 +1,5 @@
 from django.db import models
-from django.utils.safestring import mark_safe
+from django.utils.html import format_html
 from multiselectfield import MultiSelectField
 
 # Create your models here.
@@ -15,18 +15,22 @@ class registermodel(models.Model):  # register model
     password = models.CharField(max_length=200)
     # confirmpassword = models.CharField(max_length=200)
     phone = models.BigIntegerField()
-    Identy_Card = models.ImageField(upload_to="photos", default="")
+    Identy_Card = models.ImageField(upload_to="identity_cards", default="")
     Role = models.CharField(max_length=10,choices=ROLE_CHOICES,default="client")
+
+    @property
+    def account_role(self):
+        return {"Designer": "designer", "Client": "client"}.get(self.Role, self.Role)
 
     reset_otp = models.CharField(max_length=6, blank=True, null=True)
     otp_created_at = models.DateTimeField(blank=True, null=True)
 
     def identy_card(self):  # store a image , this fun name is same as in admin file
-        return mark_safe('<img src="{}" width="100"/>'.format(self.Identy_Card.url))
+        if not self.Identy_Card:
+            return "No image"
+        return format_html('<img src="{}" alt="" width="100">', self.Identy_Card.url)
 
-    identy_card.allow_tags = True
-
-    def _str_(self):  # return a name
+    def __str__(self):
         return self.fullname
 
 
@@ -63,7 +67,9 @@ class packages(models.Model):
     Designerid = models.ForeignKey(registermodel,on_delete=models.CASCADE,null=True,related_name='designer_packages')
 
     def package_images(self):
-        return mark_safe('<img src="{}" width="100"/>'.format(self.package_img.url))
+        if not self.package_img:
+            return "No image"
+        return format_html('<img src="{}" alt="" width="100">', self.package_img.url)
 
 
     def __str__(self):
@@ -96,10 +102,12 @@ class portfolio(models.Model):
     Designerid = models.ForeignKey(registermodel,on_delete=models.CASCADE,null=True,related_name='designer_portfolios')
 
     def __str__(self):
-        return self.Designer_Name
+        return self.Designer_Name or "Portfolio"
 
     def sample_design(self):
-        return mark_safe('<img src="{}" width="100"/>'.format(self.sampleimage.url))
+        if not self.sampleimage:
+            return "No image"
+        return format_html('<img src="{}" alt="" width="100">', self.sampleimage.url)
 
     sample_design.allow_tags = True
 
@@ -170,6 +178,7 @@ class AIRoomDesign(models.Model):
         ("Study Room", "Study Room"),
         ("Bathroom", "Bathroom"),
         ("Office", "Office"),
+        ("Dining Room", "Dining Room"),
     ]
     DESIGN_STYLES = [
         ("Modern", "Modern"),

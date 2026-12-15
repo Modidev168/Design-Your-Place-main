@@ -1,8 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% block head %}
     <title>Manage Portfolio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
@@ -114,9 +111,8 @@
         }
     </style>
 <style>.table-scroll { width: 100%; max-width: 100%; overflow-x: auto; } .table-scroll table { min-width: 46rem; }</style>
-</head>
-<body>
-{% include 'header.html' %}
+{% endblock %}
+{% block content %}
 <br>
 <br>
 <br>
@@ -203,68 +199,48 @@
             <h1 class="payment-title">Payment History</h1>
         
             <div class="table-scroll" role="region" aria-label="Payment history" tabindex="0">
-            <table class="payment-table">
+<table class="payment-table">
                 <thead>
                     <tr>
                         <th>Payment ID</th>
                         <th>Client Name</th>
                         <th>Total Amount</th>
                         <th>Deposit</th>
-                        <th>Razorpay Payment ID / Order ID</th>
+                        <th>Razorpay Reference</th>
                         <th>Date & Time</th>
                         <th>Status</th>
                     </tr>
                 </thead>
-
                 <tbody>
                     {% for payment in payments %}
                     <tr>
                         <td>{{ payment.pk }}</td>
                         <td>{{ payment.booking.Client_Name }}</td>
                         <td>₹ {{ payment.booking.totalamount|floatformat:2 }}</td>
-                        <td>₹ {{ payment.amount|floatformat:2 }}</td>
-
-                        <td>
-                            {{ payment.razorpay_payment_id|default:payment.razorpay_order_id }}
-                        </td>
-
+                         <td>₹ {{ payment.amount|floatformat:2 }}</td>
+                        <td>{{ payment.razorpay_payment_id|default:payment.razorpay_order_id }}</td>
                         <td>{{ payment.created_at }}</td>
-
                         <td>
                             {% if payment.status == "Completed" and payment.razorpay_payment_id %}
-                                <span class="status-paid">✔ Paid (Test Mode)</span>
-
+                                <span class="status-paid">✔ Paid</span>
                             {% elif payment.booking.status == "canceled" %}
                                 <span class="status-pending">Booking canceled</span>
-
-                            {% elif payment.status == "Failed" %}
-                                <span class="status-pending">✖ Failed</span>
-
                             {% else %}
                                 <span class="status-pending">⏳ Pending</span>
                             {% endif %}
-
-                            {% if request.session.log_role == "client" and payment.razorpay_order_id and payment.status != "Completed" and payment.booking.status == "Pending" %}
-                                <br>
-                                <a href="{% url 'payment_page' payment.razorpay_order_id %}">
-                                    Continue Payment
-                                </a>
+                            {% if request.session.log_role == "client" and payment.razorpay_order_id and not payment.razorpay_payment_id %}
+                                <a href="{% url 'payment_page' payment.razorpay_order_id %}">View checkout</a>
                             {% endif %}
                         </td>
                     </tr>
-
                     {% empty %}
-                    <tr>
-                        <td colspan="7">No payments yet.</td>
-                    </tr>
+                    <tr><td colspan="7">No payments yet.</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
-    </div>
+</div>
         </div>
         
     
   </section>
-    {% include 'footer.html' %}
-</body>
-</html>
+{% endblock %}

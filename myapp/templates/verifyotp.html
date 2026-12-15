@@ -1,9 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block head %}
   <title>Email Verification — Interior Home Decor</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -396,10 +393,9 @@
       }
     }
   </style>
-</head>
-<body>
+{% endblock %}
+{% block content %}
 
-  {% include 'header.html' %}
 
   <!-- Flash messages as elegant toasts (no alert popups) -->
   {% if messages %}
@@ -478,7 +474,8 @@
 
   </main>
 
-  {% include 'footer.html' %}
+{% endblock %}
+{% block scripts %}
 
   <!-- Toast styles + behaviour -->
   <style>
@@ -637,5 +634,4 @@
   })();
   </script>
 
-</body>
-</html>
+{% endblock %}

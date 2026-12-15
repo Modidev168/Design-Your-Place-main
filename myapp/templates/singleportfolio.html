@@ -1,9 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block head %}
   <title>{{ data.Designer_Name|default:"Portfolio" }} — Interior Home Decor</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -434,10 +431,9 @@
       }
     }
   </style>
-</head>
-<body>
+{% endblock %}
+{% block content %}
 
-  {% include 'header.html' %}
 
   <main class="page-wrap">
 
@@ -458,7 +454,7 @@
         <a href="/showpackage" class="portfolio-media__frame" aria-label="View packages">
           {% if data.sampleimage %}
             <img
-              src="/media/{{ data.sampleimage }}"
+              src="{{ data.sampleimage.url }}"
               alt="{{ data.Designer_Name|default:'Portfolio sample' }}"
               loading="eager"
               decoding="async"
@@ -553,7 +549,4 @@
 
   </main>
 
-  {% include 'footer.html' %}
-
-</body>
-</html>
+{% endblock %}

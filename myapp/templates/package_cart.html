@@ -1,9 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% block head %}
     <title>My Cart | Interior Home Decor</title>
     <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}">
     <style>
@@ -15,9 +12,8 @@
         .cart-item-details h2 { font-size: 1.15rem; margin-bottom: .25rem; }
         .cart-actions { display: flex; align-items: center; gap: .75rem; }
     </style>
-</head>
-<body>
-    {% include "header.html" %}
+{% endblock %}
+{% block content %}
     <main class="cart-page">
         <h1>My Cart</h1>
         {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
@@ -46,6 +42,4 @@
         {% endif %}
         <a href="/showpackage">Browse Packages</a>
     </main>
-    {% include "footer.html" %}
-</body>
-</html>
+{% endblock %}

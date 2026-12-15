@@ -1,6 +1,11 @@
 {% load static %}
 <!-- ================= CHATBOT WIDGET ================= -->
-<div id="chatbot-root" class="chatbot">
+<div id="chatbot-root" class="chatbot" data-guest-chat-url="{% url 'guest-chat-message' %}"
+     {% if request.user.is_authenticated and request.session.log_id %}
+     data-conversations-url="{% url 'conversation-list-create' %}"
+     data-account-id="{{ request.session.log_id }}"
+     {% endif %}>
+  {% csrf_token %}
 
   {% if request.session.log_role == "client" %}
     <a href="{% url 'package_cart' %}" class="chatbot-cart-link chatbot-cart-link--floating">My Cart</a>
@@ -38,13 +43,15 @@
           <span class="chatbot-title__name">AI Interior Assistant</span>
           <span class="chatbot-title__status">
             <span class="chatbot-title__dot"></span>
-            Online · replies in seconds
+            {% if request.user.is_authenticated and request.session.log_id %}AI chat{% else %}Guest AI chat{% endif %}
           </span>
         </span>
       </div>
 
       <div class="chatbot-actions">
-        {% if request.session.log_role == "client" %}
+        {% if not request.user.is_authenticated or not request.session.log_id %}
+          <a href="{% url 'login' %}" class="chatbot-cart-link">Sign in</a>
+        {% elif request.session.log_role == "client" %}
           <a href="{% url 'package_cart' %}" class="chatbot-cart-link">My Cart</a>
         {% endif %}
         <button type="button" id="chatbot-new-chat" title="New conversation" aria-label="New conversation">
@@ -69,9 +76,11 @@
           </svg>
         </div>
         <div class="message-content">
-          Hello 👋<br>
-          I'm your AI Interior Assistant.<br><br>
-          I can help you design your room. Let's start!
+          {% if request.user.is_authenticated and request.session.log_id %}
+            Ask me about room design or send a general question.
+          {% else %}
+            Ask about design services or send a general question. Sign in to save your chats.
+          {% endif %}
         </div>
       </div>
     </div>
@@ -91,6 +100,8 @@
         class="chatbot-input"
         placeholder="Type your message..."
         autocomplete="off"
+        maxlength="2000"
+        aria-label="Message"
       >
 
       <button id="chatbot-send" class="chatbot-send" type="button" aria-label="Send message">
@@ -618,5 +629,5 @@
   }
 </style>
 
-<script src="{% static 'chatbot/chat.js' %}"></script>
+<script src="{% static 'chatbot/chat.js' %}?v=guest-ai"></script>
 <!-- =============== //CHATBOT WIDGET ================ -->

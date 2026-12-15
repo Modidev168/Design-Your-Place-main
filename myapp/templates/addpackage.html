@@ -1,10 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% block head %}
     <title>Designer Portfolio Form</title>
-    <link rel="stylesheet" href="style.css">
     <style>
       /* General Styling */
 * {
@@ -195,10 +191,9 @@ input[type="checkbox"]:checked::after {
     }
 }
     </style>
-</head>
-<body>
+{% endblock %}
+{% block content %}
 
-{% include 'header.html' %}
 
 {% if messages %}
 {% for i in messages %}
@@ -212,14 +207,15 @@ input[type="checkbox"]:checked::after {
             <h1>Designer Package Submission</h1>
         </header>
 
-        <form  class="package-form" action="\fetchpackagedata" method="post" enctype="multipart/form-data">
+        <form  class="package-form" action="{% url 'fetchpackagedata' %}" method="post" enctype="multipart/form-data">
              {% csrf_token %}
+            {{ entry_form.errors }}
             <!-- About Yourself Input -->
 
             <!-- About Yourself Input -->
             <div class="form-group">
                 <label for="name">Designer Name</label>
-                <input type="name" id="name" name="Designer_Name" required/>
+                <input type="text" id="name" name="Designer_Name" required/>
             </div>
 
             <!-- Design Style Input -->
@@ -283,7 +279,7 @@ input[type="checkbox"]:checked::after {
              <!-- Price-->
             <div class="form-group">
               <label for="price">Price:</label>
-              <input type="text" id="price" name="price" min="1" placeholder="Enter Package Price" required>
+              <input type="number" step="0.01" id="price" name="price" min="1" placeholder="Enter Package Price" required>
             </div>
 
             <!-- Upload Your Work Example -->
@@ -310,7 +306,7 @@ input[type="checkbox"]:checked::after {
                         POP Design
                     </label>
                     <label class="checkbox-item">
-                        <input type="checkbox" name="services[]" value="Furniture">
+                        <input type="checkbox" name="services[]" value="Wardrobe Furniture">
                           Furniture
                     </label>
                     <label class="checkbox-item">
@@ -331,7 +327,8 @@ input[type="checkbox"]:checked::after {
         </form>
     </div>
 </section>
-{% include 'footer.html' %}
+{% endblock %}
+{% block scripts %}
 <script>
     document.addEventListener("DOMContentLoaded", function() {
     const designTypeSelect = document.getElementById("style");
@@ -373,5 +370,4 @@ input[type="checkbox"]:checked::after {
     updateCategoryOptions();
 });
     </script>
-</body>
-</html>
+{% endblock %}

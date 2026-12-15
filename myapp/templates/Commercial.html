@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% load static %}
+{% block head %}
     <title>Commercial Interior Solution</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&display=swap');
@@ -52,7 +50,7 @@
 
         /* Full-width Video Section */
         .video-section {
-            width: 1500px;
+            width: min(100%, 1500px);
             position: relative;
             overflow: hidden;
             background: black;
@@ -64,30 +62,9 @@
             height: auto;
             display: block;
         }
-        .video-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-        .video-overlay h2 {
-            font-size: 2.5rem;
-            font-style: normal;
-            font-weight: bold;
-        }
-
     </style>
-</head>
-<body>
-    {% include 'header.html' %}
+{% endblock %}
+{% block content %}
 
     <section class="w3l-text-6">
         <div class="text-6-mian bottom-space py-5">
@@ -95,7 +72,7 @@
 
                 <div class="row top-cont-grid align-items-center">
                     <div class="col-lg-5 right-img sec-img-ab">
-                        <img src="static/images/office2.jpg" alt="Modern Office" class="img-responsive img-fluid" />
+                        <img src="{% static 'images/office2.jpg' %}" alt="Modern Office" class="img-responsive img-fluid" />
                     </div>
                     <div class="col-lg-1"></div>
                     <div class="col-lg-6 left-cont mb-lg-0 mb-5">
@@ -114,13 +91,13 @@
                     </div>
                     <div class="col-lg-1"></div>
                     <div class="col-lg-5 right-img">
-                        <img src="static/images/office3.jpg" alt="Retail Store Design" class="img-responsive img-fluid" />
+                        <img src="{% static 'images/office3.jpg' %}" alt="Retail Store Design" class="img-responsive img-fluid" />
                     </div>
                 </div>
 
                 <div class="row top-cont-grid align-items-center">
                     <div class="col-lg-5 right-img sec-img-ab">
-                        <img src="static/images/office4.jpg" alt="Hotel Interior" class="img-responsive img-fluid" />
+                        <img src="{% static 'images/office4.jpg' %}" alt="Hotel Interior" class="img-responsive img-fluid" />
                     </div>
                     <div class="col-lg-1"></div>
                     <div class="col-lg-6 left-cont mb-lg-0 mb-5">
@@ -135,15 +112,10 @@
     </section>
 
      <section class="video-section">
-                <video autoplay muted loop>
-                <source src="static/videos/office.mp4" type="video/mp4">
+                <video autoplay muted loop playsinline preload="metadata">
+                <source src="{% static 'videos/office.mp4' %}" type="video/mp4">
                 Your browser does not support the video tag.
                 </video>
-                <div class="video-overlay">
-                <h2></h2>
-                 </div>
      </section>
 
-    {% include 'footer.html' %}
-</body>
-</html>
+{% endblock %}

@@ -15,14 +15,18 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path , include
+from django.urls import include, path, re_path
 from django.conf.urls.static import static
 from django.conf import settings
-from myapp import views
+from django.templatetags.static import static as static_url
+from django.views.generic import RedirectView
+from myapp.views import user_media
 
 
 
 urlpatterns = [
+    re_path(r"^media/(?P<path>(?:ai_rooms|identity_cards|photos)/.*)$", user_media),
+    path("favicon.ico", RedirectView.as_view(url=static_url("images/logo.jpg"))),
     path("admin/", admin.site.urls),
     path("",include("myapp.urls")),
     path("api/chat/",include("chatbot.urls")),

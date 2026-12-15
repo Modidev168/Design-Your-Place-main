@@ -23,7 +23,12 @@
     return;
   }
 
-  var STORAGE_KEY = "chatbot:history:v1";
+  var conversationsUrl = root.dataset.conversationsUrl;
+  var guestChatUrl = root.dataset.guestChatUrl;
+  var csrf = root.querySelector('input[name="csrfmiddlewaretoken"]');
+  var conversationKey = "chatbot:conversation:" + root.dataset.accountId;
+  var conversation = null;
+  var STORAGE_KEY = "chatbot:guest-history:v2";
   var MAX_STORED = 40;
 
   var state = {
@@ -50,6 +55,7 @@
     messages.scrollTop = messages.scrollHeight;
   }
   function save() {
+    if (conversationsUrl) return;
     try {
       var arr = [];
       messages.querySelectorAll(".chat-message").forEach(function (row) {
@@ -70,6 +76,7 @@
     } catch (e) {}
   }
   function load() {
+    if (conversationsUrl) return null;
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
@@ -133,7 +140,7 @@
   /* ---------- Local knowledge base ---------- */
   var KB = [
     { keys: ["price","pricing","cost","how much","budget"],
-      reply: "Our projects typically fall into three bands:\n• Essential — from ₹1.5L\n• Signature — ₹4L–₹9L\n• Atelier — bespoke\n\nSee /showpackage for details." },
+      reply: "See /showpackage for current package prices." },
     { keys: ["bedroom","bed"],
       reply: "Bedrooms use layered lighting, custom wardrobes, and neutral bases. See /showportfolio for examples." },
     { keys: ["kitchen","modular","cabinet"],
@@ -141,13 +148,13 @@
     { keys: ["study","office","desk"],
       reply: "Study rooms get built-in shelving and warm task lighting. See /showportfolio (filter: Study)." },
     { keys: ["booking","book","appointment","consult"],
-      reply: "Booking is easy:\n1. Sign in at /Register\n2. Go to /contact and share your space\n3. Our designer replies within a day" },
+      reply: "Sign in, choose a package at /showpackage, and select Book Now to see the deposit and available services." },
     { keys: ["payment","pay","invoice"],
-      reply: "We accept UPI, bank transfer, and cards. Past invoices: /payment-history" },
+      reply: "Visit /payment-history to see your payments after you sign in." },
     { keys: ["portfolio","project","gallery"],
-      reply: "Explore our work at /showportfolio — or filter by room type on /categorywiseportfolio." },
+      reply: "Explore our work at /showportfolio/." },
     { keys: ["package","plan","tier"],
-      reply: "Three tiers: Essential, Signature, Atelier. See /showpackage." },
+      reply: "Browse available packages at /showpackage." },
     { keys: ["ai","room designer","generate"],
       reply: "Try our AI Room Designer at /ai-room-designer — it generates concept images from your room photo." },
     { keys: ["contact","call","phone","human"],
@@ -162,32 +169,119 @@
     var m = message.toLowerCase();
     for (var i = 0; i < KB.length; i++) {
       for (var j = 0; j < KB[i].keys.length; j++) {
-        if (m.indexOf(KB[i].keys[j]) !== -1) return KB[i].reply;
+        if ((" " + m.replace(/[^a-z0-9 ]/g, " ") + " ").includes(" " + KB[i].keys[j] + " ")) return KB[i].reply;
       }
     }
-    return "I'm not sure about that one — but a human designer definitely is.\n\nTry asking about pricing, bedrooms, kitchens, booking, or packages. Or reach out at /contact.";
+    return null;
   }
 
-  /* ---------- Send ---------- */
-  function sendMessage() {
-    var msg = (input.value || "").trim();
+  function setConversation(id) {
+    conversation = id;
+    try {
+      if (id) sessionStorage.setItem(conversationKey, id);
+      else sessionStorage.removeItem(conversationKey);
+    } catch (error) {
+      // The chat still works when browser storage is unavailable.
+    }
+  }
+
+  async function chatRequest(url, payload) {
+    var options = { headers: { Accept: "application/json" } };
+    if (payload) {
+      options.method = "POST";
+      options.headers["Content-Type"] = "application/json";
+      options.headers["X-CSRFToken"] = csrf.value;
+      options.body = JSON.stringify(payload);
+    }
+    var response = await fetch(url, options);
+    if (!response.ok) {
+      var error = new Error("Chat request failed: " + response.status);
+      error.status = response.status;
+      throw error;
+    }
+    return response.json();
+  }
+
+  function setBusy(busy) {
+    state.busy = busy;
+    send.disabled = busy;
+    newBtn.disabled = busy;
+    if (busy) showTyping();
+    else hideTyping();
+  }
+
+  async function sendMessage() {
+    var msg = input.value.trim();
     if (!msg || state.busy) return;
 
-    renderMessage("user", msg);
+    var pendingMessage = renderMessage("user", msg);
     input.value = "";
     input.focus();
+    setBusy(true);
 
-    state.busy = true;
-    send.disabled = true;
-    showTyping();
+    try {
+      if (!conversationsUrl) {
+        var guestReply = await chatRequest(guestChatUrl, { message: msg });
+        renderMessage("bot", guestReply.reply);
+        return;
+      }
+      if (!conversation) {
+        var created = await chatRequest(conversationsUrl, {});
+        setConversation(created.id);
+      }
+      var response = await chatRequest(conversationsUrl + conversation + "/message/", { message: msg });
+      var assistant = response.assistant_message;
+      var row = renderMessage("bot", assistant.content, assistant.created_at);
+      if (typeof response.result_url === "string" && /^\/ai-room-result\/\d+\/$/.test(response.result_url)) {
+        var link = document.createElement("a");
+        link.href = response.result_url;
+        link.textContent = "View room design";
+        row.querySelector(".message-content").append(document.createElement("br"), link);
+      }
+    } catch (error) {
+      if (!conversationsUrl && error.status === 503) {
+        var fallback = localReply(msg);
+        if (fallback) {
+          renderMessage("bot", fallback);
+          return;
+        }
+      }
+      pendingMessage.remove();
+      if (error.status === 404) setConversation(null);
+      var message = "I couldn't get a reply. You can try again in a moment.";
+      if (error.status === 401 || error.status === 403) {
+        message = "Refresh the page and sign in again if prompted, then resend your message.";
+      } else if (error.status === 503) {
+        message = "The AI assistant is temporarily unavailable. Please try again shortly.";
+      } else if (error.status === 429) {
+        message = "Too many messages. Wait a minute and try again.";
+      }
+      renderMessage("bot", message);
+      input.value = msg;
+    } finally {
+      setBusy(false);
+    }
+  }
 
-    setTimeout(function () {
-      hideTyping();
-      var reply = localReply(msg);
-      renderMessage("bot", reply);
-      state.busy = false;
-      send.disabled = false;
-    }, 500 + Math.random() * 400);
+  async function restoreConversation() {
+    var id;
+    try { id = sessionStorage.getItem(conversationKey); }
+    catch (error) { return; }
+    if (!id || !/^\d+$/.test(id)) return;
+    setBusy(true);
+    try {
+      var history = await chatRequest(conversationsUrl + id + "/messages/");
+      setConversation(id);
+      if (!history.length) return;
+      messages.replaceChildren();
+      history.forEach(function (entry) {
+        renderMessage(entry.role === "user" ? "user" : "bot", entry.content, entry.created_at);
+      });
+    } catch (error) {
+      setConversation(null);
+    } finally {
+      setBusy(false);
+    }
   }
 
   /* ---------- Events ---------- */
@@ -203,8 +297,11 @@
 
   newBtn.addEventListener("click", function (e) {
     e.preventDefault();
-    messages.innerHTML = "";
-    var greet = "Hello 👋\nI'm your AI Interior Assistant.\n\nI can help you design your room. Let's start!";
+    setConversation(null);
+    messages.replaceChildren();
+    var greet = conversationsUrl
+      ? "Ask me about room design or send a general question."
+      : "Ask about design services or send a general question. Sign in to save your chats.";
     renderMessage("bot", greet);
   });
 
@@ -230,6 +327,7 @@
 
   /* ---------- Boot ---------- */
   // Restore history if any
+  if (conversationsUrl) restoreConversation();
   var saved = load();
   if (saved && saved.length) {
     messages.innerHTML = "";

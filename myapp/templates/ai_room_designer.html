@@ -1,10 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block head %}
     <meta name="theme-color" content="#0c0e12">
 
     <title>AI Room Designer — Design Your Place</title>
@@ -647,10 +643,8 @@
             }
         }
     </style>
-</head>
-
-<body>
-{% include 'header.html' %}
+{% endblock %}
+{% block content %}
 
 <main class="ai-designer-page">
     <span class="ai-grain" aria-hidden="true"></span>
@@ -676,6 +670,7 @@
     <div class="designer-card">
         <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
+            {{ room_form.errors }}
 
             <div class="designer-grid">
 
@@ -720,12 +715,11 @@
                         </label>
                         <select name="room_type" id="room_type" class="form-select" required>
                             <option value="">Select room type</option>
-                            <option value="Living Room">🛋️ Living Room</option>
-                            <option value="Bedroom">🛏️ Bedroom</option>
-                            <option value="Kitchen">🍳 Kitchen</option>
-                            <option value="Study Room">📚 Study Room</option>
-                            <option value="Office">💼 Office</option>
-                            <option value="Dining Room">🍽️ Dining Room</option>
+                            {% for value, label in room_form.room_type.field.choices %}
+                            {% if value %}
+                            <option value="{{ value }}" {% if room_form.room_type.value == value %}selected{% endif %}>{{ label }}</option>
+                            {% endif %}
+                            {% endfor %}
                         </select>
                     </div>
 
@@ -734,12 +728,11 @@
                         <label class="form-label" for="color_theme">Color Theme</label>
                         <select class="form-select" name="color_theme" id="color_theme" required>
                             <option value="">Select color theme</option>
-                            <option value="Neutral">Neutral</option>
-                            <option value="Warm">Warm</option>
-                            <option value="Cool">Cool</option>
-                            <option value="White">White</option>
-                            <option value="Earthy">Earthy</option>
-                            <option value="Dark">Dark</option>
+                            {% for value, label in room_form.color_theme.field.choices %}
+                            {% if value %}
+                            <option value="{{ value }}" {% if room_form.color_theme.value == value %}selected{% endif %}>{{ label }}</option>
+                            {% endif %}
+                            {% endfor %}
                         </select>
                     </div>
 
@@ -748,10 +741,11 @@
                         <label class="form-label" for="lighting">Lighting</label>
                         <select class="form-select" name="lighting" id="lighting" required>
                             <option value="">Select lighting</option>
-                            <option value="Natural">Natural</option>
-                            <option value="Warm">Warm</option>
-                            <option value="Bright">Bright</option>
-                            <option value="Ambient">Ambient</option>
+                            {% for value, label in room_form.lighting.field.choices %}
+                            {% if value %}
+                            <option value="{{ value }}" {% if room_form.lighting.value == value %}selected{% endif %}>{{ label }}</option>
+                            {% endif %}
+                            {% endfor %}
                         </select>
                     </div>
 
@@ -762,12 +756,11 @@
                         </label>
                         <select name="design_style" id="design_style" class="form-select" required>
                             <option value="">Select design style</option>
-                            <option value="Modern">Modern</option>
-                            <option value="Minimalist">Minimalist</option>
-                            <option value="Luxury">Luxury</option>
-                            <option value="Scandinavian">Scandinavian</option>
-                            <option value="Industrial">Industrial</option>
-                            <option value="Traditional">Traditional</option>
+                            {% for value, label in room_form.design_style.field.choices %}
+                            {% if value %}
+                            <option value="{{ value }}" {% if room_form.design_style.value == value %}selected{% endif %}>{{ label }}</option>
+                            {% endif %}
+                            {% endfor %}
                         </select>
                     </div>
 
@@ -776,9 +769,11 @@
                         <label class="form-label" for="budget">Budget</label>
                         <select class="form-select" name="budget" id="budget" required>
                             <option value="">Select budget</option>
-                            <option value="Low">Low</option>
-                            <option value="Medium">Medium</option>
-                            <option value="Premium">Premium</option>
+                            {% for value, label in room_form.budget.field.choices %}
+                            {% if value %}
+                            <option value="{{ value }}" {% if room_form.budget.value == value %}selected{% endif %}>{{ label }}</option>
+                            {% endif %}
+                            {% endfor %}
                         </select>
                     </div>
 
@@ -792,10 +787,11 @@
                             <textarea
                                 name="prompt"
                                 id="prompt"
+                                maxlength="2000"
                                 class="prompt-input"
                                 placeholder="Example: Create a warm modern living room with wooden furniture, soft lighting, indoor plants and neutral colors…"
                                 required
-                            ></textarea>
+                            >{{ room_form.prompt.value|default_if_none:'' }}</textarea>
                         </div>
 
                         <div class="prompt-examples">
@@ -873,7 +869,4 @@
     }
 </script>
 
-{% include 'footer.html' %}
-</body>
-
-</html>
+{% endblock %}

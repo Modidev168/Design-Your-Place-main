@@ -1,9 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+{% block head %}
   <title>Package Details</title>
   <meta name="theme-color" content="#0c0e12">
 
@@ -12,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="{% static 'css/style-liberty.css' %}">
-  <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
 
   <style>
     /* ============================================================
@@ -325,7 +321,7 @@
       grid-template-columns: 45fr 55fr;
       position: relative;
       z-index: 1;
-      min-height: 520px;
+      min-height: 390px;
     }
 
     /* ---------- Media ---------- */
@@ -434,7 +430,7 @@
     /* ---------- Info panel — tightened for laptop ---------- */
     .package-detail__body {
       position: relative;
-      padding: 2.4rem 2.6rem 2.2rem;
+      padding: 1.5rem 1.75rem;
       display: flex;
       flex-direction: column;
     }
@@ -674,10 +670,10 @@
       }
       .package-detail__media {
         aspect-ratio: 16 / 9;
-        min-height: 320px;
+        min-height: 0;
       }
       .package-detail__body {
-        padding: 2.2rem 2.2rem 2rem;
+        padding: 1.5rem;
       }
     }
 
@@ -701,7 +697,7 @@
       .detail-head { margin-bottom: 2rem; }
       .detail-head p.lede { font-size: 0.9rem; }
       .package-detail__media { aspect-ratio: 4 / 3; min-height: 0; }
-      .package-detail__body { padding: 1.8rem 1.4rem 1.8rem; }
+      .package-detail__body { padding: 1.25rem; }
       .package-detail__topline {
         flex-direction: column;
         gap: 0.9rem;
@@ -728,9 +724,8 @@
       }
     }
   </style>
-</head>
-<body>
-  {% include 'header.html' %}
+{% endblock %}
+{% block content %}
 
   <!-- ================= PACKAGE DETAILS ================= -->
   <main id="main">
@@ -754,16 +749,15 @@
 
             <!-- Media -->
             <div class="package-detail__media">
-              <a href="/full_image/{{ data.id }}" aria-label="View full image">
-                <img
-                  src="/media/{{ data.package_img }}"
-                  alt="{{ data.package_category }} package"
-                  loading="lazy"
-                  decoding="async"
-                >
+              {% if data.package_img %}
+              <a href="{% url 'full_image' data.pk %}" aria-label="View full image">
+                <img src="{{ data.package_img.url }}" alt="{{ data.package_category }} package" loading="lazy" decoding="async">
               </a>
-              <span class="package-detail__ribbon">{{ data.package_category }}</span>
               <span class="package-detail__hint">Tap to enlarge</span>
+              {% else %}
+              <p>No package image available</p>
+              {% endif %}
+              <span class="package-detail__ribbon">{{ data.package_category }}</span>
             </div>
 
             <!-- Info -->
@@ -849,7 +843,8 @@
   </main>
   <!-- =============== //PACKAGE DETAILS ================ -->
 
-  {% include 'footer.html' %}
+{% endblock %}
+{% block scripts %}
 
   <button type="button" id="movetop" title="Go to top" aria-label="Go to top">
     <span class="fa fa-level-up" aria-hidden="true"></span>
@@ -858,7 +853,6 @@
   <!-- ================= SCRIPTS ================= -->
   <script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
   <script src="{% static 'js/bootstrap.min.js' %}"></script>
-  <script src="{% static 'js/theme-change.js' %}"></script>
 
   <script>
     /* ---------- SCROLL REVEAL ---------- */
@@ -927,18 +921,5 @@
       onScroll();
     })();
 
-    /* ---------- NAVBAR ---------- */
-    $(window).on("scroll", function () {
-      $("#site-header").toggleClass("nav-fixed", $(window).scrollTop() >= 80);
-    });
-
-    $(".navbar-toggler").on("click", function () {
-      $("header").toggleClass("active");
-      $("body").toggleClass("noscroll");
-    });
-    $(window).on("resize", function () {
-      if ($(window).width() > 991) $("header").removeClass("active");
-    });
   </script>
-</body>
-</html>
+{% endblock %}

@@ -32,9 +32,9 @@
           <h6 class="footer-col__title">Useful Links</h6>
           <ul class="footer-list">
             <li><a href="/contact"><span class="footer-list__dot" aria-hidden="true"></span>Contact Us</a></li>
-            <li><a href="/about"><span class="footer-list__dot" aria-hidden="true"></span>About Us</a></li>
-            <li><a href="/showportfolio"><span class="footer-list__dot" aria-hidden="true"></span>Portfolio</a></li>
-            <li><a href="/showpackage"><span class="footer-list__dot" aria-hidden="true"></span>Packages</a></li>
+            <li><a href="/about/"><span class="footer-list__dot" aria-hidden="true"></span>About Us</a></li>
+            <li><a href="{% url 'showportfolio' %}"><span class="footer-list__dot" aria-hidden="true"></span>Portfolio</a></li>
+            <li><a href="{% url 'showpackage' %}"><span class="footer-list__dot" aria-hidden="true"></span>Packages</a></li>
           </ul>
         </div>
 
@@ -78,8 +78,8 @@
           All rights reserved.
         </p>
         <ul class="footer-legal">
-          <li><a href="/about">Privacy</a></li>
-          <li><a href="/about">Terms</a></li>
+          <li><a href="/about/">Privacy</a></li>
+          <li><a href="/about/">Terms</a></li>
           <li><a href="/contact">Support</a></li>
         </ul>
       </div>
@@ -98,6 +98,7 @@
     position: relative;
     background: #0c0e12;
     color: #f5f2ec;
+    line-height: 1.5;
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     overflow: hidden;
     isolation: isolate;

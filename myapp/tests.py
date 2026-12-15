@@ -82,6 +82,10 @@ class BookingPaymentTests(TestCase):
                 self.assertNotContains(Client().get(url), f'action="{add_url}"')
 
     def test_home_chat_links_to_cart_for_clients(self):
+        from django.contrib.auth.models import User
+
+        # The chat widget requires the Django identity established at website login.
+        self.client.force_login(User.objects.create_user(username=self.customer.email))
         cart_link = f'href="{reverse("package_cart")}"'
         self.assertContains(self.client.get(reverse("index")), cart_link, count=3)
         self.assertNotContains(Client().get(reverse("index")), cart_link)
@@ -130,6 +134,15 @@ class BookingPaymentTests(TestCase):
         self.assertContains(response, "Online payments are currently unavailable.")
         self.assertNotContains(response, "__all__")
         self.assertFalse(booking.objects.exists())
+
+    @patch("myapp.views.razorpay_client")
+    def test_incomplete_checkout_response_does_not_create_records(self, gateway_client):
+        for payload in (None, {}, {"id": ""}, {"id": "x" * 101}):
+            gateway_client.return_value.order.create.return_value = payload
+            response = self.client.post(reverse("featchbooking"), self.details)
+            self.assertContains(response, "We could not start checkout")
+        self.assertFalse(booking.objects.exists())
+        self.assertFalse(Payment.objects.exists())
 
     @patch("myapp.views.razorpay_client")
     def test_only_owner_can_verify_and_signature_and_capture_are_required(self, gateway_client):
@@ -329,6 +342,50 @@ class SiteRegressionTests(TestCase):
         self.assertRedirects(self.client.post(url, {"star": "5", "review": "Great", "name": "Other"}), reverse("review"))
         self.assertEqual(review.objects.get().name, self.customer.fullname)
 
+    def test_designer_dashboard_and_lists_only_show_owned_work(self):
+        from django.utils import timezone
+        from .models import portfolio
+
+        other = registermodel.objects.create(
+            fullname="Other", email="other@example.com", phone=1234567800, Role="designer",
+        )
+        other_package = packages.objects.create(Designerid=other, package_price=200)
+        portfolio.objects.create(Designerid=other, designstyle=self.style)
+        for package, name in [(self.package, "My client"), (other_package, "Other client")]:
+            booking.objects.create(
+                package_id=package, Client_Name=name, date_time=timezone.now(), propertySize=500,
+            )
+        self.sign_in(self.designer)
+        dashboard = self.client.get(reverse("index"))
+        self.assert_shared_layout(dashboard)
+        for key in ("portfolio_count", "package_count", "booking_count"):
+            self.assertEqual(dashboard.context[key], 1)
+        for response in (dashboard, self.client.get(reverse("desmanagebooking"))):
+            self.assertContains(response, "My client")
+            self.assertNotContains(response, "Other client")
+        for page, item in (("manageportfolio", self.portfolio), ("managepackage", self.package)):
+            response = self.client.get(reverse(page))
+            self.assertEqual(list(response.context["data"]), [item])
+        self.sign_in(self.customer)
+        self.assertTemplateNotUsed(self.client.get(reverse("index")), "designer.html")
+
+    def test_designer_form_errors_keep_submitted_values(self):
+        self.sign_in(self.designer)
+        response = self.client.post(reverse("fetchpackagedata"), {
+            "Design_style": "Commercial", "category": "Kitchen", "price": "125",
+            "services[]": ["Space Planning"],
+        })
+        self.assertContains(response, "Choose a category for the selected design type.")
+        self.assertContains(response, 'value="Commercial" selected')
+        self.assertContains(response, 'value="Space Planning" checked')
+        self.assertContains(response, 'value="125"')
+        response = self.client.post(reverse("fetchportfoliodata"), {
+            "about": "Custom interiors", "Design_style": self.style.pk,
+        })
+        self.assertContains(response, "Custom interiors</textarea>")
+        self.assertContains(response, f'value="{self.style.pk}" selected')
+        self.assertNotContains(response, "updateCategories()")
+
     def test_designer_mutations_validate_input_and_ownership(self):
         existing_package = packages.objects.create(package_price=50, package_type=self.category)
         self.sign_in(self.designer)
@@ -454,3 +511,71 @@ class SiteRegressionTests(TestCase):
         self.assertEqual(self.client.post(change_url, {**data, "password": "New admin password"}).status_code, 302)
         self.customer.refresh_from_db()
         self.assertTrue(check_password("New admin password", self.customer.password))
+
+
+class ProjectAdminTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth.models import User
+
+        self.staff = User.objects.create_user("operator", is_staff=True)
+        self.url = reverse("admin:index")
+
+    def test_dashboard_is_staff_only_and_obeys_model_permissions(self):
+        from django.contrib.auth.models import Permission
+
+        self.assertRedirects(self.client.get(self.url), reverse("admin:login") + "?next=/admin/")
+        self.staff.user_permissions.add(Permission.objects.get(codename="view_review"))
+        self.client.force_login(self.staff)
+        response = self.client.get(self.url)
+        self.assertContains(response, "Reviews")
+        self.assertNotContains(response, "Website accounts")
+        self.assertNotContains(response, "Completed payments")
+        self.assertNotContains(response, reverse("admin:myapp_review_add"))
+        self.assertEqual(self.client.get(reverse("admin:myapp_payment_changelist")).status_code, 403)
+
+    def test_account_viewer_cannot_see_password_or_reset_code(self):
+        from django.contrib.auth.models import Permission
+
+        account = registermodel.objects.create(
+            fullname="Viewer test", email="viewer@example.com", phone=9876543210,
+            password="sensitive-hash", reset_otp="832175",
+        )
+        self.staff.user_permissions.add(Permission.objects.get(codename="view_registermodel"))
+        self.client.force_login(self.staff)
+        response = self.client.get(reverse("admin:myapp_registermodel_change", args=[account.pk]))
+        self.assertContains(response, "Viewer test")
+        self.assertNotContains(response, "sensitive-hash")
+        self.assertNotContains(response, "832175")
+
+    def test_all_management_links_and_searches_open(self):
+        self.staff.is_superuser = True
+        self.staff.save()
+        self.client.force_login(self.staff)
+        response = self.client.get(self.url)
+        self.assertContains(response, "project-admin.css")
+        self.assertContains(response, "Design versions")
+        self.assertContains(response, "Chat design details")
+        for entries in response.context["sections"].values():
+            for entry in entries:
+                with self.subTest(model=entry["name"]):
+                    self.assertEqual(self.client.get(entry["admin_url"], {"q": "sample"}).status_code, 200)
+                    if entry["add_url"]:
+                        self.assertEqual(self.client.get(entry["add_url"]).status_code, 200)
+        for label, value, url in response.context["metrics"]:
+            with self.subTest(metric=label):
+                self.assertEqual(self.client.get(url).status_code, 200)
+
+    def test_dashboard_counts_only_completed_payments_and_keeps_them_read_only(self):
+        from django.utils import timezone
+
+        self.staff.is_superuser = True
+        self.staff.save()
+        self.client.force_login(self.staff)
+        order = booking.objects.create(date_time=timezone.now(), propertySize=100, status="Pending")
+        paid = Payment.objects.create(booking=order, amount=125, status="Completed", razorpay_signature="private-signature")
+        Payment.objects.create(booking=order, amount=90, status="Pending")
+        self.assertContains(self.client.get(self.url), "125.00")
+        url = reverse("admin:myapp_payment_change", args=[paid.pk])
+        self.assertNotContains(self.client.get(url), "private-signature")
+        self.assertEqual(self.client.post(url, {"amount": 0}).status_code, 403)
+        self.assertEqual(self.client.get(reverse("admin:myapp_payment_delete", args=[paid.pk])).status_code, 403)

@@ -1,0 +1,8 @@
+{% extends "admin/change_form.html" %}
+{% block after_field_sets %}
+{% if payments != None %}
+<section class="panel"><h2>Payment history</h2>
+{% for payment in payments %}<p><a href="{% url 'admin:myapp_payment_change' payment.pk %}">Transaction #{{ payment.pk }}</a> · ₹{{ payment.amount|floatformat:2 }} · <span class="badge">{{ payment.status }}</span> · {{ payment.created_at }}</p>
+{% empty %}<p>No recorded payments</p>{% endfor %}</section>
+{% endif %}
+{% endblock %}

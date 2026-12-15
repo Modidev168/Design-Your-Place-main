@@ -1,0 +1,50 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block dark-mode-vars %}
+{{ block.super }}
+<script src="{% static 'admin_custom/theme.js' %}"></script>
+{% endblock %}
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header }}</a></div>
+{% if user.is_anonymous %}
+<button type="button" class="signin-theme" data-theme-switch aria-label="Switch theme"><i data-lucide="sun-moon"></i></button>
+{% endif %}
+{% endblock %}
+{% block responsive %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin_custom/vendor/bootstrap-grid.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/project-admin.css' %}">
+<script defer src="{% static 'admin_custom/vendor/lucide.min.js' %}"></script>
+<script defer src="{% static 'admin_custom/panel.js' %}"></script>
+{% endblock %}
+{% block header %}
+{% if has_permission %}
+{% include "admin/sidebar.html" %}
+<header class="topbar">
+    <button class="icon" type="button" data-menu aria-controls="panel-nav" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+    <nav class="trail" aria-label="Breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> <span aria-hidden="true">/</span>
+        {% if current_entry.admin_url %}<a href="{{ current_entry.admin_url }}">{{ current_entry.name }}</a>{% else %}{{ title|truncatechars:38 }}{% endif %}
+    </nav>
+    <form action="{% url 'admin:search' %}" class="global-search">
+        <i data-lucide="search"></i><input name="q" aria-label="Search all records" placeholder="Search records…" required maxlength="100" value="{% if page == 'search' %}{{ term }}{% endif %}">
+    </form>
+    <a class="icon" href="{% url 'admin:activity' %}" title="Recent activity" aria-label="Recent activity"><i data-lucide="bell"></i></a>
+    <button class="icon" type="button" data-theme-switch aria-label="Switch theme"><i data-lucide="sun-moon"></i></button>
+    <details class="profile-menu">
+        <summary aria-label="Account options"><span class="avatar">{{ user.username|first|upper }}</span><i data-lucide="chevron-down"></i></summary>
+        <div>
+            <a href="{% url 'admin:profile' %}">Admin profile</a>
+            <a href="{{ site_url }}">View website</a>
+            <a href="{% url 'admin:password_change' %}">Change password</a>
+            {% include 'admin/logout_button.html' %}
+        </div>
+    </details>
+</header>
+{% else %}{{ block.super }}{% endif %}
+{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}
+{% if current_entry and cl %}<h1>{{ current_entry.name }}</h1>
+{% elif current_entry and adminform %}<h1>{% if add %}Add{% elif has_change_permission %}Edit{% else %}View{% endif %} · {{ current_entry.name }}</h1>
+{% else %}{{ block.super }}{% endif %}
+{% endblock %}

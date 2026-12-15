@@ -1,0 +1,21 @@
+<section class="panel" id="orders"><h2>Recent bookings</h2>
+<form class="tools" action="#orders">
+    <input type="hidden" name="period" value="{{ period }}">
+    <input type="hidden" name="start" value="{{ start|date:'Y-m-d' }}"><input type="hidden" name="end" value="{{ end|date:'Y-m-d' }}">
+    <input type="search" name="q" value="{{ term }}" placeholder="Customer, package or ID" aria-label="Search bookings">
+    <select name="status" aria-label="Booking status"><option value="">All statuses</option>
+    {% for status in statuses %}<option {% if request.GET.status == status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select>
+    <select name="sort" aria-label="Sort bookings">{% for key, name in sorts.items %}<option value="{{ key }}" {% if key == sort %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+    <button class="button">Filter</button>
+    <a href="{% querystring q=None status=None page=None sort=None %}#orders">Reset filters</a>
+</form>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Customer</th><th>Package</th><th>Appointment</th><th>Amount</th>{% if show_payments %}<th>Payment</th>{% endif %}<th>Booking</th><th>Details</th></tr></thead>
+<tbody>{% for order in orders %}<tr>
+<td>#{{ order.pk }}</td><td>{{ order.Client_Name }}</td><td>{{ order.package_type }}</td><td>{{ order.date_time|date:"j M Y, H:i" }}</td><td>{{ order.amount_text }}</td>
+{% if show_payments %}<td><span class="badge">{{ order.payment_text }}</span></td>{% endif %}
+<td><span class="badge">{{ order.status }}</span></td><td><a href="{{ order.detail }}">View</a></td>
+</tr>{% empty %}<tr><td colspan="8">No matching bookings</td></tr>{% endfor %}</tbody></table></div>
+{% if orders.has_previous %}<a href="{% querystring page=orders.previous_page_number %}#orders">Previous</a>{% endif %}
+<span>{{ orders.number }} / {{ orders.paginator.num_pages }}</span>
+{% if orders.has_next %}<a href="{% querystring page=orders.next_page_number %}#orders">Next</a>{% endif %}
+</section>

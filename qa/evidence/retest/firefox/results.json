@@ -1,0 +1,2340 @@
+{
+  "checks": [
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "settings",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "profile",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "search",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_change",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_packages_add",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_change",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio_add",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_designversion",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    }
+  ],
+  "errors": [],
+  "axe": {},
+  "timings": {
+    "login": 1169,
+    "index": 308,
+    "settings": 214,
+    "profile": 198,
+    "password_change": 201,
+    "search": 176,
+    "auth_group_add": 482,
+    "myapp_registermodel_add": 298,
+    "myapp_packages_change": 733,
+    "myapp_packages_add": 512,
+    "myapp_portfolio_change": 506,
+    "myapp_portfolio_add": 314,
+    "myapp_booking": 317,
+    "myapp_payment": 460,
+    "myapp_designversion": 235,
+    "chatbot_chatconversation": 288
+  },
+  "actions": [
+    "login",
+    "theme persistence",
+    "desktop and mobile menu",
+    "date filter and pagination",
+    "AI grid, preview and Escape",
+    "deletion review closed",
+    "category save and duplicate rejection",
+    "upload preview",
+    "global search and POST logout"
+  ],
+  "version": "142.0.1"
+}

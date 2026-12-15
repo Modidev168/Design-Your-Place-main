@@ -1,0 +1,5 @@
+<div class="compare">
+{% if room.original_image %}<figure><img loading="lazy" src="{{ room.original_image.url }}" alt="Original room"><figcaption>Original</figcaption></figure>{% endif %}
+{% if room.generated_image %}<figure><img loading="lazy" src="{{ room.generated_image.url }}" alt="Generated room"><figcaption>Generated</figcaption></figure>{% endif %}
+{% if not room.original_image and not room.generated_image %}<p>No images available</p>{% endif %}
+</div>

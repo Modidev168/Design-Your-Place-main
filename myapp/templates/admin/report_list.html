@@ -1,0 +1,8 @@
+{% extends "admin/change_list.html" %}
+{% block search %}
+<div class="tools report-summary">
+{% if revenue %}<strong>Completed payments · {{ revenue }}</strong><span>{{ pending }} pending</span>{% endif %}
+{% if export_url %}<a class="button" href="{{ export_url }}{% querystring %}">Export filtered CSV</a>{% endif %}
+</div>
+{{ block.super }}
+{% endblock %}

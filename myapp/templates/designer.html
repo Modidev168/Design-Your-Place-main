@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+{% block head %}
+<title>{{ title }} | Interior Home Decor</title>
+<link rel="stylesheet" href="{% static 'css/designer.css' %}">
+{% endblock %}
+{% block content %}
+<main class="studio">
+    {% if section == "dashboard" %}
+        <header class="studio-hero">
+            <span class="kicker">Designer dashboard</span>
+            <h1>Welcome, <em>{{ request.session.log_name|default:"Designer" }}</em></h1>
+            <p>Manage your work and keep up with client bookings.</p>
+        </header>
+    {% else %}
+        <a href="{% url 'index' %}">&larr; Dashboard</a>
+        <h1>{{ title }}</h1>
+    {% endif %}
+    {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+    {% if section == "dashboard" %}
+        <div class="studio-grid overview">
+            <article>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 6"/></svg>
+                <h2><a href="{% url 'manageportfolio' %}">My Portfolio</a> <span>{{ portfolio_count }}</span></h2>
+                <p>Showcase your designs, skills and experience.</p>
+                <a class="primary" href="{% url 'addportfolio' %}">Add portfolio entry</a>
+            </article>
+            <article>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+                <h2><a href="{% url 'managepackage' %}">My Packages</a> <span>{{ package_count }}</span></h2>
+                <p>Set prices, timelines and services for clients.</p>
+                <a class="primary" href="{% url 'addpackage' %}">Add package</a>
+            </article>
+            <article>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
+                <h2><a href="{% url 'desmanagebooking' %}">Client bookings</a> <span>{{ booking_count }}</span></h2>
+                <p>Review client requests, locations and booking status.</p>
+                <a class="primary" href="{% url 'desmanagebooking' %}">View all bookings</a>
+            </article>
+        </div>
+        <h2 class="section-title">Latest bookings</h2>
+    {% endif %}
+    {% if section == "portfolio" or section == "package" %}
+        {% if section == "portfolio" %}
+            <a class="primary" href="{% url 'addportfolio' %}">+ Add portfolio entry</a>
+        {% else %}
+            <a class="primary" href="{% url 'addpackage' %}">+ Add package</a>
+        {% endif %}
+        <div class="studio-grid">
+        {% for item in data %}
+            <article>
+            {% if section == "portfolio" %}
+                {% url 'editportfolio' item.pk as edit_url %}
+                {% url 'deleteportfolio' item.pk as delete_url %}
+                {% if item.sampleimage %}<img src="{{ item.sampleimage.url }}" alt="{{ item.designstyle }} design">{% endif %}
+                <h2>{{ item.designstyle }} &middot; {{ item.Designer_Name }}</h2>
+                <p>{{ item.aboutyourself }}</p>
+                <p><strong>Skills</strong> {{ item.designerskill }}</p>
+                <p><strong>Experience</strong> {{ item.experience }}</p>
+                <a href="/singleportfolio/{{ item.pk }}">View public entry</a>
+            {% else %}
+                {% url 'edit_package' item.pk as edit_url %}
+                {% url 'deletepackage' item.pk as delete_url %}
+                {% if item.package_img %}<img src="{{ item.package_img.url }}" alt="{{ item.package_category }} design">{% endif %}
+                <h2>{{ item.package_type }} &middot; &#8377;{{ item.package_price|floatformat:2 }}</h2>
+                <p>{{ item.Designer_Name }} &middot; {{ item.package_design_style }} &middot; {{ item.package_category }}</p>
+                <p>{{ item.BhkType }} &middot; {{ item.time_duration }}</p>
+                <p>{{ item.package_desc }}</p>
+                {% if item.ExtraServices %}<p><strong>Extras</strong> {{ item.ExtraServices }}</p>{% endif %}
+                <a href="/singlepackage/{{ item.pk }}">View public package</a>
+            {% endif %}
+                <form method="post" action="{{ delete_url }}" onsubmit="return confirm('Delete this {{ section }} permanently?');">
+                    {% csrf_token %}
+                    <a class="primary" href="{{ edit_url }}">Edit</a>
+                    <button type="submit">Delete</button>
+                </form>
+            </article>
+        {% empty %}
+            <p class="empty">{% if section == "portfolio" %}Add your first design so clients can see your style.{% else %}Add your first package so clients can book your services.{% endif %}</p>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="studio-grid">
+        {% for item in data %}
+            <article>
+                <strong>#{{ item.pk }} &middot; {{ item.status|capfirst }}</strong>
+                <h2>{{ item.Client_Name }}</h2>
+                <p>{{ item.date_time|date:"j M Y" }} &middot; &#8377;{{ item.totalamount|floatformat:2 }}</p>
+                <p>{{ item.package_type }} &middot; {{ item.package_category }}</p>
+                <p><strong>Location</strong> {{ item.location }}</p>
+                {% if item.requirement %}<p><strong>Client request</strong> {{ item.requirement }}</p>{% endif %}
+                {% if item.services %}<p><strong>Extras</strong> {{ item.services }}</p>{% endif %}
+            </article>
+        {% empty %}
+            <p class="empty"><strong>No bookings yet</strong>Client details will appear here when someone books a package.</p>
+        {% endfor %}
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,26 @@
+<aside id="panel-nav">
+    <button type="button" class="dismiss" data-menu aria-label="Close menu"><i data-lucide="x"></i></button>
+    <a class="wordmark" href="{% url 'admin:index' %}" title="Interior Home Decor"><i data-lucide="house"></i><span>Interior Home <em>Decor</em></span></a>
+    <nav aria-label="Admin navigation">
+        <small>Overview</small>
+        <a href="{% url 'admin:index' %}" title="Dashboard" {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %}><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        {% for heading, entries in sections.items %}
+        <details open>
+            <summary>{{ heading }}<i data-lucide="chevron-down"></i></summary>
+            {% for item in entries %}
+            <a title="{{ item.name }}" href="{% firstof item.admin_url item.add_url %}" {% if item.active %}aria-current="page"{% endif %}><i data-lucide="{{ item.icon }}"></i><span>{{ item.name }}</span></a>
+            {% endfor %}
+        </details>
+        {% endfor %}
+        <details open>
+            <summary>System<i data-lucide="chevron-down"></i></summary>
+            <a href="{% url 'admin:activity' %}" title="Recent activity" {% if page == 'activity' %}aria-current="page"{% endif %}><i data-lucide="activity"></i><span>Recent activity</span></a>
+            <a href="{% url 'admin:settings' %}" title="Settings" {% if page == 'settings' %}aria-current="page"{% endif %}><i data-lucide="settings"></i><span>Settings</span></a>
+            <a href="{% url 'admin:profile' %}" title="Admin profile" {% if page == 'profile' %}aria-current="page"{% endif %}><i data-lucide="user-round"></i><span>Admin profile</span></a>
+            <a href="{{ site_url }}" title="View website"><i data-lucide="external-link"></i><span>View website</span></a>
+            {% include 'admin/logout_button.html' %}
+        </details>
+    </nav>
+    <a class="identity" href="{% url 'admin:profile' %}" title="{{ user.username }}"><b class="avatar">{{ user.username|first|upper }}</b><span>{{ user.get_full_name|default:user.username|truncatechars:20 }}</span></a>
+</aside>
+<button class="shade" data-menu aria-label="Close navigation"></button>

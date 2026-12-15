@@ -1,0 +1,7 @@
+{% extends "admin/change_form.html" %}
+{% block form_top %}
+{% if original %}{% include "admin/comparison.html" with room=original %}
+{% if versions != None %}<div class="tools panel">Design versions
+{% for version in versions %}<a href="{% url 'admin:myapp_designversion_change' version.pk %}">Version {{ version.version }}</a>{% empty %}No saved versions{% endfor %}</div>{% endif %}
+{% endif %}
+{% endblock %}

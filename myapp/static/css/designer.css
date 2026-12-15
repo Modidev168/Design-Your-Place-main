@@ -1,0 +1,145 @@
+body { background:#faf7f2; }
+.studio, .studio * { box-sizing:border-box; }
+.studio {
+    --ink:#1a1d24;
+    --secondary:#5a616e;
+    --accent:#b8593a;
+    --line:rgba(26,29,36,.12);
+    --serif:"Cormorant Garamond",Georgia,serif;
+    color:var(--ink);
+    font: 16px/1.65 Inter,system-ui,sans-serif;
+    max-width:1240px;
+    min-height:85vh;
+    margin:auto;
+    padding:116px 28px 80px;
+    overflow-wrap:anywhere;
+}
+.studio h1, .studio h2 {
+    font:500 clamp(42px,5vw,68px)/1.08 var(--serif);
+    letter-spacing:-.02em;
+    margin:18px 0;
+}
+.studio h2 { font-size:32px; }
+.studio p { color:var(--secondary); margin:0 0 22px; }
+.studio a { color:#a4492e; text-underline-offset:4px; }
+.studio :focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.studio-hero {
+    background:linear-gradient(95deg,rgba(18,20,25,.91),rgba(18,20,25,.58) 47%,rgba(18,20,25,.08)),
+        url("../images/living room4.jpeg") center 55%/cover;
+    padding:clamp(30px,5vw,66px);
+    color:#fff;
+    border-radius:28px;
+}
+.studio-hero h1 { max-width:85%; margin:12px 0; }
+.studio-hero em { color:#ffcfb8; }
+.studio-hero p { color:#faf7f2; margin:0; }
+.studio .kicker {
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    color:#ffcfb8;
+    font-size:12px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    font-weight:600;
+}
+.studio .kicker::before, .studio .primary::after, .studio .section-title::after {
+    content:"";
+    display:block;
+    width:32px;
+    height:1px;
+    background:currentColor;
+}
+.studio .section-title { font-size:clamp(34px,4vw,48px); }
+.studio .section-title::after { margin-top:16px; width:56px; height:2px; background:var(--accent); }
+.studio-grid {
+    display:grid;
+    gap:22px;
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));
+    margin:28px 0 52px;
+}
+.studio article, .studio > form, .studio .empty {
+    background:white;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:clamp(20px,2.3vw,32px);
+    box-shadow:0 16px 40px -16px rgba(26,29,36,.14);
+    min-width:0;
+}
+.studio article { display:flex; flex-direction:column; align-items:flex-start; }
+.studio article img { width:100%; aspect-ratio:1.5; object-fit:cover; border-radius:10px; }
+.studio article p { font-size:15px; margin-bottom:14px; }
+.studio article > strong { color:#a4492e; font-size:14px; }
+.studio article > .primary, .studio article form { margin-top:auto; }
+.studio article form { padding-top:20px; }
+.studio .empty { grid-column:1/-1; box-shadow:none; background:#f2ede4; }
+.studio .empty strong { display:block; font:600 26px var(--serif); color:var(--ink); }
+.studio .overview { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.overview svg { width:30px; fill:none; stroke:var(--accent); stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round; }
+.overview h2 { display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; }
+.overview h2 a { color:var(--ink); text-decoration:none; }
+.overview h2 a:hover { color:var(--accent); }
+.overview h2 span { font:600 15px/32px Inter,sans-serif; padding:0 12px; border-radius:99px; background:#faf0eb; color:#a4492e; }
+.studio .overview p { margin-bottom:24px; }
+.studio .primary, .studio input[type=submit], .studio button {
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--ink);
+    color:white;
+    font:500 14px/1.5 Inter,system-ui,sans-serif;
+    padding:14px 24px;
+    border:0;
+    border-radius:999px;
+    text-decoration:none;
+    cursor:pointer;
+    transition:background .25s,transform .25s;
+}
+.studio .primary::after { width:16px; }
+.studio button { color:#932e27; background:#fff1ee; margin-left:8px; }
+.studio .primary:hover, .studio input[type=submit]:hover { background:var(--accent); transform:translateY(-2px); }
+.studio.editor { display:grid; grid-template-columns:1fr 2fr; align-items:start; gap:40px; }
+.editor-intro { position:sticky; top:112px; }
+.editor-intro::after {
+    content:"";
+    display:block;
+    aspect-ratio:1.25;
+    background:url("../images/bedroom2.jpg") center/cover;
+    border-radius:18px;
+}
+.package .editor-intro::after { background-image:url("../images/kitchen2.jpg"); }
+.editor h1 { font-size:clamp(40px,4vw,54px); }
+.studio > form, .studio .checkbox-group { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.studio .full-width, .editor > [role=status] { grid-column:1/-1; }
+.editor > [role=status] { grid-row:1; }
+.studio label { display:block; font-size:14px; font-weight:600; margin-bottom:7px; }
+.studio input:not([type=checkbox]):not([type=submit]), .studio select, .studio textarea {
+    width:100%;
+    padding:12px;
+    border:1px solid #d8d3ca;
+    background:#fcfbf9;
+    color:var(--ink);
+    border-radius:10px;
+    font:inherit;
+    min-width:0;
+}
+.studio textarea { min-height:100px; resize:vertical; }
+.studio input::file-selector-button { padding:8px; border:0; background:#f2ede4; color:#913e27; cursor:pointer; }
+.studio .checkbox-group { gap:8px; accent-color:var(--accent); }
+.studio .checkbox-item { font-weight:400; }
+.studio [role=alert], .studio [role=status] { padding:16px; background:#e3f1ea; border-radius:10px; }
+.studio [role=alert] { background:#fff1ee; color:#84241f; }
+@media(max-width:960px) {
+    .studio.editor, .studio .overview { grid-template-columns:1fr; gap:16px; }
+    .editor-intro { position:static; }
+    .editor-intro::after { display:none; }
+}
+@media(max-width:680px) {
+    .studio > form, .studio .checkbox-group { grid-template-columns:minmax(0,1fr); }
+    .studio { padding:96px 16px 48px; }
+    .studio-hero { padding:32px 22px; border-radius:18px; background-position:center; }
+    .studio-hero h1 { max-width:none; }
+    .studio-hero p { font-size:14px; }
+    .studio .kicker { font-size:10px; letter-spacing:.18em; }
+    .studio h2 { font-size:28px; }
+}

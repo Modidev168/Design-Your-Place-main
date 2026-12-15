@@ -1,0 +1,28 @@
+{% extends "admin/change_list.html" %}
+{% block result_list %}
+{% if thread %}
+<div class="inbox">
+    <nav aria-label="Conversations">
+        {% for item in cl.result_list %}
+        <a href="{% querystring _thread=item.pk _older=None %}" {% if item == thread %}aria-current="page"{% endif %}>{{ item.title|default:"Untitled"|truncatechars:42 }}<time>{{ item.user.username }}</time></a>
+        {% endfor %}
+    </nav>
+    <section>
+        <h2><a href="{% url 'admin:chatbot_chatconversation_change' thread.pk %}">{{ thread.title|default:"Conversation" }} · {{ thread.user.username }}</a></h2>
+        {% if design_info %}<a href="{% url 'admin:chatbot_designcontext_change' design_info.pk %}">{{ design_info.room_type }} · {{ design_info.design_style }} · Design details</a>{% endif %}
+        <div class="tools">{% for room in rooms %}
+            <a href="{% url 'admin:myapp_airoomdesign_change' room.pk %}">{% if room.generated_image %}<img src="{{ room.generated_image.url }}" alt="{{ room.room_type }}" width="90">{% endif %} Design #{{ room.pk }}</a>
+        {% endfor %}</div>
+        {% if history.has_next %}<a href="{% querystring _older=history.next_page_number %}">Earlier messages</a>{% endif %}
+        <div class="messages-list">
+        {% for msg in history reversed %}
+            <article class="bubble {{ msg.role }}"><a href="{% url 'admin:chatbot_chatmessage_change' msg.pk %}">{{ msg.get_role_display }}</a>
+            <p>{{ msg.content|linebreaksbr }}</p><time>{{ msg.created_at|date:"j M Y H:i" }}</time></article>
+        {% empty %}<p>No messages available to this account.</p>{% endfor %}
+        </div>
+        {% if history.has_previous %}<a href="{% querystring _older=history.previous_page_number %}">Newer messages</a>{% endif %}
+    </section>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

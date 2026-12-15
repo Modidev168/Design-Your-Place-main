@@ -1,0 +1,28 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+{% if page == 'activity' %}{% include 'admin/activity.html' %}
+{% else %}
+<section class="panel">
+{% if page == 'settings' %}
+<h2>Appearance and security</h2>
+<p>Save your preferred appearance on this device.</p>
+<div class="tools">
+<button type="button" class="button" data-theme-switch>Switch light / dark mode</button>
+<a class="button" href="{% url 'admin:password_change' %}">Change password</a>
+</div>
+{% elif page == 'profile' %}
+<h2>{{ user.get_full_name|default:user.username }}</h2>
+<p>{{ user.username }} · {{ user.email }} · {% if user.is_superuser %}Superuser{% else %}Staff{% endif %}</p>
+<p>Last login {{ user.last_login|default:"Unavailable" }}</p>
+<div class="tools">
+{% if perms.auth.change_user %}<a class="button" href="{% url 'admin:auth_user_change' user.pk %}">Edit profile</a>{% endif %}
+<a class="button" href="{% url 'admin:password_change' %}">Change password</a>
+</div>
+{% else %}
+<h2>Matches for “{{ term }}”</h2>
+{% for label, name, url in results %}<p><a href="{{ url }}">{{ label }} · {{ name }}</a></p>
+{% empty %}<p>No matching records. Try a name, email or reference number.</p>{% endfor %}
+{% endif %}
+</section>
+{% endif %}
+{% endblock %}

@@ -28,9 +28,15 @@
       <!-- Nav -->
       <div class="site-navbar-collapse" id="navbarMain">
         <ul class="site-navbar-nav">
+          {% if request.user.is_staff or request.session.log_role == "admin" %}
+            <li class="site-nav-item"><a class="site-nav-link" href="{% url 'admin:index' %}">Admin panel</a></li>
+          {% endif %}
 
           {% if request.session.log_id %}
 
+            {% if request.session.log_role == "designer" %}
+              <li class="site-nav-item"><a class="site-nav-link" href="{% url 'index' %}">Dashboard</a></li>
+            {% endif %}
             <!-- ============ LOGGED IN: Portfolio ============ -->
             <li class="site-nav-item site-dropdown">
               <a class="site-nav-link site-dropdown-toggle" href="#" aria-haspopup="true" aria-expanded="false">
@@ -42,7 +48,7 @@
                 {% endfor %}
                 <a class="site-dropdown-item" href="{% url 'showportfolio' %}">All Portfolio</a>
                 {% if request.session.log_role == "designer" %}
-                  <a class="site-dropdown-item" href="/myportfolios">My Portfolio</a>
+                  <a class="site-dropdown-item" href="/manageportfolio">My Portfolio</a>
                 {% endif %}
               </div>
             </li>
@@ -58,7 +64,7 @@
                 {% endfor %}
                 <a class="site-dropdown-item" href="/showpackage">All Packages</a>
                 {% if request.session.log_role == "designer" %}
-                  <a class="site-dropdown-item" href="/mypackages">My Packages</a>
+                  <a class="site-dropdown-item" href="/managepackage">My Packages</a>
                 {% endif %}
               </div>
             </li>
@@ -67,14 +73,14 @@
             {% if request.session.log_role == "designer" or request.session.log_role == "admin" %}
             <li class="site-nav-item site-dropdown">
               <a class="site-nav-link site-dropdown-toggle" href="#" aria-haspopup="true" aria-expanded="false">
-                Pages <i class="caret" aria-hidden="true"></i>
+                {% if request.session.log_role == "designer" %}My work{% else %}Pages{% endif %} <i class="caret" aria-hidden="true"></i>
               </a>
               <div class="site-dropdown-menu">
                 <a class="site-dropdown-item" href="/addportfolio">Add Portfolio</a>
                 <a class="site-dropdown-item" href="/addpackage">Add Package</a>
                 <a class="site-dropdown-item" href="/manageportfolio">Manage Portfolio</a>
-                <a class="site-dropdown-item" href="/managepackage">Manage Package</a>
-                <a class="site-dropdown-item" href="/managebookings">Show Bookings</a>
+                <a class="site-dropdown-item" href="/managepackage">Manage Packages</a>
+                <a class="site-dropdown-item" href="/managebookings">Client bookings</a>
               </div>
             </li>
             {% endif %}

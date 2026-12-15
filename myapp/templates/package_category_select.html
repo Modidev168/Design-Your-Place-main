@@ -1,0 +1,24 @@
+{% firstof entry_form.package_category.value editpackage.package_category as selected_category %}
+<select id="category" name="category" required>
+    {% for style, categories in categories_by_style.items %}
+        {% for value, label in categories.items %}
+            <option data-style="{{ style }}" value="{{ value }}" {% if value == selected_category %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    {% endfor %}
+</select>
+<script>
+(() => {
+    const category = document.currentScript.previousElementSibling;
+    const style = category.form.elements.namedItem("Design_style");
+    const options = Array.from(category.options);
+    function filterCategories() {
+        const previous = category.value;
+        const matching = options.filter(option => option.dataset.style === style.value);
+        category.replaceChildren(...matching);
+        category.value = matching.some(option => option.value === previous)
+            ? previous : matching[0].value;
+    }
+    style.addEventListener("change", filterCategories);
+    filterCategories();
+})();
+</script>

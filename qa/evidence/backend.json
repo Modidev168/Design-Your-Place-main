@@ -1,0 +1,227 @@
+{
+  "engine": "postgresql",
+  "tests": [
+    {
+      "test": "chatbot.tests.ChatAccessTests.test_conversation_lifecycle_and_permissions",
+      "result": "PASS"
+    },
+    {
+      "test": "chatbot.tests.ChatAccessTests.test_guest_can_ask_a_general_question_without_saving_chat",
+      "result": "PASS"
+    },
+    {
+      "test": "chatbot.tests.ChatAccessTests.test_provider_failure_keeps_message_retryable",
+      "result": "PASS"
+    },
+    {
+      "test": "chatbot.tests.ChatAccessTests.test_website_search_limits_private_context_to_the_account",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_account_csrf.AccountCsrfTests.test_stale_forms_after_login_and_logout",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_panel.PanelTests.test_analytics_filters_and_links",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_panel.PanelTests.test_booking_cancellation_preserves_payment",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_panel.PanelTests.test_conversation_and_design_permissions",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_panel.PanelTests.test_filtered_exports",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_panel.PanelTests.test_search_and_workspace",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_accounts_groups_and_staff_lifecycle",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_admin_csrf_session_and_invalid_route",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_admin_password_change_and_new_login",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_analytics_months_and_previous_period",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_bulk_action_and_safe_long_text",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_catalog_crud",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_contact_review_and_conversation_crud",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_dashboard_ranges_sorting_pagination_and_large_data",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_failed_generation_is_recoverable",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_image_provider_missing_key_timeout_and_error",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_incomplete_gateway_response_keeps_order_pending",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_limited_account_operator_cannot_assign_admin_role",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_nullable_related_lists_have_bounded_queries",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_read_only_records_and_no_access_to_unassigned_modules",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_room_design_changes_preserve_owner_and_status",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.test_admin_qa.AdminAuditTests.test_validation_does_not_store_invalid_values",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.BookingPaymentTests.test_booking_prices_deposit_from_package_and_services",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.BookingPaymentTests.test_cart_adds_once_and_removes_by_post",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.BookingPaymentTests.test_gateway_failure_keeps_form_without_creating_booking",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.BookingPaymentTests.test_home_chat_links_to_cart_for_clients",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.BookingPaymentTests.test_incomplete_checkout_response_does_not_create_records",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.BookingPaymentTests.test_invalid_booking_details_do_not_start_checkout",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.BookingPaymentTests.test_missing_keys_shows_readable_checkout_error",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.BookingPaymentTests.test_only_owner_can_verify_and_signature_and_capture_are_required",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.BookingPaymentTests.test_oversized_checkout_fields_are_rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.BookingPaymentTests.test_package_pages_offer_cart_to_clients",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.BookingPaymentTests.test_status_check_recovers_payment_after_checkout_is_closed",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.ProjectAdminTests.test_account_viewer_cannot_see_password_or_reset_code",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.ProjectAdminTests.test_all_management_links_and_searches_open",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.ProjectAdminTests.test_dashboard_counts_only_completed_payments_and_keeps_them_read_only",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.ProjectAdminTests.test_dashboard_is_staff_only_and_obeys_model_permissions",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_admin_forms_keep_password_hash_out_of_pages_and_hash_password_changes",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_designer_dashboard_and_lists_only_show_owned_work",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_designer_form_errors_keep_submitted_values",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_designer_mutations_validate_input_and_ownership",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_form_errors_and_review_name_from_account",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_legacy_designer_can_access_designer_pages_after_login",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_legacy_identity_card_is_private_and_public_portfolio_images_render",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_new_password_requires_the_current_verified_code",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_public_pages_render",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_registration_validation_and_login",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_restoring_design_preserves_room_size_in_version_history",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_room_edit_rejects_blank_and_oversized_prompts",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_room_generation_validates_upload_and_protects_room_files",
+      "result": "PASS"
+    },
+    {
+      "test": "myapp.tests.SiteRegressionTests.test_signed_in_pages_render",
+      "result": "PASS"
+    }
+  ],
+  "failures": 0,
+  "errors": 0
+}

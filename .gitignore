@@ -138,6 +138,8 @@ celerybeat.pid
 
 # Environments
 .env
+qa/node_modules/
+qa/evidence/django.txt
 .envrc
 .venv
 env/

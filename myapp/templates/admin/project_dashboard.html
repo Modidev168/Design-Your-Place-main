@@ -1,0 +1,52 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block extrahead %}{{ block.super }}
+<script defer src="{% static 'admin_custom/vendor/chart.umd.js' %}"></script>
+<script defer src="{% static 'admin_custom/charts.js' %}"></script>
+{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<section class="welcome">
+    <div><small>{{ today|date:"l, j F Y" }}</small>
+        <h1>Welcome back, {% firstof user.first_name user.username 'Admin' %}</h1>
+        <p>Track appointments, payments and design activity.</p>
+    </div>
+    <div class="tools">
+        {% if shortcuts %}<details class="profile-menu">
+        <summary class="button"><i data-lucide="plus"></i> Quick add</summary>
+        <div>{% for item in shortcuts %}<a href="{{ item.add_url }}">{{ item.name }}</a>{% endfor %}</div></details>{% endif %}
+        <form class="tools" id="period-form">
+            <select name="period" aria-label="Date range">{% for key, text in periods.items %}<option value="{{ key }}" {% if key == period %}selected{% endif %}>{{ text }}</option>{% endfor %}</select>
+            <input aria-label="From" type="date" name="start" value="{{ start|date:'Y-m-d' }}">
+            <input aria-label="Through" type="date" name="end" value="{{ end|date:'Y-m-d' }}">
+            <button class="button">Apply</button>
+        </form>
+    </div>
+</section>
+{% if range_error %}<p class="errornote">{{ range_error }}</p>{% endif %}
+{% if cards %}
+<div class="stat-grid">
+{% for card in cards %}
+    <a href="{{ card.url }}" class="panel stat {% if card.primary %}major{% endif %} {% if card.revenue %}revenue{% endif %}">
+        <i data-lucide="{{ card.icon }}"></i>
+        <span>{{ card.label }}</span><strong>{{ card.value }}</strong>
+        {% if card.timeless %}<small>All time</small>{% elif card.change != None %}<small title="Compared with the preceding equal period">{{ card.change|stringformat:"+.1f" }}% vs prior period</small>{% endif %}
+        {% if card.spark %}<svg class="spark" viewBox="0 0 64 24" aria-hidden="true"><polyline points="{{ card.spark }}" stroke="currentColor" stroke-width="2" fill="none"/></svg>{% endif %}
+    </a>
+{% endfor %}
+</div>
+{% endif %}
+{% if charts %}
+{{ charts|json_script:"report-data" }}
+<div class="row g-3 reports">
+{% for chart in charts %}
+    <div class="col-12 col-xl-6"><article class="panel"><h2>{{ chart.title }}</h2>
+    <div class="plot">{% if chart.labels %}<canvas data-chart="{{ forloop.counter0 }}" aria-label="{{ chart.title }}" role="img"></canvas>{% else %}<p class="empty">No data for this period</p>{% endif %}</div>
+    </article></div>
+{% endfor %}
+</div>
+{% endif %}
+{% if orders != None %}{% include "admin/orders.html" %}{% endif %}
+{% include "admin/activity.html" %}
+{% endblock %}

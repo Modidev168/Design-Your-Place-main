@@ -1,0 +1,13 @@
+<section class="panel timeline">
+    <h2>Recent activity</h2>
+    {% for log in activity %}
+    <div class="event">
+        <i data-lucide="{% if log.is_addition %}plus{% elif log.is_deletion %}trash-2{% else %}pencil{% endif %}"></i>
+        <div><strong>{{ log.user.username }}</strong> {% if log.is_addition %}added{% elif log.is_deletion %}deleted{% else %}updated{% endif %} {{ log.content_type.name }}
+        {% if log.link %}<a href="{{ log.link }}">{{ log.object_repr }}</a>{% else %}{{ log.object_repr }}{% endif %}
+        <time>{{ log.action_time|date:"j M Y · H:i" }}</time></div>
+    </div>
+    {% empty %}<p class="empty">Your activity timeline will start with the first recorded admin change.</p>{% endfor %}
+    {% if activity.has_previous %}<a href="{% querystring log_page=activity.previous_page_number %}">Newer actions</a>{% endif %}
+    {% if activity.has_next %}<a href="{% querystring log_page=activity.next_page_number %}">Older actions</a>{% endif %}
+</section>

@@ -547,6 +547,12 @@
                 <span class="divider" aria-hidden="true"></span>
             </div>
 
+            {% if expired_form %}
+            <p role="alert" style="padding: 0 2rem; color: #ffcfb8;">
+                We couldn't verify this submission. Nothing was saved. Please try again using
+                this refreshed form. If this continues, allow cookies for this site.
+            </p>
+            {% endif %}
             {% block auth_form %}
             <form
                 class="login-form"
@@ -614,6 +620,7 @@
 
 {% endblock %}
 {% block scripts %}
+    <script src="{% static 'js/account-form.js' %}"></script>
 
     <!-- ================= SCRIPTS ================= -->
     <script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>

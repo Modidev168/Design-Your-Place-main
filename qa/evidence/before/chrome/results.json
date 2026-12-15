@@ -1,0 +1,2058 @@
+{
+  "checks": [
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 171,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "index",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 8,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "password_change",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "auth_group_add",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_registermodel_add",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_category_delete",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_portfolio",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_booking",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_payment",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "myapp_airoomdesign",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "light",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 320,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 375,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 425,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    },
+    {
+      "name": "chatbot_chatconversation",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": 0,
+      "charts": 0,
+      "missing": 0
+    }
+  ],
+  "errors": [
+    [
+      "password_change",
+      404,
+      "/admin/password_change/widgets.css"
+    ],
+    [
+      "password_change",
+      404,
+      "/admin/password_change/widgets.css"
+    ]
+  ],
+  "axe": {
+    "login-light": [],
+    "login-dark": [],
+    "index-light": [
+      {
+        "id": "color-contrast",
+        "n": 8,
+        "examples": [
+          [
+            "tr:nth-child(1) > td:nth-child(7) > .state.pending.badge",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.35 (foreground color: #a56208, background color: #f5f3ef, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          [
+            "tr:nth-child(2) > td:nth-child(7) > .state.pending.badge",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.35 (foreground color: #a56208, background color: #f5f3ef, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          [
+            "tr:nth-child(3) > td:nth-child(7) > .state.pending.badge",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.35 (foreground color: #a56208, background color: #f5f3ef, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ]
+        ]
+      },
+      {
+        "id": "link-in-text-block",
+        "n": 1,
+        "examples": [
+          [
+            ".trail > a[href$=\"admin/\"]",
+            "Fix any of the following:\n  The link has insufficient color contrast of 1.39:1 with the surrounding text. (Minimum contrast is 3:1, link text: #80502d, surrounding text: #6b7280)\n  The link has no styling (such as underline) to distinguish it from th"
+          ]
+        ]
+      }
+    ],
+    "index-dark": [
+      {
+        "id": "link-in-text-block",
+        "n": 1,
+        "examples": [
+          [
+            ".trail > a[href$=\"admin/\"]",
+            "Fix any of the following:\n  The link has insufficient color contrast of 1.19:1 with the surrounding text. (Minimum contrast is 3:1, link text: #edc49e, surrounding text: #b1bbcb)\n  The link has no styling (such as underline) to distinguish it from th"
+          ]
+        ]
+      }
+    ],
+    "password_change-light": [
+      {
+        "id": "link-in-text-block",
+        "n": 1,
+        "examples": [
+          [
+            ".trail > a[href$=\"admin/\"]",
+            "Fix any of the following:\n  The link has insufficient color contrast of 1.39:1 with the surrounding text. (Minimum contrast is 3:1, link text: #80502d, surrounding text: #6b7280)\n  The link has no styling (such as underline) to distinguish it from th"
+          ]
+        ]
+      }
+    ],
+    "password_change-dark": [
+      {
+        "id": "link-in-text-block",
+        "n": 1,
+        "examples": [
+          [
+            ".trail > a[href$=\"admin/\"]",
+            "Fix any of the following:\n  The link has insufficient color contrast of 1.19:1 with the surrounding text. (Minimum contrast is 3:1, link text: #edc49e, surrounding text: #b1bbcb)\n  The link has no styling (such as underline) to distinguish it from th"
+          ]
+        ]
+      }
+    ],
+    "auth_group_add-light": [
+      {
+        "id": "aria-prohibited-attr",
+        "n": 2,
+        "examples": [
+          [
+            "label[for=\"id_permissions_input\"] > .help-tooltip.search-label-icon",
+            "Fix all of the following:\n  aria-label attribute cannot be used on a span with no valid role attribute."
+          ],
+          [
+            "label[for=\"id_permissions_selected_input\"] > .help-tooltip.search-label-icon",
+            "Fix all of the following:\n  aria-label attribute cannot be used on a span with no valid role attribute."
+          ]
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "n": 2,
+        "examples": [
+          [
+            "#id_permissions_from_label",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6b7280, background color: #f5f3ef, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          [
+            "#id_permissions_choose_helptext",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6b7280, background color: #f5f3ef, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ]
+        ]
+      }
+    ],
+    "auth_group_add-dark": [
+      {
+        "id": "aria-prohibited-attr",
+        "n": 2,
+        "examples": [
+          [
+            "label[for=\"id_permissions_input\"] > .help-tooltip.search-label-icon",
+            "Fix all of the following:\n  aria-label attribute cannot be used on a span with no valid role attribute."
+          ],
+          [
+            "label[for=\"id_permissions_selected_input\"] > .help-tooltip.search-label-icon",
+            "Fix all of the following:\n  aria-label attribute cannot be used on a span with no valid role attribute."
+          ]
+        ]
+      }
+    ],
+    "myapp_registermodel_add-light": [
+      {
+        "id": "label",
+        "n": 1,
+        "examples": [
+          [
+            "#id_Identy_Card",
+            "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not "
+          ]
+        ]
+      }
+    ],
+    "myapp_registermodel_add-dark": [
+      {
+        "id": "label",
+        "n": 1,
+        "examples": [
+          [
+            "#id_Identy_Card",
+            "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not "
+          ]
+        ]
+      }
+    ],
+    "myapp_category_delete-light": [
+      {
+        "id": "color-contrast",
+        "n": 1,
+        "examples": [
+          [
+            "details[open=\"\"]:nth-child(7) > form[action=\"/admin/logout/\"][method=\"post\"] > button[title=\"Log out\"][type=\"submit\"] > span",
+            "Fix any of the following:\n  Element has insufficient color contrast of 1.4 (foreground color: #d6dae2, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ]
+        ]
+      }
+    ],
+    "myapp_category_delete-dark": [],
+    "myapp_portfolio-light": [
+      {
+        "id": "color-contrast",
+        "n": 4,
+        "examples": [
+          [
+            "a[href=\"?o=1\"]",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6b7280, background color: #f5f3ef, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          [
+            "a[href=\"?o=2\"]",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6b7280, background color: #f5f3ef, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          [
+            "a[href=\"?o=3\"]",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6b7280, background color: #f5f3ef, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ]
+        ]
+      },
+      {
+        "id": "target-size",
+        "n": 6,
+        "examples": [
+          [
+            "details[data-filter-title=\"designstyle\"] > ul > .selected > a[href=\"?\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?designstyle__id__exact=1\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?designstyle__isnull=True\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ]
+        ]
+      }
+    ],
+    "myapp_portfolio-dark": [
+      {
+        "id": "target-size",
+        "n": 6,
+        "examples": [
+          [
+            "details[data-filter-title=\"designstyle\"] > ul > .selected > a[href=\"?\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?designstyle__id__exact=1\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?designstyle__isnull=True\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ]
+        ]
+      }
+    ],
+    "myapp_booking-light": [
+      {
+        "id": "color-contrast",
+        "n": 8,
+        "examples": [
+          [
+            "a[href=\"?o=0\"]",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6b7280, background color: #f5f3ef, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          [
+            "a[href=\"?o=1\"]",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6b7280, background color: #f5f3ef, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          [
+            "a[href=\"?o=2\"]",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6b7280, background color: #f5f3ef, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ]
+        ]
+      },
+      {
+        "id": "target-size",
+        "n": 11,
+        "examples": [
+          [
+            "details[data-filter-title=\"status\"] > ul > .selected > a[href=\"?\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?status=Confirmed\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?status=Pending\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ]
+        ]
+      }
+    ],
+    "myapp_booking-dark": [
+      {
+        "id": "target-size",
+        "n": 11,
+        "examples": [
+          [
+            "details[data-filter-title=\"status\"] > ul > .selected > a[href=\"?\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?status=Confirmed\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?status=Pending\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ]
+        ]
+      }
+    ],
+    "myapp_payment-light": [
+      {
+        "id": "color-contrast",
+        "n": 7,
+        "examples": [
+          [
+            "a[href=\"?o=0.-5\"]",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6b7280, background color: #f5f3ef, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          [
+            "a[href=\"?o=1.-5\"]",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6b7280, background color: #f5f3ef, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          [
+            "a[href=\"?o=3.-5\"]",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6b7280, background color: #f5f3ef, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ]
+        ]
+      },
+      {
+        "id": "target-size",
+        "n": 8,
+        "examples": [
+          [
+            "details[data-filter-title=\"status\"] > ul > .selected > a[href=\"?\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?status=Completed\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?status=Pending\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ]
+        ]
+      }
+    ],
+    "myapp_payment-dark": [
+      {
+        "id": "target-size",
+        "n": 8,
+        "examples": [
+          [
+            "details[data-filter-title=\"status\"] > ul > .selected > a[href=\"?\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?status=Completed\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?status=Pending\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ]
+        ]
+      }
+    ],
+    "myapp_airoomdesign-light": [
+      {
+        "id": "color-contrast",
+        "n": 1,
+        "examples": [
+          [
+            ".badge.failed.state",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.35 (foreground color: #dc2626, background color: #f5f3ef, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ]
+        ]
+      },
+      {
+        "id": "target-size",
+        "n": 28,
+        "examples": [
+          [
+            "details[data-filter-title=\"status\"] > ul > .selected > a[href=\"?\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?status__exact=pending\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?status__exact=processing\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ]
+        ]
+      }
+    ],
+    "myapp_airoomdesign-dark": [
+      {
+        "id": "target-size",
+        "n": 28,
+        "examples": [
+          [
+            "details[data-filter-title=\"status\"] > ul > .selected > a[href=\"?\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?status__exact=pending\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "a[href=\"?status__exact=processing\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ]
+        ]
+      }
+    ],
+    "chatbot_chatconversation-light": [
+      {
+        "id": "color-contrast",
+        "n": 8,
+        "examples": [
+          [
+            "a[href=\"?_thread=1\"] > time",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.01 (foreground color: #6b7280, background color: #f5e8db, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          [
+            "h2 > a",
+            "Fix any of the following:\n  Element has insufficient color contrast of 2.26 (foreground color: #80502d, background color: #20252f, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          [
+            "article > time",
+            "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6b7280, background color: #f5f3ef, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ]
+        ]
+      },
+      {
+        "id": "target-size",
+        "n": 5,
+        "examples": [
+          [
+            "a[href=\"?\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "li:nth-child(2) > a",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "li:nth-child(3) > a",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ]
+        ]
+      }
+    ],
+    "chatbot_chatconversation-dark": [
+      {
+        "id": "target-size",
+        "n": 5,
+        "examples": [
+          [
+            "a[href=\"?\"]",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "li:nth-child(2) > a",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ],
+          [
+            "li:nth-child(3) > a",
+            "Fix any of the following:\n  Target has insufficient size (210px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+          ]
+        ]
+      }
+    ]
+  },
+  "timings": {
+    "login": 753,
+    "index": 329,
+    "password_change": 147,
+    "auth_group_add": 451,
+    "myapp_registermodel_add": 268,
+    "myapp_category_delete": 193,
+    "myapp_portfolio": 210,
+    "myapp_booking": 203,
+    "myapp_payment": 261,
+    "myapp_airoomdesign": 290,
+    "chatbot_chatconversation": 193
+  },
+  "actions": [
+    "login",
+    "theme persistence",
+    "desktop and mobile menu",
+    "date filter and pagination",
+    "AI grid, preview and Escape",
+    "deletion review closed",
+    "global search and POST logout"
+  ],
+  "version": "158.0.8127.108"
+}

@@ -7,6 +7,8 @@ from django import forms
 from django.db import IntegrityError, transaction
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods, require_POST
+from django.views.decorators.cache import never_cache
+from django.views.csrf import csrf_failure as default_csrf_failure
 from requests.exceptions import RequestException
 from django.conf import settings
 from calendar import month
@@ -79,17 +81,38 @@ def role_required(*allowed_roles):
 
     return decorator
 
+PACKAGE_CATEGORIES = {
+    "Residential": {
+        "Full Residence": "Full Residence", "LivingRoom": "Living Room", "BedRoom": "Bed Room",
+        "Kitchen": "Kitchen", "StoreRoom": "Store Room", "ChildRoom": "Child Room",
+        "StudyRoom": "Study Room", "BathRoom": "Bath Room",
+    },
+    "Commercial": {"Office": "Office"},
+}
+
+
 def base():
     packages = Packagecategory.objects.all()
     portfolio = Portfoliocategory.objects.all()
     context = {
         "package": packages,
-        "portfolio": portfolio
+        "portfolio": portfolio,
+        "categories_by_style": PACKAGE_CATEGORIES,
     }
     return context
 
 
-# Create your views here.
+@never_cache
+def csrf_failure(request, reason=""):
+    templates = {"checklogindata": "login.html", "fetchregisterdata": "Register.html"}
+    route = getattr(request.resolver_match, "url_name", None)
+    if request.method != "POST" or route not in templates:
+        return default_csrf_failure(request, reason=reason)
+    # Reject the original submission. Never replay credentials or echo untrusted POST data.
+    return render(request, templates[route], {**base(), "expired_form": True}, status=403)
+
+
+@never_cache
 def registerpage(request):
     if request.session.get("log_id"):
         return redirect("index")
@@ -98,6 +121,7 @@ def registerpage(request):
     return render(request, "Register.html", context)
 
 
+@never_cache
 def loginpage(request):
     if request.session.get("log_id"):
         return redirect("index")
@@ -124,6 +148,7 @@ class RegistrationForm(forms.Form):
         return data
 
 
+@never_cache
 @require_POST
 def fetchregisterdata(request):
     if request.session.get("log_id"):
@@ -168,6 +193,7 @@ def account_for_email(email):
     return None
 
 
+@never_cache
 @require_POST
 def checklogindata(request):
     userdata = account_for_email(request.POST.get("email", "").strip())
@@ -200,6 +226,15 @@ def logout(request):
 
 
 def indexpage(request):
+    if request.session.get("log_role") == "designer" and request.session.get("log_id"):
+        owner = request.session["log_id"]
+        reservations = booking.objects.filter(package_id__Designerid=owner).order_by("-pk")
+        return render(request, "designer.html", {
+            **base(), "section": "dashboard", "title": "Designer dashboard",
+            "portfolio_count": portfolio.objects.filter(Designerid=owner).count(),
+            "package_count": packages.objects.filter(Designerid=owner).count(),
+            "booking_count": reservations.count(), "data": reservations[:3],
+        })
     context = base()
     return render(request, "index.html", context)
 
@@ -234,7 +269,7 @@ def fetchportfoliodata(request):
         entry.Designerid_id = request.session["log_id"]
         entry.save()
         messages.success(request, "Portfolio added successfully.")
-        return redirect("addportfolio")
+        return redirect("manageportfolio" if request.session["log_role"] == "designer" else "addportfolio")
     return render(request, "addportfolio.html", {**base(), "entry_form": form})
 
 
@@ -373,6 +408,11 @@ def manageportfoliopage(request):
 
     context = {"data": fetchdata,}
 
+    if request.session["log_role"] == "designer":
+        return render(request, "designer.html", {
+            **base(), "section": "portfolio", "title": "My Portfolio",
+            "data": fetchdata.select_related("designstyle").order_by("-pk"),
+        })
     return render(request, "manageportfolio.html", context)
 
 @role_required("designer", "admin")
@@ -417,7 +457,7 @@ def fetchpackagedata(request):
         entry.Designerid_id = request.session["log_id"]
         entry.save()
         messages.success(request, "Package added successfully.")
-        return redirect("addpackage")
+        return redirect("managepackage" if request.session["log_role"] == "designer" else "addpackage")
     return render(request, "addpackage.html", {**base(), "entry_form": form})
 
 
@@ -440,6 +480,14 @@ class PackageForm(forms.ModelForm):
         super().__init__(data, files, **kwargs)
         self.fields["package_type"].required = True
         self.fields["package_img"].required = not self.instance.pk or not self.instance.package_img
+
+    def clean(self):
+        data = super().clean()
+        style = data.get("package_design_style")
+        category = data.get("package_category")
+        if style and category and category not in PACKAGE_CATEGORIES.get(style, {}):
+            self.add_error("package_category", "Choose a category for the selected design type.")
+        return data
 
     def clean_package_img(self):
         image = self.cleaned_data["package_img"]
@@ -539,11 +587,12 @@ def managepackagepage(request):
         "data": fetchdata,
     }
 
-    return render(
-        request,
-        "managepackage.html",
-        context
-    )
+    if request.session["log_role"] == "designer":
+        return render(request, "designer.html", {
+            **base(), "section": "package", "title": "My Packages",
+            "data": fetchdata.select_related("package_type").order_by("-pk"),
+        })
+    return render(request, "managepackage.html", context)
 
 @role_required("designer", "admin")
 @require_POST
@@ -714,6 +763,12 @@ def featchbooking(request):
         form.add_error(None, "We could not start checkout. Please try again.")
         return render_booking(request, package, form)
 
+    order_id = order.get("id") if isinstance(order, dict) else None
+    if (not isinstance(order_id, str) or not order_id.strip()
+            or len(order_id) > Payment._meta.get_field("razorpay_order_id").max_length):
+        form.add_error(None, "We could not start checkout. Please try again.")
+        return render_booking(request, package, form)
+
     with transaction.atomic():
         reservation = booking.objects.create(
             client_id=client,
@@ -734,7 +789,7 @@ def featchbooking(request):
             package_id=package,
         )
         Payment.objects.create(
-            booking=reservation, razorpay_order_id=order["id"], amount=amount_paise / 100,
+            booking=reservation, razorpay_order_id=order_id, amount=amount_paise / 100,
         )
 
     if package.pk in request.session.get("package_cart", []):
@@ -794,6 +849,9 @@ def desmanagebookingpage(request):
     reservations = booking.objects.select_related("package_id__Designerid").order_by("-pk")
     if request.session["log_role"] == "designer":
         reservations = reservations.filter(package_id__Designerid=request.session["log_id"])
+        return render(request, "designer.html", {
+            **base(), "section": "bookings", "title": "Client bookings", "data": reservations,
+        })
     return render(request, "managebooking.html", {**base(), "data": reservations})
 
 
@@ -876,8 +934,15 @@ def user_media(request, path):
     if any(part in {"", ".", ".."} for part in path.split("/")) or "\\" in path:
         raise Http404
     account_id = request.session.get("log_id")
-    staff = request.user.is_staff or (account_id and request.session.get("log_role") == "admin")
     private = path.startswith("ai_rooms/")
+    model = AIRoomDesign._meta.model_name if private else registermodel._meta.model_name
+    if path.startswith("ai_rooms/versions/"):
+        model = "designversion"
+    staff = (account_id and request.session.get("log_role") == "admin") or (
+        request.user.is_staff and (
+            request.user.has_perm(f"myapp.view_{model}") or request.user.has_perm(f"myapp.change_{model}")
+        )
+    )
 
     if private and not staff:
         if not account_id:
@@ -969,7 +1034,8 @@ def payment_success(request):
     check_status = request.POST.get("action") == "check"
     try:
         if check_status:
-            candidates = gateway.order.payments(payment.razorpay_order_id, timeout=10)["items"]
+            response = gateway.order.payments(payment.razorpay_order_id, timeout=10)
+            candidates = response.get("items") if isinstance(response, dict) else None
         else:
             if (
                 not payment_id
@@ -988,6 +1054,14 @@ def payment_success(request):
         return JsonResponse({"error": "The payment signature is invalid."}, status=400)
     except GATEWAY_ERRORS:
         return JsonResponse({"error": "Razorpay could not verify the payment. Please check again."}, status=503)
+
+    if not isinstance(candidates, list) or any(
+        not isinstance(item, dict) or not isinstance(item.get("id"), str) or not item["id"]
+        or len(item["id"]) > Payment._meta.get_field("razorpay_payment_id").max_length
+        or not {"status", "order_id", "currency", "amount"}.issubset(item)
+        for item in candidates
+    ):
+        return JsonResponse({"error": "Payment details unavailable. Please check again."}, status=503)
 
     captured = next((item for item in candidates if (
         item["status"] == "captured"
@@ -1316,8 +1390,8 @@ def ai_room_designer(request):
                 design_id=design.id
             )
 
-        except Exception:
-            logger.exception("Room design generation failed")
+        except Exception as error:
+            logger.error("Room design generation failed (%s)", type(error).__name__)
             if design:
 
                 design.status = "failed"
@@ -1400,8 +1474,6 @@ def ai_room_history(request):
     if 'log_id' not in request.session:
         return redirect("login")
     
-    print("HISTORY LOG ID:", request.session["log_id"])
-
     designs = AIRoomDesign.objects.filter(
         client_id=request.session["log_id"]
     ).order_by("-created_at")
@@ -1523,12 +1595,8 @@ def ai_room_edit(request, design_id):
                 design_id=new_design.id
             )
 
-        except Exception as e:
-
-            print("====================================")
-            print("AI EDIT GENERATION ERROR")
-            print(str(e))
-            print("====================================")
+        except Exception as error:
+            logger.error("Room design update failed (%s)", type(error).__name__)
 
             new_design.status = "failed"
             new_design.save(update_fields=["status"])
